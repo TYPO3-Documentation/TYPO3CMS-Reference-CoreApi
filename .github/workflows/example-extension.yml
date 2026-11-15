@@ -1,0 +1,43 @@
+name: example extension
+
+# Runs only when the example extension or its test setup changes. The daily
+# run of this branch comes from scheduled-release-branches.yml on main.
+on:
+  push:
+    paths: &paths
+      - '.github/workflows/example-extension.yml'
+      - 'Build/phpstan/**'
+      - 'Build/phpunit/**'
+      - 'Build/Scripts/runTests.sh'
+      - 'Documentation/_Examples/my_extension/**'
+      - 'Tests/**'
+      - 'composer.json'
+      - 'composer.json.testing'
+      - 'composer.lock'
+  pull_request:
+    paths: *paths
+
+jobs:
+  extension:
+    name: Example extension
+    runs-on: ubuntu-latest
+    env:
+      php: '8.2'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+
+      - name: Install testing system
+        run: Build/Scripts/runTests.sh -p ${{ env.php }} -s composerUpdate
+
+      - name: Composer validate
+        run: Build/Scripts/runTests.sh -p ${{ env.php }} -s composerValidate
+
+      - name: Composer normalize
+        run: Build/Scripts/runTests.sh -p ${{ env.php }} -s composerNormalize -n
+
+      - name: Functional tests
+        run: Build/Scripts/runTests.sh -p ${{ env.php }} -s functional
+
+      - name: PHPStan
+        run: Build/Scripts/runTests.sh -p ${{ env.php }} -s phpstan
