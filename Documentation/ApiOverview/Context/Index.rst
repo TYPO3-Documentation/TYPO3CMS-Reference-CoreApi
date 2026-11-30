@@ -207,15 +207,17 @@ legacyLanguageMode
 ..  confval:: legacyLanguageMode
     :name: language-aspect-legacyLanguageMode
     :Call: :php:`$this->context->getPropertyFromAspect('language', 'legacyLanguageMode');`
+    :deprecated: 15.0 deprecation-111336-1793772664
 
     Returns one of
 
-    *   `strict`
-    *   `ignore` or
-    *   `content_fallback`.
+    *   `strict`,
+    *   `content_fallback`, or
+    *   an empty string.
 
-    This property is kept for compatibility reasons. Do not use, if not really
-    necessary, the option will be removed rather sooner than later.
+    To find the fallback languages, use
+    `fallbackChain <https://docs.typo3.org/permalink/t3coreapi:language-aspect-fallbackchain>`_
+    or :php:`LanguageAspect->getFallbackChain()` instead.
 
 
 ..  _language-aspect-legacyoverlaytype:
@@ -226,15 +228,18 @@ legacyOverlayType
 ..  confval:: legacyOverlayType
     :name: language-aspect-legacyOverlayType
     :Call: :php:`$this->context->getPropertyFromAspect('language', 'legacyOverlayType');`
+    :deprecated: 15.0 deprecation-111336-1793772664
 
     Returns one of
 
-    *   `hideNonTranslated`
-    *   `0` or
+    *   `hideNonTranslated`,
+    *   `0`, or
     *   `1`.
 
-    This property is kept for compatibility reasons. Do not use, if not really
-    necessary, the option will be removed rather sooner than later.
+    Use
+    `overlayType <https://docs.typo3.org/permalink/t3coreapi:language-aspect-overlaytype>`_
+    or :php:`LanguageAspect->getOverlayType()` instead. To check whether
+    TYPO3 overlays records at all, use :php:`LanguageAspect->doOverlays()`.
 
 
 ..  _context-api-aspects-language-overlay-types:
