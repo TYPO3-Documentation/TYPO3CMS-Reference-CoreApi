@@ -44,7 +44,8 @@ The registry API
 
 TYPO3 provides an API for using the registry. You can inject an instance of
 the :php:`Registry` class via :ref:`dependency injection <dependencyinjection>`.
-The instance returned will always be the same, as the registry is a singleton:
+The instance returned will always be the same, as the registry is a shared
+service:
 
 ..  literalinclude:: _Injection.php
     :caption: EXT:my_extension/Classes/MyClass.php
