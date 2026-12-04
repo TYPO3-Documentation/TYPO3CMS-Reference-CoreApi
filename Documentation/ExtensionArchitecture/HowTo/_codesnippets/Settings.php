@@ -10,7 +10,7 @@ use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 
 class PostController extends ActionController
 {
-  public function __construct(BlogRepository $blogRepository) {}
+  public function __construct(private readonly BlogRepository $blogRepository) {}
 
   public function displayRssListAction(): ResponseInterface
   {
