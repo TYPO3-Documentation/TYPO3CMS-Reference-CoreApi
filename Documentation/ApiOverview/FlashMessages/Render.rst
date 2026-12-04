@@ -33,7 +33,6 @@ If you need a special output format, you can implement your own renderer class a
        ->render($flashMessages);
 
 
-The Core has been modified to use the new :php:`FlashMessageRendererResolver`.
 Any third party extension should use the provided :php:`FlashMessageViewHelper`
 or the :php:`FlashMessageRendererResolver` class:
 
