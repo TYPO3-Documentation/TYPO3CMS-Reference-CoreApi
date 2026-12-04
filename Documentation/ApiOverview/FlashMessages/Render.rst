@@ -35,7 +35,7 @@ If you need a special output format, you can implement your own renderer class a
 
 The Core has been modified to use the new :php:`FlashMessageRendererResolver`.
 Any third party extension should use the provided :php:`FlashMessageViewHelper`
-or the new :php:`FlashMessageRendererResolver` class:
+or the :php:`FlashMessageRendererResolver` class:
 
 ..  code-block:: php
     :caption: EXT:my_extension/Classes/Controller/SomeController.php
