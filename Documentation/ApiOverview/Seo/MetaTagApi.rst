@@ -114,7 +114,7 @@ It is possible to override earlier set meta tags by TypoScript if you explicitly
 ..  literalinclude:: _openGraphSiteName.typoscript
     :caption: EXT:my_extension/Configuration/Sets/Main/setup.typoscript
 
-When you set the property replace to `1` at the specific tag, the tag will replace tags that are set from plugins.
+When you set the property :typoscript:`replace` to `1` at the specific tag, the tag will replace tags that are set from plugins.
 
 By using the new API it is not possible to have duplicate metatags, unless this is explicitly allowed. If you use custom
 meta tags and want to have multiple occurrences of the same meta tag, you have to create your own :php:`MetaTagManager`.
