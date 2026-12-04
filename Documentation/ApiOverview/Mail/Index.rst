@@ -420,8 +420,8 @@ For a template, :php:`createWithOverrides()` searches the paths in this
 order:
 
 #.  The paths passed to :php:`createWithOverrides()`
-#.  The paths of the site, if the request belongs to a site
-#.  The global paths
+#.  The :ref:`paths of the site <mail-site-set>`, if the request belongs to a site
+#.  The :ref:`global paths <mail-configuration-fluid>`
 
 It merges the paths with :php:`array_replace()`, so the keys of the array
 decide the outcome: a path under a key that is already used replaces that
