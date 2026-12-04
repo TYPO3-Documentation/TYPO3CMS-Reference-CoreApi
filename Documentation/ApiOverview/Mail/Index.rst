@@ -6,7 +6,7 @@
 Mail API
 ========
 
-TYPO3 provides a RFC-compliant mailing solution based on
+TYPO3 provides an RFC-compliant mailing solution based on
 `symfony/mailer <https://symfony.com/doc/current/components/mailer.html>`__
 for sending emails and
 `symfony/mime <https://symfony.com/doc/current/components/mime.html>`__
