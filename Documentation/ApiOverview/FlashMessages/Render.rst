@@ -20,7 +20,7 @@ The Core ships with the following FlashMessageRenderer classes:
    This renderer is used by default in the CLI context.
    The output is plain text.
 
-All new rendering classes have to implement the :php:`TYPO3\CMS\Core\Messaging\Renderer\FlashMessageRendererInterface` interface.
+All rendering classes have to implement the :php:`TYPO3\CMS\Core\Messaging\Renderer\FlashMessageRendererInterface` interface.
 If you need a special output format, you can implement your own renderer class and use it:
 
 ..  code-block:: php
