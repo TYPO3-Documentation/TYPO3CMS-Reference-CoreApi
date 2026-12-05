@@ -80,8 +80,7 @@ and operate on that queue:
     $customQueue = $this->getFlashMessageQueue('tx_myextension_customqueue');
     // Instead of using $this->addFlashMessage() you will instead directly
     // access the custom queue:
-    $flashMessage = GeneralUtility::makeInstance(
-            FlashMessage::class,
+    $flashMessage = new FlashMessage(
             'My flash message in a custom queue',
             'My flash message title of a custom queue',
             ContextualFeedbackSeverity::OK,

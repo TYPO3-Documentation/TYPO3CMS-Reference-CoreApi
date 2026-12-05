@@ -18,11 +18,10 @@ of class :php:`\TYPO3\CMS\Core\Messaging\FlashMessage`:
     :caption: EXT:my_extension/Classes/Controller/SomeController.php
 
     use TYPO3\CMS\Core\Messaging\FlashMessage;
-    use TYPO3\CMS\Core\Utility\GeneralUtility;
     use TYPO3\CMS\Core\Type\ContextualFeedbackSeverity;
 
     // FlashMessage($message, $title = '', $severity = ContextualFeedbackSeverity::OK, $storeInSession = false)
-    $message = GeneralUtility::makeInstance(FlashMessage::class,
+    $message = new FlashMessage(
        'My message text',
        'Message Header',
        ContextualFeedbackSeverity::WARNING,
