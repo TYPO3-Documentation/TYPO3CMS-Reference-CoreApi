@@ -72,6 +72,7 @@ value as identifier. These parameters include by default:
     `0`, `-1` as default values)
 *   `MP`: The :ref:`mount point <mountpoints>` identifier
 *   `site`: The current :ref:`site <sitehandling>` and base URL
+*   `siteBase`: The language base
 *   `staticRouteArguments`: Any route argument configured in the
     :ref:`routing configuration <routing>` and resolved in the current
     :ref:`request <typo3-request>`
