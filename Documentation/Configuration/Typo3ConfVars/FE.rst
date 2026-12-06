@@ -562,7 +562,8 @@ cacheHash
         ..  code-block:: php
             :caption: config/system/additional.php | typo3conf/system/additional.php
 
-            $GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['cachedParametersWhiteList'][] = 'tx_news_pi1[uid]';
+            $GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['cachedParametersWhiteList'][]
+                = 'tx_news_pi1[uid]';
 
     ..  _typo3ConfVars_fe_cacheHash_requireCacheHashPresenceParameters:
 
@@ -590,7 +591,8 @@ cacheHash
         ..  code-block:: php
             :caption: config/system/additional.php | typo3conf/system/additional.php
 
-            $GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['excludedParameters'] = ['L','tx_myextension_pi1[query]'];
+            $GLOBALS['TYPO3_CONF_VARS']['FE']['cacheHash']['excludedParameters']
+                = ['L','tx_myextension_pi1[query]'];
 
     ..  _typo3ConfVars_fe_cacheHash_excludedParametersIfEmpty:
 
