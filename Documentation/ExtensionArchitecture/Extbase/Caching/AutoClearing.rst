@@ -173,12 +173,12 @@ Extbase repository**. It does not cover:
     the pages group for precisely this reason.
 
 :php:`\TYPO3\CMS\Core\DataHandling\DataHandler` is a different case: it is not
-covered by *this* mechanism, but it clears caches on its own. A DataHandler write
-registers the changed record for page-cache clearing through its own routine and
-honors the same :ref:`TCEMAIN.clearCacheCmd
-<t3tsref:pagetcemain-clearcachecmd>` Page TSconfig — so records
-written through DataHandler do refresh the frontend, just not via the Extbase path
-described here.
+covered by *this* mechanism, but it clears caches on its own. A
+:ref:`DataHandler <data-handler>` write registers the changed record for
+page-cache clearing through its own routine and honors the same
+:ref:`TCEMAIN.clearCacheCmd <t3tsref:pagetcemain-clearcachecmd>` Page TSconfig —
+so records written through DataHandler do refresh the frontend, just not via the
+Extbase path described here.
 
 With this, you have the full caching picture for an Extbase plugin: cached by
 default, non-cacheable only when you must, invalidated precisely with cache tags,
