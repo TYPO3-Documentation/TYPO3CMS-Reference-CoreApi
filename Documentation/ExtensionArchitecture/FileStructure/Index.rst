@@ -165,8 +165,8 @@ stick to this and the :ref:`Coding Guidelines <cgl>`, many things become easier.
 For instance, if you put your PHP classes into a :file:`Classes/` folder and use
 appropriate namespaces for the classes, the system will autoload the files.
 
-Extension kickstarters like :composer:`stefanfroemken/ext-kickstarter` and
-:composer:`b13/make` will create the correct structure for you.
+:ref:`Extension kickstarters <extension-kickstart>` will create the correct
+structure for you.
 
 ..  toctree::
     :titlesonly:
