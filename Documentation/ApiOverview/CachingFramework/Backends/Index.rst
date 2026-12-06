@@ -161,9 +161,9 @@ Memcached backend
 
 `Memcached <https://memcached.org/>`_ is a simple, distributed key/value RAM database.
 To use this backend, at least one memcached daemon must be reachable,
-and the PECL module "memcache" must be loaded.
-There are two PHP memcached implementations: "memcache" and "memcached".
-Currently, only memcache is supported by this backend.
+and the PHP extension `"memcached" <https://packagist.org/packages/php-memcached/php-memcached>`_
+must be loaded. Alternatively, `memcache <https://pecl.php.net/package/memcache>`
+can also be used.
 
 
 ..  _caching-backend-memcache-warning:
