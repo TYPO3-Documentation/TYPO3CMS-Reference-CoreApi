@@ -114,6 +114,13 @@ This setup allows you to freely inject the very same cache into any class.
 
     .. include:: /_includes/CliCacheFlush.rst.txt
 
+Alternatively, instead of configuring the concrete instance of the cache
+via `Services.yaml`, it can also be defined via Symfony's `#[Autowire]`
+attribute:
+
+..  literalinclude:: _MyClassAutowiring.php
+    :caption: EXT:my_extension/Classes/MyClass.php
+
 
 ..  _caching-developer-cache-tags:
 
