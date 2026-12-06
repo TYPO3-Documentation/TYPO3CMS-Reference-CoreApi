@@ -98,9 +98,8 @@ Third-party and custom extensions must have Composer type `typo3-cms-extension`:
     }
 
 The extension will be installed in the :ref:`vendor/ <directory-vendor>`
-directory by Composer. Custom extensions like
-`site packages <https://docs.typo3.org/permalink/t3sitepackage:start>`_` or
-extensions planned to be used in just one project can be kept under version
+directory by Composer. Custom extensions like :ref:`site packages <site-package>`
+or extensions planned to be used in just one project can be kept under version
 control in a directory like :ref:`packages/ <directory-packages>`. They are then
 symlinked into :file:`vendor/` by Composer.
 
