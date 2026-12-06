@@ -71,8 +71,10 @@ for example when heavy reflection or dynamic class construction is involved.
 It is implemented in :php:`TYPO3\CMS\Core\Cache\Frontend\PhpFrontend`.
 
 A backend used with the PHP frontend must implement
-:php:`\TYPO3\CMS\Core\Cache\Backend\PhpCapableBackendInterface`. The file
-backend and the simple file backend currently fulfill this requirement.
+:php:`\TYPO3\CMS\Core\Cache\Backend\PhpCapableBackendInterface`. The
+:ref:`file backend <caching-backend-file>` and the
+:ref:`simple file backend <caching-backend-simple-file>` currently fulfill this
+requirement.
 
 In addition to the methods defined by
 :php:`\TYPO3\CMS\Core\Cache\Frontend\FrontendInterface`, it provides:
