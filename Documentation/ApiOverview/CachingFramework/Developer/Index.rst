@@ -62,22 +62,23 @@ in this case.
 Using the cache
 ===============
 
-First, we need to prepare the injection of our cache by setting it up as service
-in the :ref:`container service configuration
-<configure-dependency-injection-in-extensions>`:
+Define the cache as a service in the
+`dependency injection configuration of your extension
+<https://docs.typo3.org/permalink/t3coreapi:configure-dependency-injection-in-extensions>`_:
 
 ..  literalinclude:: _Services.yaml
     :caption: EXT:my_extension/Configuration/Services.yaml
 
-Read :ref:`how to configure dependency injection in extensions
-<dependency-injection-in-extensions>`.
+The service is called `cache.myext_mycache`. It returns the cache
+`myext_mycache`, which is defined in :file:`ext_localconf.php`. You can choose
+both names. Make them unique, and let them say what the cache is for.
 
-The name of the service for the injection configuration is
-:yaml:`cache.myext_mycache`, the name of the cache is `myext_mycache` (as
-defined in :php:`ext_localconf.php`). Both can be anything you like. Make
-sure they are unique and clearly hint at the purpose of your cache.
-
-Here is some example code which retrieves the cache via dependency injection:
+Autowiring cannot decide which cache an argument of type
+:php-short:`\TYPO3\CMS\Core\Cache\Frontend\FrontendInterface` needs. Name the
+service with the
+`Autowire attribute
+<https://docs.typo3.org/permalink/t3coreapi:dependency-injection-autowire>`_
+on the constructor argument:
 
 ..  literalinclude:: _MyClass.php
     :caption: EXT:my_extension/Classes/MyClass.php
@@ -87,34 +88,25 @@ Here is some example code which retrieves the cache via dependency injection:
     entries with :php:`$this->cache->get()` as the latter returns :php:`false`
     if no entry exists.
 
-Since the :ref:`auto-wiring feature <dependency-injection-autowire>` of the
-dependency injection container cannot detect which cache configuration should be
-used for the :php:`$cache` argument of :php:`MyClass`, the :ref:`container
-service configuration <configure-dependency-injection-in-extensions>` needs to
-be extended:
+Instead of the attribute, you can name the service in the
+:file:`Configuration/Services.yaml` file. The class then needs no attribute:
 
 ..  literalinclude:: _Services_autowiring.yaml
     :caption: EXT:my_extension/Configuration/Services.yaml
 
-Read :ref:`how to configure dependency injection in extensions
-<dependency-injection-in-extensions>`.
-
-Here :yaml:`@cache.myext_mycache` refers to the cache service we defined above.
-This setup allows you to freely inject the very same cache into any class.
+:yaml:`@cache.myext_mycache` refers to the cache service defined above. Read
+`how to configure dependency injection in extensions
+<https://docs.typo3.org/permalink/t3coreapi:dependency-injection-in-extensions>`_.
 
 ..  note::
-    After changes in the :file:`Configuration/Services.yaml` file flush the
-    cache via :guilabel:`System > Maintenance` or the :ref:`CLI command
-    <symfony-console-commands>` `cache:flush`:
+    After you change the dependency injection configuration, in the
+    :file:`Configuration/Services.yaml` file or in an attribute, flush the
+    cache via :guilabel:`System > Maintenance` or the
+    `console command
+    <https://docs.typo3.org/permalink/t3coreapi:symfony-console-commands>`_
+    `cache:flush`:
 
     ..  include:: /_includes/CliCacheFlush.rst.txt
-
-Alternatively, instead of configuring the concrete instance of the cache
-via `Services.yaml`, it can also be defined via Symfony's `#[Autowire]`
-attribute:
-
-..  literalinclude:: _MyClassAutowiring.php
-    :caption: EXT:my_extension/Classes/MyClass.php
 
 
 ..  _caching-developer-cache-tags:
