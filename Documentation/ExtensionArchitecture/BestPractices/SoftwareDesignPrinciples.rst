@@ -67,5 +67,5 @@ DTOs are helpful because:
 
 ..  seealso::
 
-    *   `Extbase reference: Data transfer objects (DTO) in Extbase <https://usetypo3.com/dtos-in-extbase/>`_
+    *   :ref:`Extbase reference: Data transfer objects (DTO) in Extbase <extbase-dto>`
     *   `usetypo3.com: Data Transfer Objects in Extbase <https://usetypo3.com/dtos-in-extbase/>`_
