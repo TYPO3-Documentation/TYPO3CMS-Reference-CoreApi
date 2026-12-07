@@ -20,24 +20,24 @@ And for Composer-based setups, TYPO3 can pull in any PHP packages from
 `Packagist <https://packagist.org/>`_.
 
 Extensions allow TYPO3 to be extended in unlimited directions due to the robust
-TYPO3 Extension API - and without compromising backward compatibility.
+TYPO3 Extension API — and without compromising backward compatibility.
 
 ..  _extensions-core:
 
 System extensions
 =================
 
-System extensions deliver TYPO3 core functionality. They have the Composer
+System extensions deliver TYPO3 Core functionality. They have the Composer
 type `typo3-cms-framework`.
 
 In classic mode installations you can find them in the
-:file:`typo3/sysext` directory.
+:file:`typo3/sysext/` directory.
 
 These are the most important ones:
 
 :composer:`typo3/cms-core`
-    Defines essential database tables (e.g., BE users, groups, pages, sys\_*) and
-    default global configuration
+    Defines essential database tables (for example, BE users, groups, pages,
+    sys\_*) and default global configuration
     (:file:`core/Configuration/DefaultConfiguration.php`). It also provides a
     large set of PHP base classes.
 
@@ -51,12 +51,12 @@ These are the most important ones:
     content types.
 
 :composer:`typo3/cms-extbase`
-    TYPO3’s MVC framework. Provides structure for extensions. Works alongside
-    Fluid, which handles the "View" layer.
+    TYPO3’s :ref:`MVC framework <extbase>`. Provides structure for extensions.
+    Works alongside Fluid, which handles the "View" layer.
 
 :composer:`typo3/cms-fluid`
-    A standalone templating engine and the "View" in MVC. This extension
-    includes templating logic and many ViewHelpers
+    A standalone :ref:`templating engine <fluid>` and the "View" in MVC. This
+    extension includes templating logic and many ViewHelpers
     (:file:`fluid/Classes/ViewHelpers`) for building flexible and reusable templates.
 
 :composer:`typo3/cms-install`
@@ -73,7 +73,7 @@ These are the most important ones:
 Scope of extensions: system, third-party or custom
 ==================================================
 
-Extension files are installed in the:file:`vendor/` folder by Composer. See also
+Extension files are installed in the :file:`vendor/` folder by Composer. See also
 :ref:`vendor/ <directory-vendor>`.
 
 In Classic mode installations they are found in
@@ -98,10 +98,10 @@ Third-party and custom extensions must have Composer type `typo3-cms-extension`:
     }
 
 The extension will be installed in the :ref:`vendor/ <directory-vendor>`
-directory by Composer. Custom extensions like sitepackages or extensions planned
-to be used in just one project can be kept under version control in a directory
-like :ref:`packages/ <directory-packages>`. They are then symlinked into
-:file:`vendor/` by Composer.
+directory by Composer. Custom extensions like :ref:`site packages <site-package>`
+or extensions planned to be used in just one project can be kept under version
+control in a directory like :ref:`packages/ <directory-packages>`. They are then
+symlinked into :file:`vendor/` by Composer.
 
 In Classic mode installations third-party extensions are installed into
 :ref:`typo3conf/ext/ <classic-directory-typo3conf-ext>`. Custom extensions can
