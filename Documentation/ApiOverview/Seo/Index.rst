@@ -21,8 +21,8 @@ TYPO3 contains various SEO related functionality out of the box.
 The following provides an introduction in those features.
 
 Site title
-    The site title is basically a variable that describes the current web site. It is used
-    in title tag generation as for example prefix. If your website is called "TYPO3 News" and
+    The site title is basically a variable that describes the current web site. It is used in
+    title tag generation, for example as a prefix. If your website is called "TYPO3 News" and
     the current page is called "Latest" the page title will be something like "TYPO3 News: Latest".
 
     The site title can be configured in the sites module and is translatable.
@@ -30,8 +30,8 @@ Site title
 Hreflang Tags
     "hreflang" tags are added automatically for multi-language websites based on the one-tree principle.
 
-    The href is relative as long as the domain is the same. If the domain
-    differs the href becomes absolute. The x-default href is the first supported
+    The href attribute is relative as long as the domain is the same. If the domain
+    differs, the href attribute becomes absolute. The `x-default` href attribute is the first supported
     language. The value of "hreflang" is the one set in the sites module (see
     :ref:`Adding languages <sitehandling-addinglanguages>`)
 
@@ -49,7 +49,7 @@ Canonical Tags
     In the page properties, the canonical link can be overwritten per language. The link wizard offers all
     possibilities including external links and link handler configurations.
 
-    Should an empty href occur when generating the link to overwrite the canonical (this happens e.g. if the
+    Should an empty href attribute occur when generating the link to overwrite the canonical (this happens, for example, if the
     selected page is not available in the current language), the fallback to the current hreflang will be activated
     automatically. This ensures that there is no empty canonical.
 
