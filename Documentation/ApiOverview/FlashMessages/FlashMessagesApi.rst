@@ -71,7 +71,7 @@ In backend modules you can then make that message appear on top of the
 module after a page refresh or the rendering of the next page request
 or render it on your own where ever you want.
 
-In this example the :php:`FlashMessageService` (:php:`TYPO3\CMS\Core\Messaging\FlashMessageService`)
+In this example the :php-short:`\TYPO3\CMS\Core\Messaging\FlashMessageService`
 is injected and used to add a flash message at the bottom right of a module:
 
 ..  literalinclude:: _FlashMessagesApi/_InlineMessageController.php
