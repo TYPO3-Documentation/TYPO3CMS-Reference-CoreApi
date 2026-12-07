@@ -60,11 +60,8 @@ extension, the field and provider are not available.
 
 ..  versionadded:: 14.0
 
-The fallback provider with the lowest priority is the
-:php:`\TYPO3\CMS\Core\PageTitle\RecordTitleProvider`. It has the identifier
-`recordTitle`.
-
-This provider can be used by third-party extensions to set the page title.
+The provider :php:`\TYPO3\CMS\Core\PageTitle\RecordTitleProvider` can be used by 
+third-party extensions to set the page title.
 
 ..  literalinclude:: _PageTitleProvider/_RecordTitleProviderUsage.php
     :caption: my_extension/Classes/Controller/ItemController.php
