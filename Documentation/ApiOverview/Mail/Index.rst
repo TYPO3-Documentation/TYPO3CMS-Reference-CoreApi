@@ -263,8 +263,8 @@ Spooling in memory
 
     $GLOBALS['TYPO3_CONF_VARS']['MAIL']['transport_spool_type'] = 'memory';
 
-When you use spooling to store the emails to memory, they will get sent right
-before the kernel terminates. This means the email only gets sent if the whole
+When you use spooling to store the emails to memory, they will get sent
+at the end of the request. This means the email only gets sent if the whole
 request got executed without any unhandled exception or any errors.
 
 
