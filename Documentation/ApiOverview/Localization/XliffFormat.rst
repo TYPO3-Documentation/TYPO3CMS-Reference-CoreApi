@@ -101,8 +101,9 @@ TYPO3 automatically falls back from `de_CH` to `de` if needed.
     The original file must always be in English. Do **not** create files with
     the prefix `en`.
 
-The translation language is also defined in the file header:
-:xml:`trgLang="de"` (XLIFF 2.0) or :xml:`target-language="de"` (XLIFF 1.2).
+The translation language is also defined in the XLIFF file:
+:xml:`trgLang="de"` (XLIFF 2.x, in the `xliff` tag) or
+:xml:`target-language="de"` (XLIFF 1.2. in the `file` tag).
 
 ..  _xliff-sample-translations:
 
