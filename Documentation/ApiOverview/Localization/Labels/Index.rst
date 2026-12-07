@@ -222,8 +222,8 @@ domains in custom extensions:
 
 ..  _label-reference-legacy:
 
-Legacy file-based `lLabel` references
-=====================================
+Legacy file-based `LLL:` label references
+=========================================
 
 The legacy label reference format uses the `LLL:` prefix and an explicit
 path to an XLIFF translation file within an extension.
