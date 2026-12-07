@@ -7,56 +7,56 @@ use TYPO3\CMS\Core\Utility\GeneralUtility;
 // The actual "plain" DTO, just setters and getters
 class PersonDTO
 {
-  protected string $first_name;
-  protected string $last_name;
+  protected string $firstName;
+  protected string $lastName;
 
   public function getFirstName(): string
   {
-    return $this->first_name;
+    return $this->firstName;
   }
 
-  public function setFirstName(string $first_name): void
+  public function setFirstName(string $firstName): void
   {
-    $this->first_name = $first_name;
+    $this->firstName = $firstName;
   }
 
   public function getLastName(): string
   {
-    return $this->last_name;
+    return $this->lastName;
   }
 
-  public function setLastName(string $last_name): void
+  public function setLastName(string $lastName): void
   {
-    $this->last_name = $last_name;
+    $this->lastName = $lastName;
   }
 }
 
 // The Extbase domain model entity.
-// Note that the getters and setters can easily be mapped
-// to the DTO due to their same names!
+// Note that the getters and setters can be easily mapped
+// to the DTO since they have the same names!
 class Person extends \TYPO3\CMS\Extbase\DomainObject\AbstractEntity
 {
-  protected string $first_name;
-  protected string $last_name;
+  protected string $firstName;
+  protected string $lastName;
 
   public function getFirstName(): string
   {
-    return $this->first_name;
+    return $this->firstName;
   }
 
-  public function setFirstName(string $first_name): void
+  public function setFirstName(string $firstName): void
   {
-    $this->first_name = $first_name;
+    $this->firstName = $firstName;
   }
 
   public function getLastName(): string
   {
-    return $this->last_name;
+    return $this->lastName;
   }
 
-  public function setLastName(string $last_name): void
+  public function setLastName(string $lastName): void
   {
-    $this->last_name = $last_name;
+    $this->lastName = $lastName;
   }
 }
 
