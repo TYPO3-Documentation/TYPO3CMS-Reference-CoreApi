@@ -144,7 +144,7 @@ Mutations
 
 *   Because of this, each mutation (directive definition) needs a specific "mode" that can
     instruct, how this mutation is applied: Should an existing directive be set,
-    inherited, appended, remove or extended to the final policy (see
+    inherited, appended, removed or extended to the final policy (see
     :ref:`Content security police modes <content-security-policy-modes>`).
 
 *   Each directive is then applied in regard to its defined mode and can list one or more
