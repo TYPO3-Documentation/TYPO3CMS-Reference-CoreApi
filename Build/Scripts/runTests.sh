@@ -70,7 +70,8 @@ Options:
 
     -p <8.5>
         Specifies the PHP minor version to be used
-            - 8.5: use PHP 8.5
+            - 8.5: use PHP 8.5 (default)
+            - 8.6: use PHP 8.6
     -n
         Only with -s cgl, composerNormalize, rector
         Activate dry-run in CGL check and composer normalize that does not actively change files and only prints broken ones.
@@ -125,7 +126,7 @@ while getopts "b:s:p:xy:nhu" OPT; do
             ;;
         p)
             PHP_VERSION=${OPTARG}
-            if ! [[ ${PHP_VERSION} =~ ^(8.5)$ ]]; then
+            if ! [[ ${PHP_VERSION} =~ ^(8.5|8.6)$ ]]; then
                 INVALID_OPTIONS+=("p ${OPTARG}")
             fi
             ;;
