@@ -74,12 +74,12 @@ There are two ways to name an extension:
 
 .. _extension-license:
 
-About GPL and extensions
-========================
+About GNU General Public License (GPL) and extensions
+=====================================================
 
-Remember that TYPO3 is GPL software and at the
-same moment when you extend TYPO3, your extensions are legally covered by
-GPL. This does not *force* you to share your extension, but it should
+Remember that TYPO3 is `GPL software <https://en.wikipedia.org/wiki/GNU_General_Public_License>`_
+and at the same moment when you extend TYPO3, your extensions are legally
+covered by GPL. This does not *force* you to share your extension, but it should
 *inspire* you to do so and legally you cannot prevent anyone who gets
 hold of your extension code from using it and further develop it. The
 TYPO3 Extension API is designed to make sharing of your work easy as
