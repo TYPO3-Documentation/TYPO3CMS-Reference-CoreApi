@@ -5,7 +5,7 @@
 Flash messages renderer
 =======================
 
-The class :php-short:`TYPO3\CMS\Core\Messaging\FlashMessageRendererResolver`detects the 
+The class :php-short:`TYPO3\CMS\Core\Messaging\FlashMessageRendererResolver`detects the
 context and renders the given FlashMessages in the correct output format.
 It can handle any kind of output format.
 The Core ships with the following FlashMessageRenderer classes:
