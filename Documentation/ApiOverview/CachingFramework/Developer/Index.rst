@@ -69,7 +69,7 @@ Define the cache as a service in the
 ..  literalinclude:: _Services.yaml
     :caption: EXT:my_extension/Configuration/Services.yaml
 
-The service is called `cache.myext_mycache`. It returns the cache
+The service in the example is called `cache.myext_mycache`. It returns the cache
 `myext_mycache`, which is defined in :file:`ext_localconf.php`. You can choose
 both names. Make them unique, and let them say what the cache is for.
 
