@@ -11,7 +11,7 @@ This chapter lists the reserved file and directory names in an extension and
 file naming conventions.
 
 It should also help you find your way around
-automatically-generated or example extensions and sitepackages.
+automatically-generated or example extensions and site packages.
 
 The following folder and file structure is typical for a TYPO3 extension:
 
@@ -148,7 +148,8 @@ Reserved file names
 
 Most of these files are not required, except :file:`composer.json <extension-composer-json>`.
 
-Do not use the prefix :file:`ext_` in your extension names as this is a reserved name.
+Do not use the prefix :file:`ext_` in the names of your extension files, as this
+is a reserved name.
 
 ..  _extension-reserved-folders:
 
@@ -158,14 +159,14 @@ Reserved folders
 In the early days, extension authors "baked their own bread" when it came to
 PHP class file locations, public web resources and templates.
 
-Since the rise of Extbase, a general structure for file
+Since the rise of :ref:`Extbase <extbase>`, a general structure for file
 locations inside extensions has become established. If extension authors
-stick to this and the Coding Guidelines, many things become easier. For instance, if you put
-your PHP classes into a :file:`Classes/` folder and use appropriate namespaces for the classes,
-the system will autoload the files.
+stick to this and the :ref:`Coding Guidelines <cgl>`, many things become easier.
+For instance, if you put your PHP classes into a :file:`Classes/` folder and use
+appropriate namespaces for the classes, the system will autoload the files.
 
-Extension kickstarters like the :composer:`friendsoftypo3/extension-builder`
-will create the correct structure for you.
+:ref:`Extension kickstarters <extension-kickstart>` will create the correct
+structure for you.
 
 ..  toctree::
     :titlesonly:
