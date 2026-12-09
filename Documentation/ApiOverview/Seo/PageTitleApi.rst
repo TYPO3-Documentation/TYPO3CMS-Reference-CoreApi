@@ -60,7 +60,7 @@ extension, the field and provider are not available.
 
 ..  versionadded:: 14.0
 
-The provider :php:`\TYPO3\CMS\Core\PageTitle\RecordTitleProvider` can be used by 
+The provider :php:`\TYPO3\CMS\Core\PageTitle\RecordTitleProvider` can be used by
 third-party extensions to set the page title.
 
 ..  literalinclude:: _PageTitleProvider/_RecordTitleProviderUsage.php
