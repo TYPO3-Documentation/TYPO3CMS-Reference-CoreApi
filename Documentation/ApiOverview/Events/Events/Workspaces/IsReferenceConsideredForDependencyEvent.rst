@@ -20,7 +20,7 @@ listener explicitly marks it as one via :php:`setDependency()`. TYPO3 Core
 registers a listener that marks these references as dependencies:
 
 *   References in fields of type `flex`.
-*   References in fields of type `inline` or `file`, in all relations except
+*   References in fields of type `inline` or `file` in all relations except
     `MM` relations:
 
     *   Relations with `foreign_field`.
@@ -32,14 +32,14 @@ registers a listener that marks these references as dependencies:
 ..  versionchanged:: 14.3.11
     :changelog: important-111339-1793809730
 
-    Up to TYPO3 14.3.10, the Core listener did not mark relations with the
+    Up to TYPO3 14.3.10 the Core listener did not mark relations with the
     relationship `oneToOne` or `manyToOne` as dependencies.
 
-This event allows extensions to opt in additional custom fields, for example
-those storing a parent-child relationship outside of TCA's built-in relation
+This event allows extensions to opt in to additional custom fields, for example
+those storing a parent-child relationship outside of the TCA built-in relation
 types.
 
-A listener can also get this information about the reference:
+A listener can also get this information about a reference:
 
 *   :php:`getFlexPointer()` returns the FlexForm field of the reference.
 *   :php:`isSoftReference()` returns whether the reference is a soft
@@ -58,7 +58,7 @@ A listener can also get this information about the reference:
 ..  versionchanged:: 14.3.11
     :changelog: important-111343-1793811746
 
-    Up to TYPO3 14.3.10, the event did not have these methods.
+    Up to TYPO3 14.3.10 the event did not have these methods.
 
 ..  _IsReferenceConsideredForDependencyEvent-example:
 
