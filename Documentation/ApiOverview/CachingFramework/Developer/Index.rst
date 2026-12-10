@@ -73,10 +73,12 @@ First, define your new cache as a service inside your extension ( see
     :caption: EXT:my_extension/Configuration/Services.yaml
     :emphasize-lines: 4
 
-The cache service we define above is called `cache.myext_mycache`. This service
-will return the cache. The cache itself is defined in :file:`ext_localconf.php`.
-Choose a name for your cache and make sure it is unique and indicate the
-purpose of the cache.
+The cache identifier in the example is `myext_mycache`, the key under which
+:file:`ext_localconf.php` configures the cache. The service that returns the
+cache has the ID `cache.myext_mycache`. TYPO3 Core names its cache services
+the same way, `cache.` followed by the cache identifier, for example
+`cache.rootline` for the cache `rootline`. Choose an identifier that is unique
+and says what the cache is for.
 
 Then inject your new cache service in your class using a constructor
 argument. Every cache is a service of type
@@ -85,7 +87,7 @@ argument. Every cache is a service of type
 argument means the autowiring process cannot identify our cache. Identify it by
 adding an `autowire attribute
 <https://docs.typo3.org/permalink/t3coreapi:dependency-injection-autowire>`_
-with the exact cache name as an attribute argument:
+with the ID of the cache service as an attribute argument:
 
 
 ..  literalinclude:: _MyClass.php
