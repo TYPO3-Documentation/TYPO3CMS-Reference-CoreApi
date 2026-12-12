@@ -17,7 +17,7 @@ record from the database) before the database is queried.
 ..  _BeforeRecordLanguageOverlayEvent-example:
 
 Example: Overlay the records of one table with connected translations
-======================================================================
+=====================================================================
 
 In this example, the records of one table are overlaid with their connected
 translations, as on a site with `fallbackType: strict`. This may be
