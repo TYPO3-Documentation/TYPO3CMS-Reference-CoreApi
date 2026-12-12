@@ -4,6 +4,9 @@ name: example extension
 # run catches a change in TYPO3 Core that breaks the extension.
 on:
   push:
+    branches:
+      - main
+      - '[0-9]+.[0-9]+'
     paths: &paths
       - '.github/workflows/example-extension.yml'
       - 'Build/phpstan/**'

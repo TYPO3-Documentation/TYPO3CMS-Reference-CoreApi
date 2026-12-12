@@ -2,6 +2,9 @@ name: tests
 
 on:
   push:
+    branches:
+      - main
+      - '[0-9]+.[0-9]+'
   pull_request:
   schedule:
     - cron: "0 3 * * *" # every day at 03:00 UTC
