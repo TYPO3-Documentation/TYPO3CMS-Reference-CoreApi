@@ -62,8 +62,10 @@ The filename is appended with a hash, that depends on the
 :ref:`$GLOBALS['TYPO3_CONF_VARS']['SYS']['generateApacheHtaccess'] <typo3confvars-sys-generateapachehtaccess>`
 is set, an :file:`.htaccess` file is added to the directory. It protects your
 log files from being accessed from the web. If the :php:`logFile` option is not
-set, TYPO3 will use a filename containing a random hash, like
-:file:`typo3temp/logs/typo3_7ac500bce5.log`.
+set, TYPO3 writes to :file:`<var-path>/log/` and uses a filename containing
+this hash, like :file:`var/log/typo3_7ac500bce5.log`. The ``<var-path>`` is
+:path:`var/` in Composer-based installations and :path:`typo3temp/var/` in
+Classic mode installations.
 
 The following options are available:
 
@@ -76,8 +78,8 @@ logFile
 ..  confval:: logFile
     :name: file-writer-logFile
     :type: string
-    :default: :file:`typo3temp/logs/typo3_<hash>.log`
-              (for example, like :file:`typo3temp/logs/typo3_7ac500bce5.log`)
+    :default: :file:`<var-path>/log/typo3_<hash>.log`
+              (for example, like :file:`var/log/typo3_7ac500bce5.log`)
 
     The path to the log file.
 
