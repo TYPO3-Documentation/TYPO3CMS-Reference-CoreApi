@@ -65,7 +65,7 @@ flush:
     The cache tags `pageId_1` and `pageId_2` only, without resolving the
     related pages and the page TSconfig.
 
-:php:`CacheFlushDemand::forTags('news')`
+:php:`CacheFlushDemand::forTags('news', 'maps')`
     Cache tags in the caches of the group `pages`.
 
 :php:`CacheFlushDemand::forTagsInGroup('system', 'news')`
