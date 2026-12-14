@@ -19,11 +19,10 @@ record from the database) before the database is queried.
 Example: Overlay the records of one table with connected translations
 =====================================================================
 
-In this example, the records of one table are overlaid with their connected
-translations, as on a site with `fallbackType: strict`. This may be
-necessary if your site is configured with free mode, but you have a record
-type that has languages connected. The listener sets the overlay type
-:php:`LanguageAspect::OVERLAYS_ON_WITH_FLOATING`.
+In this example, the site uses the free mode, but one table has connected
+translations. For this table, the listener sets the overlay type
+:php:`LanguageAspect::OVERLAYS_ON_WITH_FLOATING`. Its records are then
+overlaid as on a site with `fallbackType: strict`.
 
 ..  versionchanged:: 15.0
     :changelog: deprecation-111326-1793692850
