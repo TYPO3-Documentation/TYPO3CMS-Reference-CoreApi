@@ -42,10 +42,12 @@ During development, it is often useful to log detailed information. In
 production, logging should be limited to important issues—typically messages at
 the `ERROR` level or higher—to reduce disk usage and improve performance.
 
-By default, when the
-`Application Context <https://docs.typo3.org/permalink/t3coreapi:application-context>`_
-is set to `Production`, only messages with a severity of
-:php-short:`\Psr\Log\LogLevel::ERROR` or higher are logged.
+By default, TYPO3 writes messages with a severity of
+:php-short:`\Psr\Log\LogLevel::WARNING` or higher to the log file. This does
+not depend on the
+`Application Context <https://docs.typo3.org/permalink/t3coreapi:application-context>`_:
+the `Production` context does not raise the level. To limit logging to `ERROR`
+or higher, change the writer configuration.
 
 You can also configure different writers for specific log levels. This allows
 you to, for example, write warnings and errors to separate files, or ignore
@@ -152,9 +154,12 @@ TYPO3 supports Sentry integration via third-party extensions such as:
 Disabling the deprecation log on production
 ===========================================
 
-By default, when the
-`Application Context <https://docs.typo3.org/permalink/t3coreapi:application-context>`_
-is set to `Production`, the deprecation log is disabled.
+The deprecation log is disabled in the default configuration, independent of
+the
+`Application Context <https://docs.typo3.org/permalink/t3coreapi:application-context>`_.
+It is only written if it has been enabled, for example by the :guilabel:`Debug`
+configuration preset or in :file:`settings.php` or :file:`additional.php`.
+Make sure that such a configuration does not apply to production.
 
 Check the log directory, for example :path:`/path/to/project/var/log` and ensure
 no logfile has been written with `deprecation` in the name.
