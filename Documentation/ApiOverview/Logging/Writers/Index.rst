@@ -63,7 +63,7 @@ The filename is appended with a hash, that depends on the
 is set, an :file:`.htaccess` file is added to the directory. It protects your
 log files from being accessed from the web. If the :php:`logFile` option is not
 set, TYPO3 writes to :file:`<var-path>/log/` and uses a filename containing
-this hash, like :file:`var/log/typo3_7ac500bce5.log`. The ``<var-path>`` is
+this hash, like :file:`var/log/typo3_7ac500bce5.log`. The `<var-path>` is
 :path:`var/` in Composer-based installations and :path:`typo3temp/var/` in
 Classic mode installations.
 
