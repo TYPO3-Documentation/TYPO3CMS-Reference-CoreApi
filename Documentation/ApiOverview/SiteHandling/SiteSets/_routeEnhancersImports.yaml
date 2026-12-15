@@ -1,2 +1,5 @@
 imports:
   - { resource: 'route-enhancers/*.yaml', glob: true }
+
+# routeEnhancers:
+#   Additional enhancers can be defined here
