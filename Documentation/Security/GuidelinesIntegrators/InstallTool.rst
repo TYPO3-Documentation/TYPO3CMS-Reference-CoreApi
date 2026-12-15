@@ -54,9 +54,12 @@ file in one of the following file paths:
 ..  include:: /_includes/_EnableInstallTool.rst.txt
     :show-buttons:
 
-You usually need write access to this directory on the server level (for example,
-via SSH, SFTP, etc.) or you can create this file as a backend user with
-administrator privileges.
+Create this file on the server, for example via SSH or SFTP. You need write
+access to the directory. The backend has no function that creates the file.
+
+Backend users with system maintainer rights do not need this file. They open
+the :guilabel:`System` modules in the backend, see
+`Accessing the Install Tool in the backend <https://docs.typo3.org/permalink/t3coreapi:security-install-tool-backend-access>`_.
 
 ..  tip::
     Add the :file:`ENABLE_INSTALL_TOOL` file to your project's :php:`.gitignore`
@@ -166,8 +169,9 @@ The behavior depends on the current `Application Context <https://docs.typo3.org
   :guilabel:`System` modules directly without further security measures.
 
 * **Testing context:**
-  All backend users with administrator privileges can see the
-  :guilabel:`System` in the backend. However, an additional
+  The same as in the Production context: only users listed as
+  `System Maintainers <https://docs.typo3.org/permalink/t3coreapi:confval-globals-typo3-conf-vars-sys-systemmaintainers>`_
+  can access the :guilabel:`System` modules. An additional
   authentication step ("sudo mode") is required. The user must re-enter
   either their own backend password or the Install Tool password.
 
@@ -228,8 +232,10 @@ This feature can be disabled by an environment variable:
 Encryption key
 ==============
 
-The `encryptionKey` can be found in the Install Tool (module
-:guilabel:`Settings` > :guilabel:`Configure Installation-Wide Options`).
+The `encryptionKey <https://docs.typo3.org/permalink/t3coreapi:typo3confvars-sys-encryptionkey>`_
+is stored in :file:`config/system/settings.php`, in the section `SYS`. The
+Install Tool does not show it. To change the key, edit the file.
+
 This string, usually a hexadecimal hash value of 96 characters, is used
 as the salt for various kinds of encryptions, checksums and validations
 (for example for the :ref:`cHash <t3coreapi:chash>`). Therefore, a change
