@@ -11,12 +11,12 @@ use TYPO3\CMS\Core\Site\SiteFinder;
 use TYPO3\CMS\Frontend\Page\PageInformation;
 
 #[Autoconfigure(public: true)]
-final readonly class WebsiteTitleProvider implements PageTitleProviderInterface
+final class WebsiteTitleProvider implements PageTitleProviderInterface
 {
   private ServerRequestInterface $request;
 
   public function __construct(
-    private SiteFinder $siteFinder,
+    private readonly SiteFinder $siteFinder,
   ) {}
 
   public function getTitle(): string
