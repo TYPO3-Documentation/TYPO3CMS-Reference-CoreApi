@@ -58,7 +58,7 @@ A configuration example:
 Static routes to assets
 =======================
 
-The type :yaml:`assets` allows to expose
+The type :yaml:`asset` allows to expose
 resources which are typically located in the directory
 :file:`EXT:my_extension/Resources/Public/`.
 
