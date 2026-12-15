@@ -357,10 +357,18 @@ To safely restore these folders, use one of the following methods:
 
 ..  _typo3temp-regeneration-guide-command:
 
-Command line: install:fixfolderstructure
-----------------------------------------
+Command line: install:fixfolderstructure (TYPO3 Console)
+--------------------------------------------------------
 
-Run the following command to recreate missing directories:
+The command `install:fixfolderstructure` is not part of the TYPO3 Core. It
+comes with the package :composer:`helhum/typo3-console`. Install this package
+first:
+
+..  code-block:: bash
+
+    composer require helhum/typo3-console
+
+Then run the following command to recreate missing directories:
 
 ..  code-block:: bash
 
