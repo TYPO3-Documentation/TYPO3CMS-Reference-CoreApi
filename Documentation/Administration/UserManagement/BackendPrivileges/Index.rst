@@ -48,8 +48,11 @@ The first backend admin created during installation will automatically be a syst
 maintainer as well. To give other users system privileges, you
 can add them in the :guilabel:`System > Settings > Manage System Maintainers`
 configuration.
-Alternatively, the website can be set to "Development" mode in the Install
-Tool. This will give all admin users system maintainer access.
+Alternatively, set the
+`application context <https://docs.typo3.org/permalink/t3coreapi:application-context>`_
+to `Development` with the environment variable `TYPO3_CONTEXT`. This gives all
+admin users system maintainer access. The Install Tool cannot set the
+application context.
 
 ..  figure:: /Images/AutomaticScreenshots/UserManagement/SystemMaintainer.png
     :alt: Screenshot of the TYPO3 backend as seen by a System Maintainer.
