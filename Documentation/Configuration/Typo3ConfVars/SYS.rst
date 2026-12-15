@@ -774,8 +774,13 @@ ipAnonymization
             ID and SLA ID for IPv6 addresses
 
     Configures if and how IP addresses stored via TYPO3s API should be anonymized
-    ("masked") with a zero-numbered replacement. This is respected within
-    anonymization tasks only, not when creating new log entries.
+    ("masked") with a zero-numbered replacement. This is the default mask for
+    :php-short:`\TYPO3\CMS\Core\Utility\IpAnonymizationUtility::anonymizeIp()`
+    when the caller gives no mask. TYPO3 uses it for the IP address of each new
+    Content Security Policy report.
+
+    The scheduler task "Anonymize IP addresses in database tables" does not
+    use this setting. The task has its own field :guilabel:`Mask level`.
 
 ..  _typo3confvars-sys-systemmaintainers:
 

@@ -61,7 +61,7 @@ imageFileConversionFormats
     :name: globals-typo3-conf-vars-sys-gfx-imageFileConversionFormats
     :Path: $GLOBALS['TYPO3_CONF_VARS']['GFX']['imageFileConversionFormats']
     :type: `array<string,string>`
-    :default: ['jpg' => 'jpg', 'jpeg' => 'jpeg', 'gif' => 'gif', 'png' => 'png', 'svg' => 'svg', 'default' => 'png']
+    :default: ['jpg' => 'jpg', 'jpeg' => 'jpeg', 'gif' => 'gif', 'png' => 'png', 'svg' => 'svg', 'webp' => 'webp', 'default' => 'png']
     :added: 14.0
 
     Map source image extensions to the processing/output format used by
