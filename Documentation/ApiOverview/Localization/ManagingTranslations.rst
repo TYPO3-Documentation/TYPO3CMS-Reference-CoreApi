@@ -72,11 +72,17 @@ Administrators can install additional language packs directly in the backend:
 
         Add the desired language
 
-3.  The selected language is now available:
+3.  TYPO3 activates the selected language. Its labels are not downloaded
+    yet: the column :guilabel:`Last update` is empty.
 
     ..  figure:: /Images/AutomaticScreenshots/Modules/ManageLanguagePacksAddLanguageAddSuccess.png
         :alt: A language has been added
         :zoom: lightbox
+
+4.  Download the language packs. Click the download button
+    (:guilabel:`Download language packs`) in the row of the language. TYPO3
+    downloads the labels of all active extensions for this language. The
+    button :guilabel:`Update all` does the same for all active languages.
 
 ..  index:: Localization; Local translations
 ..  _xliff-translating-local:
