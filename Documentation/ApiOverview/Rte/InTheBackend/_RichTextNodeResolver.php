@@ -6,7 +6,6 @@ namespace MyVendor\MyExtension\Form\Resolver;
 
 use MyVendor\MyExtension\Form\Element\RichTextElement;
 use TYPO3\CMS\Backend\Form\NodeResolverInterface;
-use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 
 /**
  * This resolver returns the RichTextElement render class if RTE is enabled
@@ -36,12 +35,8 @@ class RichTextNodeResolver implements NodeResolverInterface
   public function resolve(): string|null
   {
     $config = $this->data['parameterArray']['fieldConf']['config'];
-    $backendUser = $this->getBackendUserAuthentication();
     if (// This field is not read only
-      !$config['readOnly']
-      // If RTE is generally enabled by user settings and RTE object
-      // registry can return something valid
-      && $backendUser->isRTE()
+      !($config['readOnly'] ?? false)
       // If RTE is enabled for field
       && isset($config['enableRichtext'])
       && (bool)$config['enableRichtext'] === true
@@ -49,15 +44,10 @@ class RichTextNodeResolver implements NodeResolverInterface
       && isset($config['richtextConfiguration'])
       && is_array($config['richtextConfiguration'])
       // If RTE is not disabled on configuration level
-      && !$config['richtextConfiguration']['disabled']
+      && !($config['richtextConfiguration']['disabled'] ?? false)
     ) {
       return RichTextElement::class;
     }
     return null;
-  }
-
-  protected function getBackendUserAuthentication(): BackendUserAuthentication
-  {
-    return $GLOBALS['BE_USER'];
   }
 }
