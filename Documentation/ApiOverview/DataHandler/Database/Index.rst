@@ -864,15 +864,15 @@ Change what is flushed for a record
     :changelog: breaking-111263-1793181136
 
     The hooks `clearPageCacheEval` and `clearCachePostProc` were removed.
-    Their implementations become listeners of the events below.
+    They were replaced by the event listeners below.
 
-The DataHandler flushes the caches with the
-`CacheFlusher <https://docs.typo3.org/permalink/t3coreapi:caching-flush-caches>`_,
+The DataHandler flushes caches using the
+`CacheFlusher <https://docs.typo3.org/permalink/t3coreapi:caching-flush-caches>`_
 which dispatches PSR-14 events:
 
-*   To flush further pages, cache tags, or cache commands for a record, use
+*   To flush other pages, cache tags, or cache commands for a record, use
     `BeforeRecordRelatedCachesAreFlushedEvent <https://docs.typo3.org/permalink/t3coreapi:beforerecordrelatedcachesareflushedevent>`_.
-*   To flush further cache tags or cache groups when a cache command is
+*   To flush other cache tags or cache groups when a cache command is
     flushed, use
     `BeforeCacheFlushEvent <https://docs.typo3.org/permalink/t3coreapi:beforecacheflushevent>`_.
 *   For follow-up work, such as purging a reverse proxy, use

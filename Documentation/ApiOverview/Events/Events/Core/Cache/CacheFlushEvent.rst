@@ -8,7 +8,7 @@
 
 The PSR-14 event :php:`\TYPO3\CMS\Core\Cache\Event\CacheFlushEvent` is
 fired when :ref:`caches <caching>` are to be cleared. Extensions that keep
-data outside of the caches of TYPO3, for example on a search server, flush it
+data outside of TYPO3 caches, for example on a search server, flush it
 in a listener.
 
 ..  versionchanged:: 15.0
@@ -16,9 +16,9 @@ in a listener.
 
     The event is dispatched by the
     `CacheFlusher <https://docs.typo3.org/permalink/t3coreapi:caching-flush-caches>`_
-    whenever cache groups are flushed, also by the "Clear cache" actions of
-    the backend and by page TSconfig `TCEMAIN.clearCacheCmd`. Before, only
-    the command `cache:flush` dispatched it.
+    when cache groups are flushed, by "Clear cache" actions in
+    the backend and by page TSconfig `TCEMAIN.clearCacheCmd`. In previous versions
+    of TYPO3, only the command `cache:flush` dispatched the event.
 
 A listener reports an error with :php:`addError()`. The command `cache:flush`
 shows the errors, and the

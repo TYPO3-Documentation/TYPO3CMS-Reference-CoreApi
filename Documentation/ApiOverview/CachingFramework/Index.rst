@@ -230,19 +230,19 @@ option. The command defaults to flush all available cache groups as the
     A cache group that does not exist no longer throws an exception. The
     command reports it as an error.
 
-The command flushes the caches with the
-`CacheFlusher <https://docs.typo3.org/permalink/t3coreapi:caching-flush-caches>`_,
-like the backend and the Install Tool. It dispatches the same events, so a
-listener of
+The command, like the backend and the Install Tool, flushes caches using the
+`CacheFlusher <https://docs.typo3.org/permalink/t3coreapi:caching-flush-caches>`_.
+It dispatches the same events, so a
+listener to
 `AfterCacheFlushedEvent <https://docs.typo3.org/permalink/t3coreapi:aftercacheflushedevent>`_
-learns about every flush. Only `cache:flush --group=di` flushes the cache of
-the dependency injection container without the `CacheFlusher`, and dispatches
-no event.
+is notified when a flush happens. The command `cache:flush --group=di` is the only
+command that flushes the cache of the dependency injection container without
+using the `CacheFlusher`, and therefore does not dispatch an event.
 
-Extensions that register custom caches may listen to the
-:ref:`CacheFlushEvent <CacheFlushEvent>`, but usually the cache flush via cache
-manager groups will suffice to clear those caches, too. The command shows the
-errors that listeners of the event report, and fails.
+Extensions that register custom caches can listen to the
+:ref:`CacheFlushEvent <CacheFlushEvent>`, but usually a cache flush via cache
+manager groups will clear those caches. The command displays errors reported by
+event listeners and fails.
 
 ..  _caching-clearing-flushing-warming-cache-warmup:
 

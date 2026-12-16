@@ -24,42 +24,42 @@ Hooks are being phased-out and no new ones should be created. Dispatch a
 Using hooks
 ===========
 
-The lines of code below are an example of how a hook can be used to perform
-additional actions after the DataHandler has saved records:
+The lines of code below show an example of how a hook can perform additional
+actions after the DataHandler has saved records:
 
 ..  literalinclude:: _ext_localconf_addhook.php
     :caption: EXT:my_extension/ext_localconf.php
 
-This registers the class to the hook `processDatamapClass` inside of
+This registers a class to the hook `processDatamapClass` inside
 :php:`\TYPO3\CMS\Core\DataHandling\DataHandler`. The DataHandler creates an
 object of the class, and calls each of its methods that it knows, if the class
-has it. The method :php:`processDatamap_afterAllOperations()` is called after
-all records of the data map were saved:
+has it. The :php:`processDatamap_afterAllOperations()` method is called after
+the data map records are saved:
 
 ..  literalinclude:: _DataHandlerHook.php
     :caption: EXT:my_extension/Classes/Hook/DataHandlerHook.php
 
-The class has to follow the PSR-4 class name scheme to be available in
+The class has to follow the PSR-4 class naming scheme to be available in
 :ref:`autoloading <autoloading-classes>`.
 
-If we take a look inside of :php-short:`\TYPO3\CMS\Core\DataHandling\DataHandler` we
-find the hook to be called like this:
+If we take a look inside the :php-short:`\TYPO3\CMS\Core\DataHandling\DataHandler`
+we can see how the hook is called:
 
 ..  literalinclude:: _DataHandler.php
     :caption: :php-short:`\TYPO3\CMS\Core\DataHandling\DataHandler` (excerpt)
 
 The array
 :php:`$GLOBALS['TYPO3_CONF_VARS']['SC_OPTIONS']['t3lib/class.t3lib_tcemain.php']['processDatamapClass']`
-is traversed, and an object is created of each class name in it with
+is traversed, and an object is created from each class name using
 :php-short:`\TYPO3\CMS\Core\Utility\GeneralUtility::makeInstance()`. This
-allows many hooks to be called at once. The hook object receives the
-DataHandler as an argument, which gives access to its data.
+means many hooks can be called at once. The hook object receives the
+DataHandler as an argument, which gives it access to the data in the DataHandler.
 
 ..  note::
 
     The name of the hook shown above, `t3lib/class.t3lib_tcemain.php`,
-    refers to an old class name. All these old class
-    names were left in hooks, for obvious reasons of backwards-compatibility.
+    refers to an old class name. The old class names have been left in hooks for
+    reasons of backward-compatibility.
 
 ..  index::
     GeneralUtility; callUserFunction
