@@ -21,7 +21,14 @@ You can use the following methods in
 :php:`FrontendUserAuthentication::setKey($type, $key, $data)`
     Saves data to the session as a string.
 :php:`FrontendUserAuthentication::storeSessionData()`
-    Writes session data so it is available in the next request.
+    Writes the changed session data at once.
+
+The middleware
+:php-short:`\TYPO3\CMS\Frontend\Middleware\FrontendUserAuthenticator`
+calls :php:`storeSessionData()` at the end of each frontend request. Data set
+with :php:`setKey()` is therefore available in the next request without
+further code. Call :php:`storeSessionData()` yourself only when the data must
+be written before the request ends.
 
 ..  _session-data-example-multi-step:
 
