@@ -20,7 +20,7 @@ class UserSessionService
       self::SESSION_KEY,
       $measurementsDto->serialize(),
     );
-    // Important: store session data! Or it is not available in the next request!
+    // Optional: TYPO3 also writes the session data at the end of the request
     $this->getFrontendUser($request)->storeSessionData();
   }
 
