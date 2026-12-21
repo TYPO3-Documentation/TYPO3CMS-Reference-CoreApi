@@ -111,8 +111,16 @@ previous:
     override the extension-wide layer.
 3.  FlexForm data — values the editor entered in the content element's plugin
     tab. These have the highest priority and override both TypoScript layers.
-    Only :typoscript:`settings`, :typoscript:`persistence`, and
-    :typoscript:`view` keys are merged from the FlexForm.
+    Extbase merges only :typoscript:`settings` and :typoscript:`view` from the
+    FlexForm, without the template paths :typoscript:`view.templateRootPaths`,
+    :typoscript:`view.partialRootPaths` and :typoscript:`view.layoutRootPaths`.
+    Configure the template paths and :typoscript:`persistence` in TypoScript.
+
+    The storage folder can also come from the field `pages` (label
+    :guilabel:`Startingpoint`) of the content element, when the form of the
+    plugin shows this field. A listener of the event
+    `BeforeFlexFormConfigurationOverrideEvent <https://docs.typo3.org/permalink/t3coreapi:beforeflexformconfigurationoverrideevent>`_
+    can take the ignored values from the original FlexForm data.
 
 The resulting array has three top-level keys that Extbase uses directly:
 

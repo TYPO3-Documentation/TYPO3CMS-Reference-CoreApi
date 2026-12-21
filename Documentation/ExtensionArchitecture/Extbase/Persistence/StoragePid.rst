@@ -71,12 +71,6 @@ handles the request:
     records or writing
     overrides, as the label is not guaranteed to read the same on every instance
     or in every language.
-#.  **FlexForm** — only if a plugin's FlexForm defines a field bound to
-    :typoscript:`persistence.storagePid`. A FlexForm overrides the storage page
-    only if it deliberately exposes the :typoscript:`persistence` sheet. This is
-    mentioned for completeness — it would be unusual to expose a
-    :typoscript:`persistence.storagePid` FlexForm field on a plugin that already
-    has a :sql:`pages` (Startingpoint) field.
 #.  **PHP, per query** — query settings override everything above. Where in your
     code you set them decides how wide the effect is: inside a single repository
     method only that one query changes; inside an overridden :php:`createQuery()`
@@ -85,6 +79,12 @@ handles the request:
 
 The most specific option that supplies a value is applied; a specific query's
 settings always have the final say.
+
+A FlexForm field bound to :typoscript:`persistence.storagePid` is not part of
+this chain: Extbase does not take :typoscript:`persistence` from the FlexForm
+of a plugin. A listener of the event
+`BeforeFlexFormConfigurationOverrideEvent <https://docs.typo3.org/permalink/t3coreapi:beforeflexformconfigurationoverrideevent>`_
+can take the value from the original FlexForm data.
 
 
 ..  _extbase-persistence-storagepid-backend:
