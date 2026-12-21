@@ -174,6 +174,13 @@ to delegate the rendering to your controller:
 ..  literalinclude:: _Plugins/_plugin.typoscript
     :caption: EXT:my_extension/Configuration/Sets/Main/setup.typoscript
 
+The method
+:php-short:`\MyVendor\MyExtension\Controller\MyController::doSomething()`
+needs the PHP attribute
+:php-short:`\TYPO3\CMS\Core\Attribute\AsAllowedCallable`. Without it, TYPO3
+throws an exception when it renders the plugin. See
+`userFunc <https://docs.typo3.org/permalink/t3tsref:cobj-user-userfunc>`_.
+
 To register such a plugin as content element you can use function
 :php:`ExtensionManagementUtility::addPlugin()` in the TCA overrides, for example
 :file:`EXT:my_extension/Configuration/TCA/Overrides/tt_content.php`:
