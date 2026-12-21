@@ -250,27 +250,25 @@ The configuration looks like this:
 Plugin enhancer
 ---------------
 
-The plugin enhancer works with plugins based on Core functionality.
+The plugin enhancer maps the arguments in the namespace of a plugin, for
+example `tx_myextension_myplugin[user]`. Use it for a plugin that is not based
+on Extbase. For an Extbase plugin, use the
+`Extbase plugin enhancer <https://docs.typo3.org/permalink/t3coreapi:routing-extbase-plugin-enhancer>`_:
+it also maps the controller and the action.
 
-In this example we will map the raw parameters of an URL like this:
+In this example, the plugin of the extension `my_extension` has a "recover
+password" view. We will map the raw parameters of an URL like this:
 
 ..  code-block:: none
 
-    https://example.org/path-to/my-page?id=13&tx_felogin_pi1[forgot]=1&tx_felogin_pi1[user]=82&tx_felogin_pi1[hash]=ABCDEFGHIJKLMNOPQRSTUVWXYZ012345
-
-The result will be an URL like this:
-
-..  code-block:: none
-
-    https://example.org/path-to/my-page/forgot-password/82/ABCDEFGHIJKLMNOPQRSTUVWXYZ012345
+    https://example.org/path-to/my-page?id=13&tx_myextension_myplugin[user]=82&tx_myextension_myplugin[hash]=ABCDEFGHIJKLMNOPQRSTUVWXYZ012345
 
 The base for the plugin enhancer is the configuration of a so-called
-"namespace", in this case `tx_felogin_pi1` - the plugin's namespace.
+"namespace", in this case `tx_myextension_myplugin` - the plugin's namespace.
 
 The plugin enhancer explicitly sets exactly one additional variation for a
-specific use case. For the :doc:`frontend login <ext_felogin:Index>`, we
-would need to set up two configurations of the plugin enhancer for
-"forgot password" and "recover password".
+specific use case. A plugin that needs speaking URLs for several sets of
+arguments needs one configuration of the plugin enhancer for each set.
 
 ..  literalinclude:: _codesnippets/_pluginEnhancer.yaml
     :caption: config/sites/my-site/config.yaml
@@ -280,7 +278,10 @@ will be this:
 
 ..  code-block:: none
 
-    https://example.org/path-to/my-page/forgot-password/82/ABCDEFGHIJKLMNOPQRSTUVWXYZ012345
+    https://example.org/path-to/my-page/recover-password/82/ABCDEFGHIJKLMNOPQRSTUVWXYZ012345?cHash=...
+
+TYPO3 adds the `cHash` argument, because no static aspect maps the values of
+`user` and `hash`.
 
 ..  note::
     If the input given to generate the URL does not match, the
