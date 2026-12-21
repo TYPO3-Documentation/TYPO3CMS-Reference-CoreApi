@@ -8,23 +8,34 @@
 Target
 ======
 
-The `target` frontend request attribute provides the target of an eID
-request: the value that is registered for the eID in
-`eID_include <https://docs.typo3.org/permalink/t3coreapi:typo3confvars-fe-eid-include>`_.
-The eID middleware sets this attribute and calls the target with this
-request. The rest of the middleware chain does not run, so only the target
-itself gets the attribute.
+The `target` request attribute is only set for eID requests.
 
-Example:
+An eID request calls a PHP method directly, without rendering a page. You
+register the method under a name of your choice, the eID, in
+`eID_include <https://docs.typo3.org/permalink/t3coreapi:typo3confvars-fe-eid-include>`_:
+
+..  code-block:: php
+    :caption: EXT:my_extension/ext_localconf.php
+
+    $GLOBALS['TYPO3_CONF_VARS']['FE']['eID_include']['my_eid']
+        = \MyVendor\MyExtension\Controller\MyEidController::class . '::handle';
+
+A request to `https://example.org/?eID=my_eid` now calls this method. Inside
+the method, the `target` attribute contains the value
+`MyVendor\\MyExtension\\Controller\\MyEidController::handle`. TYPO3 uses this
+attribute internally to find the method it calls. If you need it in the
+method, read it like this:
 
 ..  code-block:: php
     :caption: EXT:my_extension/Classes/Controller/MyEidController.php (excerpt)
 
     $target = $request->getAttribute('target');
 
-In the backend, the target of a route is not a request attribute. It is the
-option `target` of the
-`route <https://docs.typo3.org/permalink/t3coreapi:typo3-request-attribute-route>`_:
+Backend requests have no `target` attribute. In the backend, every URL belongs
+to a route, and the name of the controller method for the route is in the
+`target` option. TYPO3 stores the route in the request attribute
+`route <https://docs.typo3.org/permalink/t3coreapi:typo3-request-attribute-route>`_,
+so you read the target from that:
 
 ..  code-block:: php
     :caption: EXT:my_extension/Classes/Controller/MyBackendController.php (excerpt)
