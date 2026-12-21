@@ -66,15 +66,17 @@ the form token is valid like this:
         // create a flash message for an invalid token
     }
 
-As it is recommended to use :php:`FormProtectionFactory->createForRequest()`
-to auto-detect which type is needed, one can also create a specific type
-directly:
+The recommended method is
+:php-short:`\TYPO3\CMS\Core\FormProtection\FormProtectionFactory::createFromRequest()`:
+it detects the needed type from the request. To create a specific type
+directly, use
+:php-short:`\TYPO3\CMS\Core\FormProtection\FormProtectionFactory::createForType()`:
 
 ..  code-block:: php
     :caption: EXT:my_extension/Classes/Controller/FormProtectionExample.php (Excerpt)
 
     // For backend
-    $formProtection = $this->formProtectionFactory->createFromType('backend');
+    $formProtection = $this->formProtectionFactory->createForType('backend');
 
     // For frontend
-    $formProtection = $this->formProtectionFactory->createFromType('frontend');
+    $formProtection = $this->formProtectionFactory->createForType('frontend');
