@@ -33,8 +33,11 @@ The backend interface is divided into the following main areas:
     The logo can be configured using
     :php:`$GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['backend']['backendLogo']`.
 
-    Additional toolbar items can be registered via
-    :php:`$GLOBALS['TYPO3_CONF_VARS']['BE']['toolbarItems']`.
+    An additional toolbar item is a class that implements
+    :php-short:`\TYPO3\CMS\Backend\Toolbar\ToolbarItemInterface`. With
+    autoconfiguration, TYPO3 tags such a class with the service tag
+    `backend.toolbar.item`, which registers the item. The toolbar shows the
+    item when its method `checkAccess()` returns `true`.
 
 2.  Module menu
 
