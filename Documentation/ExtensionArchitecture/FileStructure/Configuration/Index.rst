@@ -61,7 +61,7 @@ The typical file structure is:
                 *   config.yaml
                 *   page.tsconfig
                 *   settings.yaml
-                *   settings.defintions.yaml
+                *   settings.definitions.yaml
                 *   setup.typoscript
                 *   ...
 
