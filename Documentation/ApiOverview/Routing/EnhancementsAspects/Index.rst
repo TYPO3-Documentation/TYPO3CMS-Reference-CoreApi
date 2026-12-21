@@ -638,21 +638,25 @@ separately, for instance, to redirect to the list page:
 Behind the scenes of routing in TYPO3
 =====================================
 
-While accessing a page in TYPO3 in the frontend, the arguments of the URL are
-available as a :php-short:`\TYPO3\CMS\Core\Routing\PageArguments` object in
-the request attribute `routing`. TYPO3 also adds the arguments that it
-resolves from the path to the query parameters of the request
-(:php:`$request->getQueryParams()`). The global :php:`$_GET` array holds only
-the query string of the URL, not the arguments from the path. The
-:php-short:`\TYPO3\CMS\Core\Routing\PageArguments` object is then used to
-sign and verify the parameters, to ensure that they are valid, when handing
-them further down the frontend request chain.
+In the frontend, the request holds the arguments of the URL in two places:
+
+*   The request attribute `routing` holds them as a
+    :php-short:`\TYPO3\CMS\Core\Routing\PageArguments` object.
+*   :php:`$request->getQueryParams()` holds the query parameters, plus the
+    arguments that TYPO3 resolves from the path.
+
+The global :php:`$_GET` array holds only the query string of the URL. It does
+not hold the arguments from the path.
 
 ..  versionchanged:: 14.0
     :changelog: breaking-108113-1763081388
 
     TYPO3 no longer writes the query parameters of the request back into
     :php:`$_GET`.
+
+TYPO3 uses the :php-short:`\TYPO3\CMS\Core\Routing\PageArguments` object to
+sign and verify the parameters before it hands them further down the frontend
+request chain.
 
 If there are dynamic parameters (= parameters which are not strictly limited), a
 verification GET parameter `cHash` is added, which **can and should not be
