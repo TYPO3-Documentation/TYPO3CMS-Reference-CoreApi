@@ -80,11 +80,12 @@ handles the request:
 The most specific option that supplies a value is applied; a specific query's
 settings always have the final say.
 
-A FlexForm field bound to :typoscript:`persistence.storagePid` is not part of
-this chain: Extbase does not take :typoscript:`persistence` from the FlexForm
-of a plugin. A listener of the event
+Extbase does not take :typoscript:`persistence` from the FlexForm of a
+plugin. A FlexForm field bound to :typoscript:`persistence.storagePid`
+therefore does not set the storage page. To use the value of such a field, a
+listener of the event
 `BeforeFlexFormConfigurationOverrideEvent <https://docs.typo3.org/permalink/t3coreapi:beforeflexformconfigurationoverrideevent>`_
-can take the value from the original FlexForm data.
+can take it from the original FlexForm data.
 
 
 ..  _extbase-persistence-storagepid-backend:

@@ -112,9 +112,9 @@ previous:
 3.  FlexForm data — values the editor entered in the content element's plugin
     tab. These have the highest priority and override both TypoScript layers.
     Extbase merges only :typoscript:`settings` and :typoscript:`view` from the
-    FlexForm, without the template paths :typoscript:`view.templateRootPaths`,
-    :typoscript:`view.partialRootPaths` and :typoscript:`view.layoutRootPaths`.
-    Configure the template paths and :typoscript:`persistence` in TypoScript.
+    FlexForm. It ignores :typoscript:`persistence` and the template paths
+    :typoscript:`view.templateRootPaths`, :typoscript:`view.partialRootPaths`
+    and :typoscript:`view.layoutRootPaths`. Configure them in TypoScript.
 
     The storage folder can also come from the field `pages` (label
     :guilabel:`Startingpoint`) of the content element, when the form of the
