@@ -52,8 +52,8 @@ as follows:
         for :ref:`Class Loading <composer-class-loader>` is switched off or is
         only valid for one request.
 
-Other settings, for example the log of deprecated function calls and the
-field names in the backend forms, do not depend on the context. They are
+Other settings do not depend on the context, for example the log of
+deprecated function calls and the field names in the backend forms. They are
 values of the
 `configuration presets <https://docs.typo3.org/permalink/t3coreapi:application-context-configuration-presets>`_.
 
@@ -354,10 +354,11 @@ which one wins? It depends on the `ApplicationContext` that is set. If the
 priority. If the `Development ApplicationContext` is set, then the DebugPreset
 gets 20 more priority points.
 
-Each of the 3 files lists the TYPO3 configuration values of its preset. The
+The `ApplicationContext` selects the preset during the installation. The
 installation writes the values of the preset with the highest priority into
-`settings.php`. So the `ApplicationContext` during the installation selects
-the preset: Live or Debug.
+`settings.php`: the Live preset in the `Production` context, the Debug preset
+in the `Development` context. Each of the 3 files lists the TYPO3
+configuration values of its preset.
 
 Changing the `ApplicationContext` later does not change these values. To
 change them, choose a preset in the install tool under
@@ -366,10 +367,10 @@ change them, choose a preset in the install tool under
 
 The Debug preset sets these values, among others:
 
-*   `BE/debug`: in the backend, the corresponding table field is displayed in
-    square brackets after each label when editing data records.
-*   The deprecation log: obsolete (deprecated) function calls are logged in
-    an additional log file.
+*   `BE/debug`: the backend forms show the field name in square brackets
+    after each label.
+*   The deprecation log: TYPO3 writes calls of deprecated functions into an
+    additional log file.
 *   `SYS/displayErrors` and `SYS/devIPmask`: the error page shows details of
     the error.
 
