@@ -246,8 +246,8 @@ Workspace-related API for backend modules
 
 :php:`BackendUtility::workspaceOL()`
    Overlaying record with workspace version if any. Works like
-   :php-short:`\TYPO3\CMS\Core\Domain\Repository\PageRepository::versionOL()`
-   does, but for the backend. Input record must
+   :php-short:`\TYPO3\CMS\Core\Domain\Repository\PageRepository::versionOL()`,
+    but for the backend. Input record must
    have fields only from the table (no pseudo fields) and the record is
    passed by reference.
 
@@ -355,19 +355,19 @@ corresponding entry in the :sql:`sys_workspace` table.
 Using DataHandler with workspaces
 =================================
 
-Since admin users are also restricted by the workspace it is not
-possible to save any live records when in a workspace. Records of a table
-without versioning are the exception, in two cases:
+Even for administrators, DataHandler blocks saving live records while in a draft
+workspace. The only exceptions are non-versioned tables, which can be saved live
+in two cases:
 
 *   The table sets the TCA option
     `versioningWS_alwaysAllowLiveEdit <https://docs.typo3.org/permalink/t3tca:ctrl-reference-versioningws-alwaysallowliveedit>`_.
-    Then its records can be saved live in every workspace. An example is the
-    table `be_users`: users update their user profile in the module
-    :guilabel:`User Settings` while they are in a draft workspace, and the
-    DataHandler saves their live user record.
+    Its records can then be edited in every workspace. The table `be_users`
+    does this, so that users can change their profile in the module
+    :guilabel:`User Settings` while they are working in a workspace.
 *   The workspace has the option
     :guilabel:`Allow "live" editing of records from tables without versioning`
-    (field `live_edit`) set.
+    (field `live_edit`) set. Records of all tables without versioning can
+    then be edited in this workspace.
 
 
 ..  _workspaces-moving:
