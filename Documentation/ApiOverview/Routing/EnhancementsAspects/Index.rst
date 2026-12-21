@@ -250,25 +250,33 @@ The configuration looks like this:
 Plugin enhancer
 ---------------
 
-The plugin enhancer maps the arguments in the namespace of a plugin, for
-example `tx_myextension_myplugin[user]`. Use it for a plugin that is not based
-on Extbase. For an Extbase plugin, use the
-`Extbase plugin enhancer <https://docs.typo3.org/permalink/t3coreapi:routing-extbase-plugin-enhancer>`_:
-it also maps the controller and the action.
+A plugin enhancer turns the arguments of a plugin into readable segments of
+a URL path. A plugin puts its arguments under a name, its namespace, so that
+they do not conflict with the arguments of other plugins on the same page. In
+`tx_myextension_myplugin[user]=82`, the namespace is `tx_myextension_myplugin`
+and the argument is `user`.
 
-In this example, the plugin of the extension `my_extension` has a "recover
-password" view. We will map the raw parameters of an URL like this:
+Use the plugin enhancer for plugins that are not based on Extbase. For Extbase
+plugins, use the
+`Extbase plugin enhancer <https://docs.typo3.org/permalink/t3coreapi:routing-extbase-plugin-enhancer>`_,
+which maps the controller and the action.
+
+In the following example, a plugin in `my_extension` has a "recover
+password" view on page 13.
+
+Without a plugin enhancer, a link to this view would look like this:
 
 ..  code-block:: none
 
     https://example.org/path-to/my-page?id=13&tx_myextension_myplugin[user]=82&tx_myextension_myplugin[hash]=ABCDEFGHIJKLMNOPQRSTUVWXYZ012345
 
-The base for the plugin enhancer is the configuration of a so-called
-"namespace", in this case `tx_myextension_myplugin` - the plugin's namespace.
+In the yaml configuration, the `namespace` option of the enhancer must match the namespace of the plugin.
+The enhancer then turns the arguments `user` and `hash` into segments of the
+URL path.
 
-The plugin enhancer explicitly sets exactly one additional variation for a
-specific use case. A plugin that needs speaking URLs for several sets of
-arguments needs one configuration of the plugin enhancer for each set.
+Each configuration of the plugin enhancer has one `routePath`, so it creates
+readable URLs for one view of a plugin. If a plugin has several views that
+need readable URLs, add one configuration for each view.
 
 ..  literalinclude:: _codesnippets/_pluginEnhancer.yaml
     :caption: config/sites/my-site/config.yaml
