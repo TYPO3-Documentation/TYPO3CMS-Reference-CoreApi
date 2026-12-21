@@ -190,6 +190,7 @@ The following attributes are available in **frontend** context:
 *   :ref:`Normalized parameters <typo3-request-attribute-normalizedparams>`
 *   :ref:`Routing <typo3-request-attribute-routing>`
 *   :ref:`Site <typo3-request-attribute-site>`
+*   :ref:`Target <typo3-request-attribute-target>` (eID requests only)
 
 The following attributes are available in **backend** context:
 
@@ -200,4 +201,3 @@ The following attributes are available in **backend** context:
 *   :ref:`Normalized parameters <typo3-request-attribute-normalizedparams>`
 *   :ref:`Route <typo3-request-attribute-route>`
 *   :ref:`Site <typo3-request-attribute-site>`
-*   :ref:`Target <typo3-request-attribute-target>`
