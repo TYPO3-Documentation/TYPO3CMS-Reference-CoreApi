@@ -574,9 +574,9 @@ instead of the original action. The default implementation either dispatches bac
 to the referring action (re-displaying the form with validation errors) or
 returns a plain `HTTP 400 Bad Request <https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/400>`_ text response.
 
-Two argument errors do not reach :php:`errorAction()`: a record that is not
-found and a missing required argument. Extbase throws an exception for them,
-see
+Extbase does not call :php:`errorAction()` for two argument errors: a record
+that is not found, and a missing required argument. For these errors, Extbase
+throws an exception, see
 `Action arguments and automatic Extbase object resolution <https://docs.typo3.org/permalink/t3coreapi:extbase-controller-action-arguments>`_.
 
 The flash message goes along with the

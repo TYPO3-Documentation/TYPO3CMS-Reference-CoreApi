@@ -140,11 +140,13 @@ splits it on a configurable delimiter:
 Converts a string, Unix timestamp, or array of date parts into a
 :php:`\DateTime` object.
 
-The converter is registered for :php:`\DateTime` only. A request value for a
-parameter or a model property of type :php:`\DateTimeImmutable` fails with
-the exception "TargetType "DateTimeImmutable" is not an enum". Use
-:php:`\DateTime` for values that come from a request. Loading a
-:php:`\DateTimeImmutable` property from the database works, because the
+Use :php:`\DateTime` for values that come from a request. The converter is
+registered for :php:`\DateTime` only. A request value for a parameter or a
+model property of type :php:`\DateTimeImmutable` fails with the exception
+"TargetType "DateTimeImmutable" is not an enum".
+
+A :php:`\DateTimeImmutable` property that Extbase loads from the database
+works, because the
 :php-short:`\TYPO3\CMS\Extbase\Persistence\Generic\Mapper\DataMapper` does not
 use type converters.
 
