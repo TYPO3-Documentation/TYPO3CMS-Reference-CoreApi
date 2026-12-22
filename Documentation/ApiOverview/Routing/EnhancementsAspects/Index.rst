@@ -631,39 +631,43 @@ separately, for instance, to redirect to the list page:
     :caption: EXT:my_extension/Classes/Controller/MyController.php
 
 ..  _routing-aspect-behind-the-scenes:
-..  index:: Routing; Behind the scenes of routing in TYPO3
+..  index:: Routing; Routing in TYPO3: behind the scenes
 
 ..  _routing-advanced-routing-configuration-behind-scenes-routing:
 
-Behind the scenes of routing in TYPO3
-=====================================
+Routing in TYPO3: behind the scenes
+===================================
 
-In the frontend, the request holds the arguments of the URL in two places:
+The URL arguments of a specific frontend request are available in two places:
 
-*   The request attribute `routing` holds them as a
-    :php-short:`\TYPO3\CMS\Core\Routing\PageArguments` object.
-*   :php:`$request->getQueryParams()` holds the query parameters, plus the
-    arguments that TYPO3 resolves from the path.
+*   The request has a `routing` attribute that contains a :php-short:`\TYPO3\CMS\Core\Routing\PageArguments` object.
+*   :php:`$request->getQueryParams()` returns an array of the arguments.
 
-The global :php:`$_GET` array holds only the query string of the URL. It does
-not hold the arguments from the path.
+Both contain all the URL arguments: the arguments that TYPO3 resolves from the path
+plus the arguments from the query string.
+
+In contrast, the global :php:`$_GET` array contains only the query string
+arguments.
 
 ..  versionchanged:: 14.0
     :changelog: breaking-108113-1763081388
 
-    TYPO3 no longer writes the query parameters of the request back into
+    TYPO3 no longer writes request query parameters back into
     :php:`$_GET`.
 
-TYPO3 uses the :php-short:`\TYPO3\CMS\Core\Routing\PageArguments` object to
-sign and verify the parameters before it hands them further down the frontend
-request chain.
+In addition, the :php-short:`\TYPO3\CMS\Core\Routing\PageArguments` object in the `routing`
+request attribute sorts the URL arguments into two groups before it hands it further
+down the frontend request chain:
 
-If there are dynamic parameters (= parameters which are not strictly limited), a
-verification GET parameter `cHash` is added, which **can and should not be
-removed** from the URL. The concept of manually activating or deactivating
-the generation of a `cHash` is not optional anymore, but strictly built-in to
-ensure proper URL handling. If you really have the requirement to not have a
-cHash argument, ensure that all placeholders are having strict definitions
+*   Static: values from the path that are restricted to a fixed set by an aspect.
+*   Dynamic: all other values, such as the arguments after the `?`.
+
+If there are dynamic parameters, a
+verification GET parameter `cHash` is added, which **should not be
+removed** from the URL. Manually activating or deactivating
+the generation of a `cHash` is no longer possible, but strictly built-in to
+ensure proper URL handling. If you really want to not have a
+cHash argument, ensure that all placeholders have strict definitions
 on what could be the result of the page segment (e.g. pagination), and feel
 free to build custom mappers.
 
