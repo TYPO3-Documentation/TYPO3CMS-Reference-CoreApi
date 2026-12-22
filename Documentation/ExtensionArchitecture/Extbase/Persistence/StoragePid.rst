@@ -15,9 +15,9 @@ optional filter you opt into: it is a constraint Extbase adds to the query
 automatically, alongside the language and visibility constraints.
 
 Because it is applied silently, the storagePid is the setting that most often
-makes a query behave differently from what you expect — too few records, too
-many, or the wrong ones. This page collects the whole story: how the value is
-resolved, how to widen it to subpages, and how to override or drop it for a
+makes a query behave unexpectly — too few records, too
+many, or the wrong ones. This documentation covers how the value is
+resolved, how to widen it to subpages, and how to override or ignore it in a
 single query.
 
 ..  contents:: On this page
@@ -30,18 +30,21 @@ single query.
 `storagePid` as a query constraint
 ==================================
 
-When a repository builds a query, Extbase adds a :sql:`WHERE` condition limiting
-the result to records whose :sql:`pid` is one of the configured storage pages.
-The only built-in methods that skip it are :php:`findByUid()` and
-:php:`findByIdentifier()`, which look a record up by its unique identifier
-regardless of page.
+When a repository builds a query, Extbase adds a :sql:`WHERE` condition. The
+condition limits the result set to records with a :sql:`pid` that matches one of the
+configured storage pages. The only methods that skip it are
+the built-in methods :php:`findByUid()` and :php:`findByIdentifier()`, which
+look up records regardless of page.
 
-This matters for two reasons. First, a repository with no configured storagePid
-queries page `0` — see
-:ref:`why storagePid = 0 does not disable the restriction
-<extbase-persistence-storagepid-zero>`. Second, the constraint is resolved
-from several configuration sources that override one another, so the page a query
-actually searches is not always the one you set.
+This has two consequences:
+
+*   If there is no `storagePid` configured, the repository searches page `0`. Records
+    are hardly ever stored there, so the query finds nothing. See
+    `Why storagePid = 0 does not disable the restriction <https://docs.typo3.org/permalink/t3coreapi:extbase-persistence-storagepid-zero>`_.
+*   The `storagePid` can be set in several different places, with each one
+    overriding the one before. The page that a query searches can therefore
+    be different from the one you set. See
+    `the storagePid resolution chain <https://docs.typo3.org/permalink/t3coreapi:extbase-persistence-storagepid-resolution>`_.
 
 
 ..  _extbase-persistence-storagepid-resolution:
@@ -80,12 +83,13 @@ handles the request:
 The most specific option that supplies a value is applied; a specific query's
 settings always have the final say.
 
-Extbase does not take :typoscript:`persistence` from the FlexForm of a
-plugin. A FlexForm field bound to :typoscript:`persistence.storagePid`
-therefore does not set the storage page. To use the value of such a field, a
-listener of the event
+Extbase ignores all :typoscript:`persistence` settings in FlexForms. A
+:typoscript:`persistence.storagePid` FlexForm field will therefore
+have no effect on the storage page. To let editors choose the storage page, use the
+:guilabel:`Startingpoint` field in the content element. If you do need to use the
+FlexForm value, use a
 `BeforeFlexFormConfigurationOverrideEvent <https://docs.typo3.org/permalink/t3coreapi:beforeflexformconfigurationoverrideevent>`_
-can take it from the original FlexForm data.
+listener instead to get it from the FlexForm data.
 
 
 ..  _extbase-persistence-storagepid-backend:
