@@ -14,13 +14,14 @@ The TYPO3 Core provides a generic way of protecting forms against cross-site
 request forgery (CSRF).
 
 ..  attention::
-    This **requires a logged-in user** whether in frontend or backend. CSRF
-    protection is not supported for anonymous users. Without a logged-in user
-    the token will always be :php:`dummyToken`. See :issue:`77403` for details.
+    This **requires a logged-in user** in the frontend or the backend. CSRF
+    protection is not supported for anonymous users: if there are no logged-in users,
+    the token generated is just a :php:`dummyToken`. See :issue:`77403` for details.
 
 For each form in the backend/frontend (or link that changes some data), create a
-token and insert it as a hidden form element. The name of the form element does
-not matter; you only need it to get the form token for verifying it.
+token and insert it as a hidden form element. You can choose any name for the
+hidden field. TYPO3 does not read it: your code reads the token from this field
+and passes it to :php:`validateToken()`.
 
 ..  _csrf-examples:
 
@@ -29,6 +30,7 @@ Examples: Generate and validate a form token
 
 ..  literalinclude:: _FormProtectionExample.php
     :caption: EXT:my_extension/Classes/Controller/FormProtectionExample.php
+    :emphasize-lines: 19
 
 The three parameters of the :php:`generateToken()` method:
 
@@ -53,6 +55,7 @@ the form token is valid like this:
 
 ..  code-block:: php
     :caption: EXT:my_extension/Classes/Controller/FormProtectionExample.php (Excerpt)
+    :emphasize-lines: 2
 
     if ($dataHasBeenSubmitted &&
         $formProtection->validateToken(
@@ -66,11 +69,13 @@ the form token is valid like this:
         // create a flash message for an invalid token
     }
 
-The recommended method is
-:php-short:`\TYPO3\CMS\Core\FormProtection\FormProtectionFactory::createFromRequest()`:
-it detects the needed type from the request. To create a specific type
-directly, use
-:php-short:`\TYPO3\CMS\Core\FormProtection\FormProtectionFactory::createForType()`:
+To get the form protection, use
+:php-short:`\TYPO3\CMS\Core\FormProtection\FormProtectionFactory::createFromRequest()`.
+See :ref:`FormProtectionExample class<_csrf-examples>`  at the top of this page.
+It checks who is logged in and picks the right type: frontend, backend or
+Install Tool. If you know which type you need, you can name it yourself by using
+:php-short:`\TYPO3\CMS\Core\FormProtection\FormProtectionFactory::createForType()`
+instead:
 
 ..  code-block:: php
     :caption: EXT:my_extension/Classes/Controller/FormProtectionExample.php (Excerpt)
