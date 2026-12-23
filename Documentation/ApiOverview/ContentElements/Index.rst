@@ -164,24 +164,29 @@ see chapter
 Plugins without Extbase
 ~~~~~~~~~~~~~~~~~~~~~~~
 
-It is possible to create a plugin without using Extbase by creating a plain PHP
-class as a controller.
+You can create plugins without using Extbase. If you don't use Extbase, you
+need to create a controller using a plain PHP class and then add some TypoScript
+to call the main output method in your controller.
 
-In this case you have to define the TypoScript configuration yourself. A
-:ref:`USER or USER_INT <t3tsref:cobj-user-int>` TypoScript object can be used
-to delegate the rendering to your controller:
+In TypoScript, define your plugin as a
+:ref:`USER or USER_INT <t3tsref:cobj-user-int>` object. `USER` is for output
+that can be cached, for example a list of news. `USER_INT` is for output that
+has to be generated on every request, for example a form or content for a
+logged-in user, and output is therefore slower than with a `USER` object. Set
+the `userFunc` property to the method in your PHP controller class:
 
 ..  literalinclude:: _Plugins/_plugin.typoscript
     :caption: EXT:my_extension/Configuration/Sets/Main/setup.typoscript
+    :emphasize-lines: 1,3
 
-The method
-:php-short:`\MyVendor\MyExtension\Controller\MyController::doSomething()`
-needs the PHP attribute
-:php-short:`\TYPO3\CMS\Core\Attribute\AsAllowedCallable`. Without it, TYPO3
-throws an exception when it renders the plugin. See
+In this example, TypoScript calls the `doSomething()` method. Add the
+PHP attribute :php-short:`\TYPO3\CMS\Core\Attribute\AsAllowedCallable` to this
+method in your PHP class to allow TYPO3 to call it from TypoScript. Without the attribute, you
+get an error and the plugin is not shown. For details, see
 `userFunc <https://docs.typo3.org/permalink/t3tsref:cobj-user-userfunc>`_.
 
-To register such a plugin as content element you can use function
+Finally, allow editors to add the plugin to a page as a content element by
+registering it with
 :php:`ExtensionManagementUtility::addPlugin()` in the TCA overrides, for example
 :file:`EXT:my_extension/Configuration/TCA/Overrides/tt_content.php`:
 
