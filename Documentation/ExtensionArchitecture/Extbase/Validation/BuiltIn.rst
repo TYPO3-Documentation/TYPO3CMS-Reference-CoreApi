@@ -524,10 +524,10 @@ Customizing error messages
 ==========================
 
 Every built-in validator accepts one or more message options that replace the
-default error text. Pass a plain string or a translation key. A translation key
-needs the `LLL:` prefix, also in the translation domain syntax:
-`LLL:my_extension.messages:key`. Without the prefix, the key is not translated:
-the visitor sees the key.
+default error text. Pass a plain string or a translation key. Translation keys
+need the `LLL:` prefix, even if they use the translation domain syntax:
+`LLL:my_extension.messages:key`. Without the prefix, the key is not translated
+and visitors see the key itself.
 
 The option key for each message is the name of the corresponding
 :php:`protected string $…Message` property in the validator class — for
@@ -545,8 +545,8 @@ given validator, check its :php:`$supportedOptions` array in the source at
     ])]
     protected string $title = '';
 
-An empty string triggers `emptyMessage`. `nullMessage` is used only when the
-value is :php:`null`.
+If the value is an empty string, `emptyMessage` is used. `nullMessage` is only
+used if the value is :php:`null`.
 
 ..  code-block:: php
     :caption: Custom inline message (useful during development)

@@ -78,15 +78,15 @@ Key points:
 *   The error code is an arbitrary integer that must be unique across your
     extension. Using the Unix timestamp at the time of writing is a convenient
     way to generate a unique number.
-*   :php:`translateErrorMessage()` translates a key only if it starts with
-    `LLL:`, or if you pass the extension name as the second argument. Any
-    other string is returned as it is. Validator messages therefore need the
-    `LLL:` prefix, also in the
+*   :php:`translateErrorMessage()` only translates a key if it starts with
+    `LLL:`, or if the extension name is passed as the second argument. Any
+    other string is returned unchanged. Validator messages therefore need the
+    `LLL:` prefix, even if they use the
     :ref:`translation domain syntax <extbase-upgrading-translation-domain-syntax>`:
     `LLL:my_extension.messages:some.key` resolves to
     :file:`EXT:my_extension/Resources/Private/Language/locallang.xlf`. Without
-    the prefix, the visitor sees the key, not the translation. The same applies
-    to the message options of the built-in validators.
+    the prefix, visitors see the key instead of the translation. The
+    message options of the built-in validators also need the prefix.
 
 
 ..  _extbase-validation-custom-property-errors:
