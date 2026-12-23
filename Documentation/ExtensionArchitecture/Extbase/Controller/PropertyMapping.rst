@@ -69,11 +69,17 @@ If a type converter returns an error, for example because a string cannot be
 converted to an integer, Extbase calls :php:`errorAction()` instead of the action
 method.
 
-If a UID does not exist in the database, the conversion throws a
-:php:`\TYPO3\CMS\Extbase\Property\Exception\TargetNotFoundException`. Extbase
-then calls neither the action method nor :php:`errorAction()`. To display the
-"page not found" page instead, see
-`MVC error handling: the mvc block <https://docs.typo3.org/permalink/t3coreapi:extbase-configuration-typoscript-mvc>`_.
+If a UID does not exist in the database, the result depends on whether the
+parameter is required:
+
+*   If the parameter is required, Extbase throws a
+    :php-short:`\TYPO3\CMS\Extbase\Property\Exception\TargetNotFoundException`
+    and calls neither the action method nor :php:`errorAction()`. To display the
+    "page not found" page instead, see
+    `MVC error handling: the mvc block <https://docs.typo3.org/permalink/t3coreapi:extbase-configuration-typoscript-mvc>`_.
+*   If the parameter has a default value, for example
+    :php:`?Conference $conference = null`, Extbase calls the action method with
+    the default value.
 
 For any type not covered by the built-in converters, you can register a custom
 type converter — see

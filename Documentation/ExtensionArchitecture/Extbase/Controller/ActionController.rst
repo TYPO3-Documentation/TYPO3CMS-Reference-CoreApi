@@ -92,9 +92,9 @@ directly to :php:`showAction()`. A manual repository call is not necessary.
 
 The lookup ignores the storagePid restriction but always respects enableFields
 — hidden records, records outside their starttime/endtime window, deleted
-records, and records from other workspaces will not be resolved. If the record
-cannot be found, Extbase throws a
-:php:`\TYPO3\CMS\Extbase\Property\Exception\TargetNotFoundException`
+records, and records from other workspaces will not be resolved. If the parameter
+is required, as in this example, and the record cannot be found, Extbase throws a
+:php-short:`\TYPO3\CMS\Extbase\Property\Exception\TargetNotFoundException`
 and does not call :php:`errorAction()`.
 
 Optional parameters require a default value. A nullable type alone
@@ -109,11 +109,15 @@ do for a missing argument. Always combine the nullable type with a default:
 
     public function showAction(?Conference $conference = null): ResponseInterface { ... }
 
+If a parameter has a default value, Extbase calls the action with this value if
+the argument is missing from the request or the record cannot be found. In the
+example above, :php:`$conference` is then :php:`null`.
+
 If an argument is missing from the request and there is no default value, Extbase
 throws a
-:php:`\TYPO3\CMS\Extbase\Mvc\Controller\Exception\RequiredArgumentMissingException`
+:php-short:`\TYPO3\CMS\Extbase\Mvc\Controller\Exception\RequiredArgumentMissingException`
 and does not call :php:`errorAction()`. To display the "page not found" page
-instead if a record cannot be found or an argument is missing, see
+instead of the exception for a missing record or a missing argument, see
 `MVC error handling: the mvc block <https://docs.typo3.org/permalink/t3coreapi:extbase-configuration-typoscript-mvc>`_.
 
 ..  seealso::
@@ -574,9 +578,9 @@ instead of the original action. The default implementation either dispatches bac
 to the referring action (re-displaying the form with validation errors) or
 returns a plain `HTTP 400 Bad Request <https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/400>`_ text response.
 
-There are two argument errors for which Extbase does not call
-:php:`errorAction()`: a record that cannot be found and a required argument that
-is missing. Extbase throws an exception instead, see
+There are two errors with required arguments for which Extbase does not call
+:php:`errorAction()`: the record cannot be found, or the argument is missing from
+the request. Extbase throws an exception instead, see
 `Action arguments and automatic Extbase object resolution <https://docs.typo3.org/permalink/t3coreapi:extbase-controller-action-arguments>`_.
 
 The flash message goes along with the

@@ -534,16 +534,16 @@ The action is valid, but Extbase cannot build its arguments. This happens during
 different:
 
 :typoscript:`showPageNotFoundIfTargetNotFoundException <t3tsref:plugin-mvc-showpagenotfoundiftargetnotfoundexception>`
-    The argument references a domain object that **no longer exists** — for
+    A required argument references a domain object that **no longer exists** — for
     example :samp:`?tx_myextension_conferencelist[conference]=999` where
     conference 999 was deleted. Without this setting Extbase throws a
-    :php:`\TYPO3\CMS\Extbase\Property\Exception\TargetNotFoundException`; with it,
+    :php-short:`\TYPO3\CMS\Extbase\Property\Exception\TargetNotFoundException`; with it,
     the 404 page is shown. This is the typical "linked record was deleted" case.
 
 :typoscript:`showPageNotFoundIfRequiredArgumentIsMissingException <t3tsref:plugin-mvc-showpagenotfoundifrequiredargumentismissingexception>`
     A **required** argument is absent — the URL omits an argument that the
     action declares as mandatory. Without this setting, Extbase throws a
-    :php:`\TYPO3\CMS\Extbase\Mvc\Controller\Exception\RequiredArgumentMissingException`; with
+    :php-short:`\TYPO3\CMS\Extbase\Mvc\Controller\Exception\RequiredArgumentMissingException`; with
     it, the 404 page is shown.
 
 For behavior beyond "show the 404 page", for example, logging, redirects, custom error
