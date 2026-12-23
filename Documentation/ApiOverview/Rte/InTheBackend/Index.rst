@@ -42,6 +42,7 @@ This works for FlexForms too:
 
 ..  hint::
 
-    If the Rich Text Editor is not displayed, check that `enableRichtext` is
-    set. Also check that page TSconfig does not disable the editor with
-    `RTE.default.disabled` or `RTE.config.<table>.<field>.disabled`.
+    The Rich Text Editor is only displayed for fields with
+    `enableRichtext` set to true. It can be turned off in page TSconfig, using
+    `RTE.default.disabled` for all fields or
+    `RTE.config.<table>.<field>.disabled` for a single field.
