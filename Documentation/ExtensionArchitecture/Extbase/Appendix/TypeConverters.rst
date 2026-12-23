@@ -134,21 +134,11 @@ splits it on a configurable delimiter:
 
 :Class: :php-short:`\TYPO3\CMS\Extbase\Property\TypeConverter\DateTimeConverter`
 :Sources: :php:`string`, :php:`integer`, :php:`array`
-:Target: :php:`\DateTime`
+:Target: :php:`DateTime` (or :php:`DateTimeImmutable`)
 :Priority: 10
 
 Converts a string, Unix timestamp, or array of date parts into a
-:php:`\DateTime` object.
-
-This converter is only registered for :php:`\DateTime`. If a request contains a
-value for a parameter or a model property of type :php:`\DateTimeImmutable`, an
-exception is thrown: `TargetType "DateTimeImmutable" is not an enum`. Use
-:php:`\DateTime` for values that come from a request.
-
-:php:`\DateTimeImmutable` properties that Extbase loads from the database are not
-affected, because the
-:php-short:`\TYPO3\CMS\Extbase\Persistence\Generic\Mapper\DataMapper` does not
-use type converters.
+:php:`\DateTime` or :php:`\DateTimeImmutable` object.
 
 :php:`DateTimeConverter::CONFIGURATION_DATE_FORMAT`
     The format string passed to :php:`\DateTime::createFromFormat()`. Defaults

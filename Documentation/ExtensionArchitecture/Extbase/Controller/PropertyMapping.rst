@@ -43,13 +43,10 @@ parameter and runs the matching type converter:
     the identity of an existing record and its changed values in one request.
     The same mechanism works for child relations: a nested array with its own
     `__identity` key identifies a related object.
-*   A parameter typed as
-    `\DateTime <https://www.php.net/manual/en/class.datetime.php>`_
-    parses the string value according to a configurable format. There is no
-    type converter for
-    `\DateTimeImmutable <https://www.php.net/manual/en/class.datetimeimmutable.php>`_,
-    so property mapping fails for parameters and submitted model properties of
-    this type.
+*   A parameter typed as a
+    `\DateTime <https://www.php.net/manual/en/class.datetime.php>`_ or
+    `\DateTimeImmutable <https://www.php.net/manual/en/class.datetimeimmutable.php>`_
+    parses the string value according to a configurable format.
 *   A parameter typed as :php:`array` receives the submitted array directly —
     useful for multi-select inputs and other array-valued form fields.
 *   A parameter typed as a backed PHP enum is converted from its scalar backing
