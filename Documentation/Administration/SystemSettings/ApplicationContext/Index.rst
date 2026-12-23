@@ -20,8 +20,9 @@ as follows:
 
 *   Production
 
-    *   By default, an error in a content object does not stop the page. In
-        place of the content object, the frontend only displays:
+    *   By default, an error in a content object does not stop the page from
+        being displayed. In place of the content object, the frontend only
+        displays:
         `Oops, an error occurred! Request: {requestId}`.
     *   The :ref:`Dependency injection <dependency-injection>` cache can not be
         cleared by :guilabel:`Clear All Cache` button, and has to be emptied
@@ -35,9 +36,9 @@ as follows:
 
 *   Development
 
-    *   By default, an error in a content object is not caught. The frontend
-        shows an error page in place of the page. How much detail the error page
-        shows depends on the settings `displayErrors` and `devIPmask`, not
+    *   By default, an error in a content object is not caught and the frontend
+        displays an error page instead. The amount of detail on the error page
+        depends on the `displayErrors` and `devIPmask` settings, not
         on the context.
     *   The :guilabel:`Clear All Cache` button at the top right also clears
         the :ref:`Dependency injection <dependency-injection>` cache.
@@ -53,8 +54,8 @@ as follows:
         only valid for one request.
 
 Other settings do not depend on the context, for example the log of
-deprecated function calls and the field names in the backend forms. They are
-values of the
+deprecated function calls and the field names in backend forms. They are part of
+the
 `configuration presets <https://docs.typo3.org/permalink/t3coreapi:application-context-configuration-presets>`_.
 
 ..  contents:: Table of Contents
@@ -253,8 +254,8 @@ or with an `ApplicationContext` divided several times by a slash (`/`). The
 first part is always the root `ApplicationContext` and must always be either
 `Production`, `Development` or `Testing`.
 
-Any other root `ApplicationContext` makes TYPO3 stop at boot with an
-exception (code 1335436551).
+If the root `ApplicationContext` has any other value, TYPO3 stops at boot with
+an exception (code 1335436551).
 
 ..  _parent-application-context:
 
@@ -354,27 +355,27 @@ which one wins? It depends on the `ApplicationContext` that is set. If the
 priority. If the `Development ApplicationContext` is set, then the DebugPreset
 gets 20 more priority points.
 
-The `ApplicationContext` selects the preset during the installation. The
-installation writes the values of the preset with the highest priority into
-`settings.php`: the Live preset in the `Production` context, the Debug preset
-in the `Development` context. Each of the 3 files lists the TYPO3
-configuration values of its preset.
+Each of the 3 files contains the TYPO3 configuration values of its preset. The
+`ApplicationContext` determines which preset is selected during installation. The
+values of the preset with the highest priority are written to `settings.php`: the
+LivePreset in the `Production` context and the DebugPreset in the `Development`
+context.
 
-Changing the `ApplicationContext` later does not change these values. To
+These values do not change if the `ApplicationContext` is changed later. To
 change them, choose a preset in the install tool under
 :guilabel:`Settings > Configuration Presets`, or set the values in
 `settings.php` or `additional.php`.
 
-The Debug preset sets these values, among others:
+The DebugPreset sets the following values, among others:
 
-*   `BE/debug`: the backend forms show the field name in square brackets
-    after each label.
-*   The deprecation log: TYPO3 writes calls of deprecated functions into an
+*   `BE/debug`: the field name is displayed in square brackets after each label
+    in backend forms.
+*   The deprecation log: calls to deprecated functions are written to an
     additional log file.
-*   `SYS/displayErrors` and `SYS/devIPmask`: the error page shows details of
-    the error.
+*   `SYS/displayErrors` and `SYS/devIPmask`: error details are displayed on the
+    error page.
 
-The Live preset switches these values off.
+The LivePreset turns these settings off.
 
 ..  attention::
     You can set the presets manually in the install tool. However, this has no

@@ -50,9 +50,9 @@ can add them in the :guilabel:`System > Settings > Manage System Maintainers`
 configuration.
 Alternatively, set the
 `application context <https://docs.typo3.org/permalink/t3coreapi:application-context>`_
-to `Development` with the environment variable `TYPO3_CONTEXT`. This gives all
-admin users system maintainer access. The Install Tool cannot set the
-application context.
+to `Development` using the `TYPO3_CONTEXT` environment variable. All admin users
+will then have system maintainer access. The application context cannot be set in
+the Install Tool.
 
 ..  figure:: /Images/AutomaticScreenshots/UserManagement/SystemMaintainer.png
     :alt: Screenshot of the TYPO3 backend as seen by a System Maintainer.
