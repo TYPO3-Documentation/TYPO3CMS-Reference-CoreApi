@@ -42,10 +42,12 @@ During development, it is often useful to log detailed information. In
 production, logging should be limited to important issues—typically messages at
 the `ERROR` level or higher—to reduce disk usage and improve performance.
 
-By default, when the
-`Application Context <https://docs.typo3.org/permalink/t3coreapi:application-context>`_
-is set to `Production`, only messages with a severity of
-:php-short:`\Psr\Log\LogLevel::ERROR` or higher are logged.
+By default, TYPO3 logs messages with a severity of
+:php-short:`\Psr\Log\LogLevel::WARNING` or higher to its log file. This level
+is the same in every
+`Application Context <https://docs.typo3.org/permalink/t3coreapi:application-context>`_,
+including `Production`. To only log errors in production, set the level in the
+default writer configuration to :php-short:`\Psr\Log\LogLevel::ERROR`.
 
 You can also configure different writers for specific log levels. This allows
 you to, for example, write warnings and errors to separate files, or ignore
