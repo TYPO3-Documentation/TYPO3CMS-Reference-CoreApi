@@ -259,30 +259,23 @@ Parent `ApplicationContext`
 ===========================
 
 This section only applies if you have divided the `ApplicationContext` into
-several sections using slashes (`/`). The entire remaining value after the
-first slash is used to instantiate a new `ApplicationContext`. The so-called
-parent `ApplicationContext`. Here you can see how the context is nested:
+several sections using slashes (`/`). TYPO3 removes the last section of the
+value and creates a new `ApplicationContext` from the rest. This is the parent
+`ApplicationContext`. Here you can see how the context is nested:
 
 *   ApplicationContext: `Development/Local/Ddev/Dev2`
 
-    *   Root ApplicationContext: `Development`
-    *   Parent ApplicationContext: `Local/Ddev/Dev2`
+    *   Parent ApplicationContext: `Development/Local/Ddev`
 
-        *   Root ApplicationContext: `Local`
-        *   Parent ApplicationContext: `Ddev/Dev2`
+        *   Parent ApplicationContext: `Development/Local`
 
-            *   Root ApplicationContext: `Ddev`
-            *   Parent ApplicationContext: `Dev2`
+            *   Parent ApplicationContext: `Development`, which has no parent
 
-As written above the root `ApplicationContext` must always be one of the 3
-values: `Production`, `Development` or `Testing`. With the 2nd nesting at the
-latest, the root `ApplicationContext` here is now `Local` and with the 3rd
-nesting `Ddev`. There is no way to query this `root ApplicationContext` in the
-PHP class :php:`ApplicationContext`! You only have the option of using
-`getParent()` to access the next parent `ApplicationContext` and using
-:php:`(string)getParent()` to return the complete `ApplicationContext` as a
-string. This means that `Local/Ddev/Dev2` is returned at level 2
-and `Ddev/Dev2` at level 3.
+All of these contexts have the same root context, `Development`. The
+:php:`getParent()` method returns the parent `ApplicationContext`. To
+get its complete value, cast it to a string: :php:`(string)$context->getParent()`
+returns `Development/Local/Ddev` and
+:php:`(string)$context->getParent()->getParent()` returns `Development/Local`.
 
 ..  _read-application-context:
 
