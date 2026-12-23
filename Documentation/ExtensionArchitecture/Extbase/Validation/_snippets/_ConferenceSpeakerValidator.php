@@ -16,7 +16,7 @@ class ConferenceSpeakerValidator extends AbstractValidator
       $this->addErrorForProperty(
         'speaker',
         $this->translateErrorMessage(
-          'LLL:my_extension.messages:validator.conference.speakerRequired',
+          'my_extension.messages:validator.conference.speakerRequired',
         ),
         1716300100,
       );

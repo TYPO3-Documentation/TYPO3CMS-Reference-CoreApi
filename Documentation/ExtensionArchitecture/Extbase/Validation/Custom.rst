@@ -78,15 +78,12 @@ Key points:
 *   The error code is an arbitrary integer that must be unique across your
     extension. Using the Unix timestamp at the time of writing is a convenient
     way to generate a unique number.
-*   :php:`translateErrorMessage()` only translates a key if it starts with
-    `LLL:`, or if the extension name is passed as the second argument. Any
-    other string is returned unchanged. Validator messages therefore need the
-    `LLL:` prefix, even if they use the
-    :ref:`translation domain syntax <extbase-upgrading-translation-domain-syntax>`:
-    `LLL:my_extension.messages:some.key` resolves to
-    :file:`EXT:my_extension/Resources/Private/Language/locallang.xlf`. Without
-    the prefix, visitors see the key instead of the translation. The
-    message options of the built-in validators also need the prefix.
+*   Translation keys use the domain syntax introduced in TYPO3 v14:
+    `my_extension.messages:some.key` resolves to
+    :file:`EXT:my_extension/Resources/Private/Language/locallang.xlf`. See
+    :ref:`Translation domain syntax
+    <extbase-upgrading-translation-domain-syntax>`
+    for the full syntax including non-default language files.
 
 
 ..  _extbase-validation-custom-property-errors:
@@ -174,7 +171,7 @@ then replace the message at the call site:
 
     #[Validate(SeatCountValidator::class, options: [
         'minimum' => 1,
-        'message' => 'LLL:my_extension.messages:validator.conference.notEnoughSeats.short',
+        'message' => 'my_extension.messages:validator.conference.notEnoughSeats.short',
     ])]
 
 

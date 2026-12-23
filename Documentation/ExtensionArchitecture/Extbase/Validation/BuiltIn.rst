@@ -206,7 +206,7 @@ Class: :php:`\TYPO3\CMS\Extbase\Validation\Validator\RegularExpressionValidator`
 
         #[Validate('RegularExpression', options: [
             'regularExpression' => '/^[a-z0-9\-]+$/',
-            'message' => 'LLL:my_extension.messages:error.slug.invalidCharacters',
+            'message' => 'my_extension.messages:error.slug.invalidCharacters',
         ])]
         protected string $slug = '';
 
@@ -524,10 +524,7 @@ Customizing error messages
 ==========================
 
 Every built-in validator accepts one or more message options that replace the
-default error text. Pass a plain string or a translation key. Translation keys
-need the `LLL:` prefix, even if they use the translation domain syntax:
-`LLL:my_extension.messages:key`. Without the prefix, the key is not translated
-and visitors see the key itself.
+default error text. Pass a plain string or a translation key.
 
 The option key for each message is the name of the corresponding
 :php:`protected string $…Message` property in the validator class — for
@@ -541,7 +538,7 @@ given validator, check its :php:`$supportedOptions` array in the source at
     :caption: Custom message via translation key
 
     #[Validate('NotEmpty', options: [
-        'emptyMessage' => 'LLL:my_extension.messages:error.title.required',
+        'emptyMessage' => 'my_extension.messages:error.title.required',
     ])]
     protected string $title = '';
 
