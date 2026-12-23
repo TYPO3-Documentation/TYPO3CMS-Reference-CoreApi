@@ -440,7 +440,7 @@ Class: :php:`\TYPO3\CMS\Extbase\Validation\Validator\FileExtensionValidator`
     * - `notAllowedMessage`
       - Error message to be shown if the file extension is not allowed.
 
-At least one of `allowedFileExtensions` or `useStorageDefaults` must be
+Either `allowedFileExtensions` or `useStorageDefaults` must be
 set.
 
 
