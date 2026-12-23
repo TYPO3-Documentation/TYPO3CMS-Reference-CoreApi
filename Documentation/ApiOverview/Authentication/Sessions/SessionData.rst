@@ -8,27 +8,34 @@
 Session data
 ============
 
-In the TYPO3 frontend, data can be stored in the current user session.
+A session lets TYPO3 remember data about a website visitor from one request to
+the next, for example the contents of a shopping basket. This also works for
+visitors who are not logged in.
 
-The actual location where the data will be stored is determined by the
+Where TYPO3 stores this data depends on the
 `Session storage configuration <https://docs.typo3.org/permalink/t3coreapi:session-storage>`_.
 
-You can use the following methods in
-:php-short:`\TYPO3\CMS\Frontend\Authentication\FrontendUserAuthentication`:
+To read and save session data in your own PHP code, use the following methods in
+the :php-short:`\TYPO3\CMS\Frontend\Authentication\FrontendUserAuthentication` class:
 
 :php:`FrontendUserAuthentication::getKey($type, $key)`
-    Loads data from the session.
+    Returns the data that was saved under the name :php:`$key`, or :php:`null` if
+    there is none.
 :php:`FrontendUserAuthentication::setKey($type, $key, $data)`
-    Saves data to the session as a string.
+    Adds data to the session under the name :php:`$key`, or replaces the data that
+    is already there.
 :php:`FrontendUserAuthentication::storeSessionData()`
-    Writes the changed session data at once.
+    Saves all changes now, instead of at the end of the request.
+
+Setting :php:`$type` to `ses` saves the data until the session ends and setting
+it to `user` saves it permanently for a particular logged-in user.
 
 The middleware
 :php-short:`\TYPO3\CMS\Frontend\Middleware\FrontendUserAuthenticator`
-calls :php:`storeSessionData()` at the end of each frontend request. Data set
-with :php:`setKey()` is therefore available in the next request without
-further code. Call :php:`storeSessionData()` yourself only when the data must
-be written before the request ends.
+automatically calls :php:`storeSessionData()` at the end of each frontend
+request, so data set with :php:`setKey()` will then be available in the next
+request. Only call :php:`storeSessionData()` yourself if the data needs to be
+saved before the request ends.
 
 ..  _session-data-example-multi-step:
 
