@@ -54,11 +54,11 @@ file in one of the following file paths:
 ..  include:: /_includes/_EnableInstallTool.rst.txt
     :show-buttons:
 
-Create this file on the server, for example via SSH or SFTP. You need write
-access to the directory. The backend has no function that creates the file.
+To create this file, you need write access to the directory on the server, for
+example using SSH or SFTP. The file cannot be created in the backend.
 
-Backend users with system maintainer rights do not need this file. They open
-the :guilabel:`System` modules in the backend, see
+Backend users with system maintainer rights do not need this file because they
+can open the :guilabel:`System` modules in the backend, see
 `Accessing the Install Tool in the backend <https://docs.typo3.org/permalink/t3coreapi:security-install-tool-backend-access>`_.
 
 ..  tip::
@@ -169,7 +169,7 @@ The behavior depends on the current `Application Context <https://docs.typo3.org
   :guilabel:`System` modules directly without further security measures.
 
 * **Testing context:**
-  The same as in the Production context: only users listed as
+  As in the Production context, only users listed as
   `System Maintainers <https://docs.typo3.org/permalink/t3coreapi:confval-globals-typo3-conf-vars-sys-systemmaintainers>`_
   can access the :guilabel:`System` modules. An additional
   authentication step ("sudo mode") is required. The user must re-enter
@@ -233,10 +233,10 @@ Encryption key
 ==============
 
 The `encryptionKey <https://docs.typo3.org/permalink/t3coreapi:typo3confvars-sys-encryptionkey>`_
-is stored in :file:`config/system/settings.php`, in the section `SYS`. The
-Install Tool does not show it. To change the key, edit the file.
+is stored in the `SYS` section of :file:`config/system/settings.php`. It is not
+displayed in the Install Tool. To change the key, edit the file.
 
-This string, usually a hexadecimal hash value of 96 characters, is used
+The key, usually a hexadecimal hash value of 96 characters, is used
 as the salt for various kinds of encryptions, checksums and validations
 (for example for the :ref:`cHash <t3coreapi:chash>`). Therefore, a change
 of this value invalidates temporary information, cache content, etc.
