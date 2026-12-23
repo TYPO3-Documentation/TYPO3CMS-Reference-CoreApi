@@ -256,8 +256,9 @@ summarized here:
     Here "Page content" means all records related to that page,
     except other pages.
 
-To move a page to another parent page, a user needs "Delete page (4)" on the
-page and "New pages (8)" on the new parent page.
+To move a page to a different parent page, a user needs the "Delete page (4)"
+permission for the page and the "New pages (8)" permission for the new parent
+page.
 
 Page permissions are set and viewed with the module :guilabel:`Administration > Permissions`
 module:
