@@ -401,7 +401,45 @@ had the last word on a mapping without reading each file in turn. The
 module belongs to :composer:`typo3/cms-lowlevel` and is open to
 administrators.
 
-..  Full mapping reference including class hierarchy and multi-model tables — placement TBD.
+..  _extbase-domain-model-mapping-record-types:
+
+Several model classes in one table: record types
+------------------------------------------------
+
+One table can contain records of several model classes, for example conferences
+and workshops in the :sql:`tx_myextension_domain_model_conference` table. The
+record type column of the table determines which class a record belongs to. The
+name of this column is set in the TCA in :php:`['ctrl']['type']`, for example
+:php:`'type' => 'record_type'`.
+
+In :file:`Classes.php`, set the record type of each class and list the
+subclasses of the parent class:
+
+..  literalinclude:: _snippets/_ClassesRecordTypes.php
+    :caption: EXT:my_extension/Configuration/Extbase/Persistence/Classes.php
+
+In this example, :php:`Workshop` extends :php:`Conference`. This mapping
+has the following effects:
+
+*   Queries in the repository for :php:`Conference` only return records with
+    the record type `conference` or `workshop`. If the parent class has no
+    :php:`recordType`, they only return the records of the subclasses.
+*   Each record becomes an object of the class that belongs to its record type,
+    so a record of type `workshop` becomes a :php:`Workshop` object.
+*   Queries in the repository for :php:`Workshop` only return workshops.
+*   When Extbase saves an object, it also saves the record type of the class in
+    the record type column.
+
+The key in :php:`subclasses` (here `workshop`) is not evaluated. Each subclass
+needs its own :php:`recordType` and :php:`tableName`:
+
+*   If :php:`recordType` is missing, the repository for :php:`Conference` does
+    not return workshops, and the repository for :php:`Workshop` returns every
+    record in the table as a :php:`Workshop` object.
+*   If :php:`tableName` is missing, Extbase derives the table name from the class
+    name of the subclass.
+
+Column mappings in :php:`properties` are inherited from the parent class.
 
 
 ..  _extbase-domain-model-db-columns:
