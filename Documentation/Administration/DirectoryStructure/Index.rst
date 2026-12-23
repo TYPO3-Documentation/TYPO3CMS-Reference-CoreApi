@@ -366,25 +366,26 @@ Module "Directory Status" in the "Environment" module
     This module has been moved from :guilabel:`Admin tools` to
     :guilabel:`Settings`.
 
-TYPO3 can recreate the folders itself. You do not need an additional package.
-As a system maintainer, go to
-:guilabel:`System > Environment > Directory Status` and recreate the missing
-folders with the necessary permissions.
+The :guilabel:`System > Environment > Directory Status` backend module lists
+missing folders and has a button that creates them with the necessary
+permissions. The module is part of the TYPO3 Core. Only system maintainers have
+access to it.
 
 ..  _typo3temp-regeneration-guide-command:
 
 Command line: install:fixfolderstructure (TYPO3 Console)
 --------------------------------------------------------
 
-The TYPO3 Core has no command that only recreates these folders. If you need
-one, for example in a deployment script, install the package
-:composer:`helhum/typo3-console`:
+The TYPO3 Core does not have a command that only recreates these folders. If you
+need a command, for example in a deployment script, install the
+:composer:`helhum/typo3-console` package:
 
 ..  code-block:: bash
 
     composer require helhum/typo3-console
 
-Then run this command. It recreates the same folders as the module:
+The `install:fixfolderstructure` command in this package creates the same
+folders as the backend module:
 
 ..  code-block:: bash
 
