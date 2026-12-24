@@ -134,45 +134,45 @@ frontend:
 ..  rst-class:: dl-parameters
 
 \\TYPO3\\CMS\\Core\\Domain\\Repository\\PageRepository->versionOL($table, &$row, $unsetMovePointers=FALSE)
-   Versioning Preview Overlay.
+    Versioning Preview Overlay.
 
-   Generally ALWAYS used when records are selected based on uid or pid.
-   If records are selected on other fields than uid or pid (e.g. "email =
-   ....") then usage might produce undesired results and that should be
-   evaluated on individual basis.
+    Generally ALWAYS used when records are selected based on uid or pid.
+    If records are selected on other fields than uid or pid (e.g. "email =
+    ....") then usage might produce undesired results and that should be
+    evaluated on individual basis.
 
-   Principle: Record online! => Find offline?
+    Principle: Record online! => Find offline?
 
-   **Example:**
+    **Example:**
 
-   This is how to use this record in your frontend plugins
-   when you do queries directly (not using API functions already using
-   them):
+    This is how to use this record in your frontend plugins
+    when you do queries directly (not using API functions already using
+    them):
 
-   ..  code-block:: php
-       :caption: EXT:my_extension/Classes/SomeClass.php
+    ..  code-block:: php
+        :caption: EXT:my_extension/Classes/SomeClass.php
 
-       // $this->pageRepository is an injected
-       // TYPO3\CMS\Core\Domain\Repository\PageRepository
-       $result = $queryBuilder->executeQuery();
-       while ($row = $result->fetchAssociative()) {
-           $this->pageRepository->versionOL($table, $row);
-           if (is_array($row)) {
-               // ...
-           }
-           // ...
-       }
+        // $this->pageRepository is an injected
+        // TYPO3\CMS\Core\Domain\Repository\PageRepository
+        $result = $queryBuilder->executeQuery();
+        while ($row = $result->fetchAssociative()) {
+            $this->pageRepository->versionOL($table, $row);
+            if (is_array($row)) {
+                // ...
+            }
+            // ...
+        }
 
-   When the live record is selected, call
-   :php-short:`\TYPO3\CMS\Core\Domain\Repository\PageRepository::versionOL()`
-   and make
-   sure to check if the input row (passed by reference) is still an array.
+    When the live record is selected, call
+    :php-short:`\TYPO3\CMS\Core\Domain\Repository\PageRepository::versionOL()`
+    and make
+    sure to check if the input row (passed by reference) is still an array.
 
-   The third argument, `$unsetMovePointers = FALSE`, can be set to
-   TRUE when selecting records for display ordered by their position in
-   the page tree. Difficult to explain easily, so only use this option if you
-   don't get a correct preview of records that has been moved in a
-   workspace (only for "element" type versioning)
+    The third argument, `$unsetMovePointers = FALSE`, can be set to
+    TRUE when selecting records for display ordered by their position in
+    the page tree. Difficult to explain easily, so only use this option if you
+    don't get a correct preview of records that has been moved in a
+    workspace (only for "element" type versioning)
 
 
 ..  _workspaces-frontend-problems:
@@ -245,76 +245,76 @@ Workspace-related API for backend modules
 ..  rst-class:: dl-parameters
 
 :php:`BackendUtility::workspaceOL()`
-   Overlaying record with workspace version if any. Works like
-   :php-short:`\TYPO3\CMS\Core\Domain\Repository\PageRepository::versionOL()`,
+    Overlaying record with workspace version if any. Works like
+    :php-short:`\TYPO3\CMS\Core\Domain\Repository\PageRepository::versionOL()`,
     but for the backend. Input record must
-   have fields only from the table (no pseudo fields) and the record is
-   passed by reference.
+    have fields only from the table (no pseudo fields) and the record is
+    passed by reference.
 
-   ..  todo: Find a better example
-            If looped (while), resultset is retrieved and looped completely, as there is
-            no "break" which could leave unretrieved results. So the single retrieve
-            statement after the loop do not make any sense, as resultset is at the end,
-            and would return false instead of a row ....
-            Next point is, that queryBuilder createNamedParameter does not make any
-            sense either, as it not assigned anywhere or used?
+    ..  todo: Find a better example
+             If looped (while), resultset is retrieved and looped completely, as there is
+             no "break" which could leave unretrieved results. So the single retrieve
+             statement after the loop do not make any sense, as resultset is at the end,
+             and would return false instead of a row ....
+             Next point is, that queryBuilder createNamedParameter does not make any
+             sense either, as it not assigned anywhere or used?
 
-   **Example:**
+    **Example:**
 
-   ..  code-block:: php
-       :caption: EXT:my_extension/Classes/SomeClass.php
+    ..  code-block:: php
+        :caption: EXT:my_extension/Classes/SomeClass.php
 
-       // use TYPO3\CMS\Backend\Utility\BackendUtility
-       // use TYPO3\CMS\Core\Database\Connection;
+        // use TYPO3\CMS\Backend\Utility\BackendUtility
+        // use TYPO3\CMS\Core\Database\Connection;
 
-       $result = $queryBuilder
-          ->select('*')
-          ->from('pages')
-          ->where(
-             $queryBuilder->expr()->eq('uid',
-                $queryBuilder->createNamedParameter($id, Connection::PARAM_INT)
-             )
-          )
-          ->executeQuery();
-       $row = $result->fetchAssociative();
-       BackendUtility::workspaceOL('pages', $row);
+        $result = $queryBuilder
+           ->select('*')
+           ->from('pages')
+           ->where(
+              $queryBuilder->expr()->eq('uid',
+                 $queryBuilder->createNamedParameter($id, Connection::PARAM_INT)
+              )
+           )
+           ->executeQuery();
+        $row = $result->fetchAssociative();
+        BackendUtility::workspaceOL('pages', $row);
 
 :php:`BackendUtility::getRecordWSOL()`
-   Gets record from table and overlays the record with workspace version
-   if any.
+    Gets record from table and overlays the record with workspace version
+    if any.
 
-   **Example:**
+    **Example:**
 
-   ..  code-block:: php
-       :caption: EXT:my_extension/Classes/SomeClass.php
+    ..  code-block:: php
+        :caption: EXT:my_extension/Classes/SomeClass.php
 
-       // use \TYPO3\CMS\Backend\Utility\BackendUtility
-       $row = BackendUtility::getRecordWSOL($table, $uid);
-       // This is the same as:
-       $row = BackendUtility::getRecord($table, $uid);
-       BackendUtility::workspaceOL($table, $row);
+        // use \TYPO3\CMS\Backend\Utility\BackendUtility
+        $row = BackendUtility::getRecordWSOL($table, $uid);
+        // This is the same as:
+        $row = BackendUtility::getRecord($table, $uid);
+        BackendUtility::workspaceOL($table, $row);
 
 :php:`BackendUtility::getWorkspaceVersionOfRecord()`
-   Returns offline workspace version of a record, if found.
+    Returns offline workspace version of a record, if found.
 
 
 :php:`BackendUtility::getLiveVersionOfRecord()`
-   Returns live version of workspace version.
+    Returns live version of workspace version.
 
 :php:`WorkspaceRestriction`
-   It limits an SQL query to only select records which are "online" (pid != -1)
-   and in live or current workspace:
+    It limits an SQL query to only select records which are "online" (pid != -1)
+    and in live or current workspace:
 
-   ..  code-block:: php
+    ..  code-block:: php
 
-       // use TYPO3\CMS\Core\Database\Query\Restriction\WorkspaceRestriction
+        // use TYPO3\CMS\Core\Database\Query\Restriction\WorkspaceRestriction
 
 
 :php:`$BE_USER->checkWorkspace()`
-   Checks how the users access is for a specific workspace.
+    Checks how the users access is for a specific workspace.
 
 :php:`$BE_USER->setWorkspace()`
-   Setting another workspace for backend user.
+    Setting another workspace for backend user.
 
 
 ..  _workspaces-backend-acess:
@@ -410,24 +410,24 @@ Placeholders
 Workspace placeholders are stored in field :sql:`t3ver_state` which can have the following values:
 
 `-1`
-   * **new placeholder version**
-   * the workspace pendant for a new placeholder (see value `1`)
+    * **new placeholder version**
+    * the workspace pendant for a new placeholder (see value `1`)
 
 `0`
-   * **default state**
-   * representing a workspace modification of an existing record (when :sql:`t3ver_wsid > 0`)
+    * **default state**
+    * representing a workspace modification of an existing record (when :sql:`t3ver_wsid > 0`)
 
 `1`
-   * **new placeholder**
-   * live pendant for a record that is new, used as insertion point concerning sorting
+    * **new placeholder**
+    * live pendant for a record that is new, used as insertion point concerning sorting
 
 `2`
-   * **delete placeholder**
-   * representing a record that is deleted in workspace
+    * **delete placeholder**
+    * representing a record that is deleted in workspace
 
 `4`
-   * **move pointer**
-   * workspace pendant of a record that shall be moved
+    * **move pointer**
+    * workspace pendant of a record that shall be moved
 
 ..  _workspaces-persistence-depth-scenarios-overview:
 

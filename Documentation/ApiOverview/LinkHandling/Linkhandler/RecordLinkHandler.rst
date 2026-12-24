@@ -62,21 +62,21 @@ The minimal page TSconfig configuration is:
 The following optional configuration is available:
 
 :typoscript:`configuration.hidePageTree = 1`
-   Hide the page tree in the link browser
+    Hide the page tree in the link browser
 
 :typoscript:`configuration.storagePid = 84`
-   The link browser starts with the given page
+    The link browser starts with the given page
 
 :typoscript:`configuration.pageTreeMountPoints = 123,456`
-   Only records on these pages and their children will be displayed
+    Only records on these pages and their children will be displayed
 
 Furthermore the following options are available from the LinkBrowser Api:
 
 :typoscript:`configuration.scanAfter = page` or :typoscript:`configuration.scanBefore = page`
-   Define the order in which handlers are queried when determining the responsible tab for an existing link
+    Define the order in which handlers are queried when determining the responsible tab for an existing link
 
 :typoscript:`configuration.displayBefore = page` or :typoscript:`configuration.displayAfter = page`
-   Define the order of how the various tabs are displayed in the link browser.
+    Define the order of how the various tabs are displayed in the link browser.
 
 ..  index::
     pair: LinkHandler; TypoScript

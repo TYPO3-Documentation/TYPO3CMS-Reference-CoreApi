@@ -23,57 +23,57 @@ additional fields in pages to be filled out:
 ..  _list-of-page-types-default:
 
 `DOKTYPE_DEFAULT` - ID: `1`
-   Standard
+    Standard
 
 ..  index:: Page types; DOKTYPE_LINK
 ..  _list-of-page-types-link:
 
 `DOKTYPE_LINK` - ID: `3`
-   Link to external URLs, other pages, content elements, files,
-   folders, email addresses or custom records (for example, news records).
+    Link to external URLs, other pages, content elements, files,
+    folders, email addresses or custom records (for example, news records).
 
-   This type of page creates a redirect to a URL in the frontend.
-   The URL is specified in the `pages.url` field.
+    This type of page creates a redirect to a URL in the frontend.
+    The URL is specified in the `pages.url` field.
 
 ..  index:: Page types; DOKTYPE_SHORTCUT
 ..  _list-of-page-types-shortcut:
 
 `DOKTYPE_SHORTCUT` - ID: `4`
-   Shortcut
+    Shortcut
 
-   This type of page creates a redirect to another page in the frontend.
-   The shortcut target is specified in the field `pages.shortcut`,
-   shortcut mode is stored in `pages.shortcut_mode`.
+    This type of page creates a redirect to another page in the frontend.
+    The shortcut target is specified in the field `pages.shortcut`,
+    shortcut mode is stored in `pages.shortcut_mode`.
 
 ..  index:: Page types; DOKTYPE_BE_USER_SECTION
 ..  _list-of-page-types-be-user-section:
 
 `DOKTYPE_BE_USER_SECTION` - ID: `6`
-   Backend user Section
+    Backend user Section
 
 ..  index:: Page types; DOKTYPE_MOUNTPOINT
 ..  _list-of-page-types-mountpoint:
 
 `DOKTYPE_MOUNTPOINT` - ID: `7`
-   Mount point
+    Mount point
 
-   The mounted page is specified in `pages.mount_pid`,
-   while display options can be changed with `pages.mount_pid_ol`.
-   See :ref:`MountPoints documentation <mountpoints>`.
+    The mounted page is specified in `pages.mount_pid`,
+    while display options can be changed with `pages.mount_pid_ol`.
+    See :ref:`MountPoints documentation <mountpoints>`.
 
 ..  index:: Page types; DOKTYPE_SPACER
 ..  _list-of-page-types-spacer:
 
 `DOKTYPE_SPACER` - ID: `199`
-   Menu separator
+    Menu separator
 
 ..  index:: Page types; DOKTYPE_SYSFOLDER
 ..  _list-of-page-types-sysfolder:
 
 `DOKTYPE_SYSFOLDER` - ID: `254`
-   Folder
+    Folder
 
-   A folder is a place where records from various database tables can be stored.
-   Some records may only be created in folders and are not available on standard pages.
+    A folder is a place where records from various database tables can be stored.
+    Some records may only be created in folders and are not available on standard pages.
 
-   It can also be used to group standard pages so they can be displayed in a custom menu.
+    It can also be used to group standard pages so they can be displayed in a custom menu.

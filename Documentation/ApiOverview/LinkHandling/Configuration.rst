@@ -44,13 +44,13 @@ Record link handler configuration
 Record link handlers have the following additional options:
 
 :typoscript:`configuration.hidePageTree = 1`
-   Hide the page tree in the link browser
+    Hide the page tree in the link browser
 
 :typoscript:`configuration.storagePid = 84`
-   The link browser starts with the given page
+    The link browser starts with the given page
 
 :typoscript:`configuration.pageTreeMountPoints = 123,456`
-   Only records on these pages and their children will be displayed
+    Only records on these pages and their children will be displayed
 
 ..  _link-handler-configuration-page-link-handler:
 
@@ -58,7 +58,7 @@ Page link handler configuration
 ===============================
 
 :typoscript:`configuration.pageIdSelector.enabled`
-   Enable an additional field in the link browser to enter the uid of a page.
+    Enable an additional field in the link browser to enter the uid of a page.
 
 ..  figure:: Linkhandler/Images/LinkBrowserTSConfigExamplepageIdSelector.png
     :alt: The link browser field for entering a page uid.

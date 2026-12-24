@@ -29,16 +29,16 @@ of class :php:`\TYPO3\CMS\Core\Messaging\FlashMessage`:
     );
 
 :php:`$message`
-   The text of the message
+    The text of the message
 :php:`$title`
-   [optional] the header
+    [optional] the header
 :php:`$severity`
-   [optional] the severity (default: :php:`ContextualFeedbackSeverity::OK`)
+    [optional] the severity (default: :php:`ContextualFeedbackSeverity::OK`)
 :php:`$storeInSession`
-   [optional] :php:`true`: store in the session or :php:`false`: store
-   only in the :php:`\TYPO3\CMS\Core\Messaging\FlashMessageQueue` object. Storage
-   in the session should be used if you need the message to be still present after
-   a redirection (default: :php:`false`).
+    [optional] :php:`true`: store in the session or :php:`false`: store
+    only in the :php:`\TYPO3\CMS\Core\Messaging\FlashMessageQueue` object. Storage
+    in the session should be used if you need the message to be still present after
+    a redirection (default: :php:`false`).
 
 
 ..  index:: ContextualFeedbackSeverity
