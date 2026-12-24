@@ -250,27 +250,33 @@ The configuration looks like this:
 Plugin enhancer
 ---------------
 
-The plugin enhancer works with plugins based on Core functionality.
+A plugin enhancer turns the arguments of a plugin into readable segments of
+a URL path. A plugin puts its arguments under a name, its namespace, so that
+they do not conflict with the arguments of other plugins on the same page. In
+`tx_myextension_myplugin[user]=82`, the namespace is `tx_myextension_myplugin`
+and the argument is `user`.
 
-In this example we will map the raw parameters of an URL like this:
+Use the plugin enhancer for plugins that are not based on Extbase. For Extbase
+plugins, use the
+`Extbase plugin enhancer <https://docs.typo3.org/permalink/t3coreapi:routing-extbase-plugin-enhancer>`_,
+which maps the controller and the action.
+
+In the following example, a plugin in `my_extension` has a "recover
+password" view on page 13.
+
+Without a plugin enhancer, a link to this view would look like this:
 
 ..  code-block:: none
 
-    https://example.org/path-to/my-page?id=13&tx_felogin_pi1[forgot]=1&tx_felogin_pi1[user]=82&tx_felogin_pi1[hash]=ABCDEFGHIJKLMNOPQRSTUVWXYZ012345
+    https://example.org/path-to/my-page?id=13&tx_myextension_myplugin[user]=82&tx_myextension_myplugin[hash]=ABCDEFGHIJKLMNOPQRSTUVWXYZ012345
 
-The result will be an URL like this:
+In the yaml configuration, the `namespace` option of the enhancer must match the namespace of the plugin.
+The enhancer then turns the arguments `user` and `hash` into segments of the
+URL path.
 
-..  code-block:: none
-
-    https://example.org/path-to/my-page/forgot-password/82/ABCDEFGHIJKLMNOPQRSTUVWXYZ012345
-
-The base for the plugin enhancer is the configuration of a so-called
-"namespace", in this case `tx_felogin_pi1` - the plugin's namespace.
-
-The plugin enhancer explicitly sets exactly one additional variation for a
-specific use case. For the :doc:`frontend login <ext_felogin:Index>`, we
-would need to set up two configurations of the plugin enhancer for
-"forgot password" and "recover password".
+Each configuration of the plugin enhancer has one `routePath`, so it creates
+readable URLs for one view of a plugin. If a plugin has several views that
+need readable URLs, add one configuration for each view.
 
 ..  literalinclude:: _codesnippets/_pluginEnhancer.yaml
     :caption: config/sites/my-site/config.yaml
@@ -280,7 +286,10 @@ will be this:
 
 ..  code-block:: none
 
-    https://example.org/path-to/my-page/forgot-password/82/ABCDEFGHIJKLMNOPQRSTUVWXYZ012345
+    https://example.org/path-to/my-page/recover-password/82/ABCDEFGHIJKLMNOPQRSTUVWXYZ012345?cHash=...
+
+TYPO3 adds the `cHash` argument, because no static aspect maps the values of
+`user` and `hash`.
 
 ..  note::
     If the input given to generate the URL does not match, the
