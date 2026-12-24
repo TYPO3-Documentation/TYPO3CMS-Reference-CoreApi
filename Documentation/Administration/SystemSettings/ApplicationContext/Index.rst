@@ -20,10 +20,10 @@ as follows:
 
 *   Production
 
-    *   Only errors are logged.
-    *   There is no logging of obsolete (deprecated) function calls.
-    *   In the event of an error, the frontend only displays:
-        `Oops, an error occurred! Code: {code}`.
+    *   By default, an error in a content object does not stop the page from
+        being displayed. In place of the content object, the frontend only
+        displays:
+        `Oops, an error occurred! Request: {requestId}`.
     *   The :ref:`Dependency injection <dependency-injection>` cache can not be
         cleared by :guilabel:`Clear All Cache` button, and has to be emptied
         using the :guilabel:`Flush Cache` button in the install tool or via
@@ -36,13 +36,10 @@ as follows:
 
 *   Development
 
-    *   Errors and warnings are logged.
-    *   Obsolete (deprecated) function calls are logged in an additional
-        log file.
-    *   The error appears in the frontend with a note on where and in which
-        file it occurred.
-    *   In the backend, the corresponding table field is also displayed in
-        square brackets after each label when editing data records.
+    *   By default, an error in a content object is not caught and the frontend
+        displays an error page instead. The amount of detail on the error page
+        depends on the `displayErrors` and `devIPmask` settings, not
+        on the context.
     *   The :guilabel:`Clear All Cache` button at the top right also clears
         the :ref:`Dependency injection <dependency-injection>` cache.
     *   The menu items in the backend for the install tool no longer require an
@@ -55,6 +52,11 @@ as follows:
     *   In this special mode, caching
         for :ref:`Class Loading <composer-class-loader>` is switched off or is
         only valid for one request.
+
+Other settings do not depend on the context, for example the log of
+deprecated function calls and the field names in backend forms. They are part of
+the
+`configuration presets <https://docs.typo3.org/permalink/t3coreapi:application-context-configuration-presets>`_.
 
 ..  contents:: Table of Contents
     :local:
@@ -250,8 +252,10 @@ Root `ApplicationContext`
 It doesn't matter whether you are working with just one `ApplicationContext`
 or with an `ApplicationContext` divided several times by a slash (`/`). The
 first part is always the root `ApplicationContext` and must always be either
-`Production`, `Development` or `Testing`, otherwise the `isProduction`,
-`isDevelopment` and `isTesting` methods will not work.
+`Production`, `Development` or `Testing`.
+
+If the root `ApplicationContext` has any other value, TYPO3 stops at boot with
+an exception (code 1335436551).
 
 ..  _parent-application-context:
 
@@ -351,10 +355,27 @@ which one wins? It depends on the `ApplicationContext` that is set. If the
 priority. If the `Development ApplicationContext` is set, then the DebugPreset
 gets 20 more priority points.
 
-In each of the 3 files you can see which TYPO3 configuration is to be
-overwritten at runtime and how. To clarify: Setting the `ApplicationContext`
-changes the TYPO3 configuration at runtime. It does not actively change the
-`settings.php` or `additional.php`!
+Each of the 3 files contains the TYPO3 configuration values of its preset. The
+`ApplicationContext` determines which preset is selected during installation. The
+values of the preset with the highest priority are written to `settings.php`: the
+LivePreset in the `Production` context and the DebugPreset in the `Development`
+context.
+
+These values do not change if the `ApplicationContext` is changed later. To
+change them, choose a preset in the install tool under
+:guilabel:`Settings > Configuration Presets`, or set the values in
+`settings.php` or `additional.php`.
+
+The DebugPreset sets the following values, among others:
+
+*   `BE/debug`: the field name is displayed in square brackets after each label
+    in backend forms.
+*   The deprecation log: calls to deprecated functions are written to an
+    additional log file.
+*   `SYS/displayErrors` and `SYS/devIPmask`: error details are displayed on the
+    error page.
+
+The LivePreset turns these settings off.
 
 ..  attention::
     You can set the presets manually in the install tool. However, this has no
