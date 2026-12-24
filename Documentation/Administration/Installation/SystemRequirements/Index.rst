@@ -104,11 +104,10 @@ Database-specific PHP extensions
     ..  tab:: PostgreSQL
 
         * `pdo_pgsql`
-        * `pgsql`
 
     ..  tab:: SQLite
 
-        * `sqlite3`
+        * `pdo_sqlite`
 
 ..  _system-requirements-image-processing:
 
