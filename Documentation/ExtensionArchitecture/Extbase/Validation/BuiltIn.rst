@@ -430,15 +430,17 @@ Class: :php:`\TYPO3\CMS\Extbase\Validation\Validator\FileExtensionValidator`
 
     * - Option
       - Description
-    * - `allowedExtensions`
-      - Comma-separated list of allowed file extensions without the leading dot,
-        for example `'jpg,jpeg,png'`.
+    * - `allowedFileExtensions`
+      - Array of allowed file extensions without the leading dot, for example
+        `['jpg', 'jpeg', 'png']`.
     * - `useStorageDefaults`
       - If set to `true`, also allows the file extensions configured in
         `$GLOBALS['TYPO3_CONF_VARS']['SYS']['textfile_ext']`,
         `['mediafile_ext']` and `['miscfile_ext']`.
+    * - `notAllowedMessage`
+      - Error message to be shown if the file extension is not allowed.
 
-At least one of ``allowedFileExtensions`` or ``useStorageDefaults`` must be
+Either `allowedFileExtensions` or `useStorageDefaults` must be
 set.
 
 
@@ -559,8 +561,6 @@ Class: :php:`\TYPO3\CMS\Extbase\Validation\Validator\FileNameValidator`
 
     * - Option
       - Description
-    * - `regularExpression`
-      - A PCRE pattern the file name must match.
     * - `message`
       - Error message to be shown if the validation fails.
 
