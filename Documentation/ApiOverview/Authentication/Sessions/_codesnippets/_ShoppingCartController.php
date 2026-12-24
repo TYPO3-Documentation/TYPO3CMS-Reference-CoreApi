@@ -39,7 +39,7 @@ class ShoppingCartController extends ActionController
   {
     // We use type ses to store the data in the session
     $this->getFrontendUser()->setKey('ses', self::FORM_SESSION, serialize($cart));
-    // Important: store session data! Or it is not available in the next request!
+    // Optional: TYPO3 also writes the session data at the end of the request
     $this->getFrontendUser()->storeSessionData();
   }
 
