@@ -17,33 +17,33 @@ Toplevel modules
 The following toplevel modules are provided by the Core:
 
 `content`: Content
-   All modules requiring a page tree by default. These modules are mostly used
-   to manage content that should be displayed in the frontend.
+    All modules requiring a page tree by default. These modules are mostly used
+    to manage content that should be displayed in the frontend.
 
 `site`: Sites
-   Settings for the complete site such as redirects and site settings.
+    Settings for the complete site such as redirects and site settings.
 
 `media`: Media
-   All modules requiring a file system tree such as modules dealing with file
-   metadata, uploading etc.
+    All modules requiring a file system tree such as modules dealing with file
+    metadata, uploading etc.
 
 `admin`: Administration
-   By convention, modules in this toplevel section should only be
-   accessible by admins. Therefore the configuration array of a module
-   displayed here should always have the following key-value pair:
-   :php:`'access' => 'admin'`.
+    By convention, modules in this toplevel section should only be
+    accessible by admins. Therefore the configuration array of a module
+    displayed here should always have the following key-value pair:
+    :php:`'access' => 'admin'`.
 
 `system`: System
-   By convention modules in this toplevel section should only be
-   available for admins with system maintainer rights. Therefore the
-   configuration array of a module displayed here should always have the
-   following key-value pair: :php:`'access' => 'systemMaintainer'`.
+    By convention modules in this toplevel section should only be
+    available for admins with system maintainer rights. Therefore the
+    configuration array of a module displayed here should always have the
+    following key-value pair: :php:`'access' => 'systemMaintainer'`.
 
-   In this toplevel section modules that deal with installing and updating the Core
-   and extensions are available. System-wide settings are also found here.
+    In this toplevel section modules that deal with installing and updating the Core
+    and extensions are available. System-wide settings are also found here.
 
-   In this toplevel section modules are situated that deal with backend user
-   rights or might reveal security relevant data.
+    In this toplevel section modules are situated that deal with backend user
+    rights or might reveal security relevant data.
 
 ..  _backend-modules-toplevel-module-register-custom-toplevel:
 
