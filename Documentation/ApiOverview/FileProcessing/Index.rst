@@ -17,10 +17,10 @@ Create a new processor class
 The file must implement the :php:`\TYPO3\CMS\Core\Resource\Processing\ProcessorInterface` and two required methods.
 
 :php:`canProcessTask()`
-   Will decide whether the given file should be handled at all. The expected return type is boolean.
+    Will decide whether the given file should be handled at all. The expected return type is boolean.
 
 :php:`processTask()`
-   Will then do whatever needs to be done to process the given file.
+    Will then do whatever needs to be done to process the given file.
 
 
 ..  _file-processing-register:

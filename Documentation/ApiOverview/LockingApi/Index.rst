@@ -56,15 +56,15 @@ If a function requires a lock, the locking API is asked for the best fitting mec
 the requested capabilities. This is done by a combination of:
 
 capabilities
-   The capability of the locking strategy and the requested capability must
-   match (e.g. if you need a non-blocking lock, only the locking strategies that support
-   acquiring a lock without blocking are available for this lock).
+    The capability of the locking strategy and the requested capability must
+    match (e.g. if you need a non-blocking lock, only the locking strategies that support
+    acquiring a lock without blocking are available for this lock).
 priority
-   Each locking strategy assigns itself a priority. If more than one strategy is available
-   for a specific capability (e.g. exclusive lock), the one with the highest priority is chosen.
+    Each locking strategy assigns itself a priority. If more than one strategy is available
+    for a specific capability (e.g. exclusive lock), the one with the highest priority is chosen.
 locking strategy supported on system
-   Some locking strategies do basic checks, e.g. semaphore locking is only available
-   on Linux systems.
+    Some locking strategies do basic checks, e.g. semaphore locking is only available
+    on Linux systems.
 
 ..  index::
     Locking; Capabilities
@@ -86,30 +86,30 @@ non-blocking locks is not TYPO3-specific. You can find more resources under
 
 
 LOCK_CAPABILITY_EXCLUSIVE
-   A lock can only be acquired exclusively once and is then locked (in use). If another
-   process or thread tries to acquire the same lock, it will:
+    A lock can only be acquired exclusively once and is then locked (in use). If another
+    process or thread tries to acquire the same lock, it will:
 
-   * If locking strategy **without** `LOCK_CAPABILITY_NOBLOCK` is used either:
+    * If locking strategy **without** `LOCK_CAPABILITY_NOBLOCK` is used either:
 
-     * block or
-     * throw :php:`LockAcquireException`, if the lock could not be acquired - even with blocking
+      * block or
+      * throw :php:`LockAcquireException`, if the lock could not be acquired - even with blocking
 
-   * If locking strategy **with** `LOCK_CAPABILITY_NOBLOCK` is used, this should not block and do either:
+    * If locking strategy **with** `LOCK_CAPABILITY_NOBLOCK` is used, this should not block and do either:
 
-     * return false or
-     * throw :php:`LockAcquireWouldBlockException`, if trying to acquire lock would block
-     * throw :php:`LockAcquireException`, if the lock could not be acquired
+      * return false or
+      * throw :php:`LockAcquireWouldBlockException`, if trying to acquire lock would block
+      * throw :php:`LockAcquireException`, if the lock could not be acquired
 
 LOCK_CAPABILITY_SHARED
-   A lock can be acquired by multiple processes, if it has this capability and the lock is
-   acquired with `LOCK_CAPABILITY_SHARED`. The lock cannot be acquired shared, if it has
-   already been acquired exclusively, until the exclusive lock is released.
+    A lock can be acquired by multiple processes, if it has this capability and the lock is
+    acquired with `LOCK_CAPABILITY_SHARED`. The lock cannot be acquired shared, if it has
+    already been acquired exclusively, until the exclusive lock is released.
 
 
 LOCK_CAPABILITY_NOBLOCK
-   If a locking strategy includes this as capability, it should be capable of acquiring
-   a lock without blocking. The function :php:`acquire()` can pass the non-blocking requirement
-   by adding `LOCK_CAPABILITY_NOBLOCK` to the first argument $mode.
+    If a locking strategy includes this as capability, it should be capable of acquiring
+    a lock without blocking. The function :php:`acquire()` can pass the non-blocking requirement
+    by adding `LOCK_CAPABILITY_NOBLOCK` to the first argument $mode.
 
 You can use bitwise `OR` to combine them:
 
