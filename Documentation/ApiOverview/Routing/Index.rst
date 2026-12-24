@@ -229,4 +229,4 @@ Example:
     :caption: EXT:my_extension/Configuration/Sets/Main/route-enhancers.yaml
 
     imports:
-      - { resource: 'route-enhancers/*.yaml' }
+      - { resource: 'route-enhancers/*.yaml', glob: true }
