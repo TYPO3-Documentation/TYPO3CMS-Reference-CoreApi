@@ -344,7 +344,7 @@ caches.
 Options for the redis caching backend
 -------------------------------------
 
-..  confval:: servers
+..  confval:: hostname
     :name: caching-backend-redis-hostname
     :type: string
     :default: `127.0.0.1`
