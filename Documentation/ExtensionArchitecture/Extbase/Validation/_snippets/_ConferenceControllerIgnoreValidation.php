@@ -11,11 +11,11 @@ use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 
 class ConferenceController extends ActionController
 {
-  public function newAction(
+  public function editAction(
     #[IgnoreValidation]
-    ?Conference $conference = null,
+    Conference $conference,
   ): ResponseInterface {
-    $this->view->assign('conference', $conference ?? new Conference());
+    $this->view->assign('conference', $conference);
     return $this->htmlResponse();
   }
 }

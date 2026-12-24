@@ -44,10 +44,10 @@ The sequence for every request that carries arguments is:
 3.  **Action dispatch** — if validation passes, the action method is called
     with the resolved arguments.
 4.  **Error handling** — if validation fails, :php:`errorAction()` is called
-    instead. The default implementation forwards the request internally to
-    the referring action (typically the action that rendered the form). There
-    is no browser redirect. The validation errors are passed on, so they can
-    be displayed.
+    instead. By default, :php:`errorAction()` goes back to the action that
+    displayed the form and calls it again, so that the form is displayed with
+    the validation errors. This happens inside TYPO3, without redirecting the
+    browser.
 
 This means you declare *what* valid data looks like; Extbase decides *when*
 to run the checks and *where* to route the request on failure.
@@ -100,15 +100,15 @@ without having to repeat the attribute on every parameter.
     only a title requirement. Each DTO is mapped by property mapping just like
     a domain model and can have its own independent validation rules.
 
-When a form submission fails validation, Extbase re-calls the originating action
-(typically `newAction()` or `editAction()`). If that action has the model as a
-typed parameter and declares :php:`#[IgnoreValidation]` on it, the
-:ref:`f:form <t3viewhelper:typo3-fluid-form>` view helper can read the
-submitted values from the object and
+If a form submission fails validation, the action that displayed the form is
+called again (typically `newAction()` or `editAction()`). The
+:ref:`f:form <t3viewhelper:typo3-fluid-form>` view helper then displays the
+submitted values again and
 :ref:`f:form.validationResults
 <t3viewhelper:typo3-fluid-form-validationresults>`
-can display the errors inline — the object does not need to be valid for this to
-work.
+can display the errors inline. An action that receives the edited object
+as a parameter, such as `editAction()`, needs :php:`#[IgnoreValidation]` on that
+parameter, because the object is still invalid at this point.
 
 
 ..  _extbase-validation-symfony-constraints:
@@ -143,24 +143,37 @@ Ignoring the validation result with `#[IgnoreValidation]`
 =========================================================
 
 Sometimes you need to receive an object without running its validators, for
-example when an action intentionally accepts a partially filled model.
+example when displaying an "edit" form for an object that is invalid, or when an
+action intentionally accepts a partially filled model.
 
-Place :php:`#[IgnoreValidation]` on the parameter to tell Extbase to ignore
-the validation result for that argument and dispatch the action regardless:
+Place :php:`#[IgnoreValidation]` on the parameter to tell Extbase not to
+validate this argument. The action is then called even if the object is invalid:
 
 ..  literalinclude:: _snippets/_ConferenceControllerIgnoreValidation.php
     :caption: EXT:my_extension/Classes/Controller/ConferenceController.php
 
-Extbase does not validate this argument, so the action is called even
-when the object is invalid.
+An "edit" form needs this in two cases:
 
-When the validation of :php:`createAction()` fails, :php:`errorAction()`
-forwards the request to :php:`newAction()`. The forward does not carry the
-invalid :php:`Conference`. :php:`newAction()` receives the arguments of the
-request that rendered the form. For a "new" form, these are usually no
-arguments, so :php:`$conference` is :php:`null`. The form still shows the
-submitted values and the validation errors: `f:form` and its fields read
-them from the failed request, which Extbase passes on with the forward.
+*   A user submits the form with an empty title, so the validation of
+    :php:`updateAction()` fails. Extbase goes back to :php:`editAction()` to
+    display the form with the errors. :php:`editAction()` receives the same
+    conference as before, but this conference now contains the empty title,
+    although nothing has been saved. Without
+    :php:`#[IgnoreValidation]`, the validation of
+    :php:`editAction()` would fail too. Extbase would go back to
+    :php:`editAction()` again and again, until TYPO3 stops with an exception.
+*   The conference is already invalid in the database, for example because it
+    was created in the TYPO3 backend without a value that the model requires.
+    A user opens the "edit" form with a link, so there is no form yet that
+    Extbase could go back to. Without :php:`#[IgnoreValidation]`, the plugin
+    displays an error message instead of the form, and the user cannot add the
+    missing value.
+
+A "new" form does not need the attribute. If the validation of
+:php:`createAction()` fails, Extbase calls :php:`newAction()` in the same way as
+the first time, without a conference, so there is no invalid object that could
+fail the validation again. The form still displays the submitted values and the
+errors, because `f:form` reads them from the request that failed.
 
 
 ..  _extbase-validation-error-action:
@@ -170,12 +183,17 @@ Customizing `errorAction()`
 ===========================
 
 The built-in :php:`errorAction()` adds a generic :ref:`flash message
-<flash-messages>` and forwards the request internally to the referring
-action. There is no browser redirect. Without a referring request, it returns
-a message with the validation errors and the HTTP status 400. For most contact
-or registration forms this is sufficient.
+<flash-messages>`, goes back to the action that displayed the form and calls it
+again. For most contact or registration forms this is sufficient.
 
-To show a custom error flash message, override :php:`getErrorFlashMessage()`:
+Extbase also validates the arguments of actions that are not called by a form,
+for example if a visitor opens the detail view of a conference. If this
+conference is invalid, there is no form to go back to, so
+:php:`errorAction()` returns a short, general error message with the HTTP
+status 400.
+
+To replace the generic flash message with your own text, override
+:php:`getErrorFlashMessage()`:
 
 ..  code-block:: php
     :caption: EXT:my_extension/Classes/Controller/ConferenceController.php
