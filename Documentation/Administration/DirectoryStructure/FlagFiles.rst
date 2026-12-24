@@ -23,7 +23,7 @@ their functions and typical use cases.
     :name: flag-file-lock-backend
     :shortDescription: empty or Uri to forward to
     :composerPath: var/lock/
-    :classicPath: config/
+    :classicPath: typo3conf/
     :configuration: :php:`$GLOBALS['TYPO3_CONF_VARS']['BE']['lockBackendFile']`
     :command: `vendor/bin/typo3 backend:lock`, `vendor/bin/typo3 backend:unlock`
     :regex: /^.*LOCK\_BACKEND$/
@@ -34,7 +34,9 @@ their functions and typical use cases.
 
     ..  warning::
         Backend access by browser is locked for maintenance. Remove lock by
-        removing the file "var/lock/LOCK_BACKEND" or use CLI-scripts.
+        removing the file "LOCK_BACKEND" as configured in
+        TYPO3_CONF_VARS[BE][lockBackendFile]. Or (better) use CLI-script
+        "bin/typo3 backend:unlock".
 
     ..  code-block:: bash
         :caption: Console commands to lock/unlock the backend
