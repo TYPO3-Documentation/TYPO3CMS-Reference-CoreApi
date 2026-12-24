@@ -69,11 +69,11 @@ modkey
     The backend module key.
 
 Public extensions
-   Public extensions are publicly available. They are usually registered in TER
-   and available via Packagist_.
+    Public extensions are publicly available. They are usually registered in TER
+    and available via Packagist_.
 
 Private extensions
-   These are not published to the TER or Packagist.
+    These are not published to the TER or Packagist.
 
 
 
@@ -141,8 +141,8 @@ Derived names are:
 #. More, see :ref:`extension key <extension-key>`
 
 Examples for *extkeys*:
-   * `cool_shop`
-   * `blog`
+    * `cool_shop`
+    * `blog`
 
 Examples for names that are derived from the extkey:
 
@@ -187,8 +187,8 @@ For the following examples, we assume:
 
 
 Examples:
-   * Namespace: :php:`MyCompany\MyExample\...`
-   * package name (in :file:`composer.json <extension-composer-json>`): `my-company/my-example`
+    * Namespace: :php:`MyCompany\MyExample\...`
+    * package name (in :file:`composer.json <extension-composer-json>`): `my-company/my-example`
 
 ..  seealso::
 
@@ -307,7 +307,7 @@ The **submodule key** MUST be made up of alphanumeric characters only. It MAY
 contain underscores and MUST start with a letter.
 
 Example:
-   * `Coolshop`
+    * `Coolshop`
 
 Example usage:
 

@@ -79,20 +79,20 @@ Let's assume the mount point page two is configured like this:
 The result will be:
 
 company
-   :samp:`https://example.org/company/`
+    :samp:`https://example.org/company/`
 
-   This is just the normal page 3 showing its content.
+    This is just the normal page 3 showing its content.
 
 basic-mountpoint
-   :samp:`https://example.org/basic-mountpoint/`
+    :samp:`https://example.org/basic-mountpoint/`
 
-   This is the mount point page 2 showing the content of page 3.
+    This is the mount point page 2 showing the content of page 3.
 
 about-us
-   |  :samp:`https://example.org/basic-mountpoint/about-us`
-   |  :samp:`https://example.org/company/about-us`
+    |  :samp:`https://example.org/basic-mountpoint/about-us`
+    |  :samp:`https://example.org/company/about-us`
 
-   Both URLs will show the same content, namely that of page 4.
+    Both URLs will show the same content, namely that of page 4.
 
 
 ..  index:: Mount points; Multi-site
@@ -139,18 +139,18 @@ Configuration of mount point page 5:
 This will be the result:
 
 company
-   |  :samp:`https://example.org/company`
-   |  :samp:`https://company.example.org/cross-site-mount/`
+    |  :samp:`https://example.org/company`
+    |  :samp:`https://company.example.org/cross-site-mount/`
 
-   Both pages are rendered from the same content. They may appear visually
-   different though if the sites use different styles.
+    Both pages are rendered from the same content. They may appear visually
+    different though if the sites use different styles.
 
 company/about-us
-   |  :samp:`https://example.org/company/about-us`
-   |  :samp:`https://company.example.org/cross-site-mount/about-us`
+    |  :samp:`https://example.org/company/about-us`
+    |  :samp:`https://company.example.org/cross-site-mount/about-us`
 
-   Same here: Both pages are rendered from the same content. They may appear
-   visually different though if the sites use different styles.
+    Same here: Both pages are rendered from the same content. They may appear
+    visually different though if the sites use different styles.
 
 
 ..  _mount-points-limitations:
