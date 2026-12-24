@@ -631,25 +631,43 @@ separately, for instance, to redirect to the list page:
     :caption: EXT:my_extension/Classes/Controller/MyController.php
 
 ..  _routing-aspect-behind-the-scenes:
-..  index:: Routing; Behind the scenes of routing in TYPO3
+..  index:: Routing; Routing in TYPO3: behind the scenes
 
 ..  _routing-advanced-routing-configuration-behind-scenes-routing:
 
-Behind the scenes of routing in TYPO3
-=====================================
+Routing in TYPO3: behind the scenes
+===================================
 
-While accessing a page in TYPO3 in the frontend, all arguments are currently
-built back into the global GET parameters, but are also available as so-called
-:php:`\TYPO3\CMS\Core\Routing\PageArguments` object. The :php:`PageArguments`
-object is then used to sign and verify the parameters, to ensure that they are
-valid, when handing them further down the frontend request chain.
+The URL arguments of a specific frontend request are available in two places:
 
-If there are dynamic parameters (= parameters which are not strictly limited), a
-verification GET parameter `cHash` is added, which **can and should not be
-removed** from the URL. The concept of manually activating or deactivating
-the generation of a `cHash` is not optional anymore, but strictly built-in to
-ensure proper URL handling. If you really have the requirement to not have a
-cHash argument, ensure that all placeholders are having strict definitions
+*   The request has a `routing` attribute that contains a :php-short:`\TYPO3\CMS\Core\Routing\PageArguments` object.
+*   :php:`$request->getQueryParams()` returns an array of the arguments.
+
+Both contain all the URL arguments: the arguments that TYPO3 resolves from the path
+plus the arguments from the query string.
+
+In contrast, the global :php:`$_GET` array contains only the query string
+arguments.
+
+..  versionchanged:: 14.0
+    :changelog: breaking-108113-1763081388
+
+    TYPO3 no longer writes request query parameters back into
+    :php:`$_GET`.
+
+In addition, the :php-short:`\TYPO3\CMS\Core\Routing\PageArguments` object in the `routing`
+request attribute sorts the URL arguments into two groups before it hands it further
+down the frontend request chain:
+
+*   Static: values from the path that are restricted to a fixed set by an aspect.
+*   Dynamic: all other values, such as the arguments after the `?`.
+
+If there are dynamic parameters, a
+verification GET parameter `cHash` is added, which **should not be
+removed** from the URL. Manually activating or deactivating
+the generation of a `cHash` is no longer possible, but strictly built-in to
+ensure proper URL handling. If you really want to not have a
+cHash argument, ensure that all placeholders have strict definitions
 on what could be the result of the page segment (e.g. pagination), and feel
 free to build custom mappers.
 
