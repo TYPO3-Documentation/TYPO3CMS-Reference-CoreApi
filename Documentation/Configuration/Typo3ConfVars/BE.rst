@@ -51,11 +51,14 @@ lockBackendFile
     :Path: $GLOBALS['TYPO3_CONF_VARS']['BE']['lockBackendFile']
     :name: globals-typo3-conf-vars-be-lockBackendFile
     :type: string (file path)
-    :default: `"var/lock/LOCK_BACKEND"` (Composer mode) | `"config/LOCK_BACKEND"` (Classic mode)
+    :default: ''
 
     Defines the location of the flag file :file:`LOCK_BACKEND`. The file
     temporarily restricts backend access to prevent unauthorized
     changes or during critical updates.
+
+    If the value is empty, TYPO3 uses :file:`var/lock/LOCK_BACKEND` in
+    Composer mode and :file:`typo3conf/LOCK_BACKEND` in Classic mode.
 
 ..  _typo3confvars-be-lockrootpath:
 
