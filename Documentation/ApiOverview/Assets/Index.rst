@@ -52,8 +52,10 @@ inserted:
 
 -   JavaScript will be output inside :html:`<head>` if :php:`$priority == true`,
     or at the bottom of the :html:`<body>` tag if :php:`$priority == false`.
--   CSS will always be output inside :html:`<head>`, yet grouped by
+-   CSS files will always be output inside :html:`<head>`, yet grouped by
     :php:`$priority`.
+-   Inline CSS will be output inside :html:`<head>` if :php:`$priority == true`,
+    or at the bottom of the :html:`<body>` tag if :php:`$priority == false`.
 
 The asset collector helps to work with content elements as components,
 effectively reducing the CSS to be loaded. It takes advantage of HTTP/2, which
