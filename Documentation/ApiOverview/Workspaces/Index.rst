@@ -246,7 +246,8 @@ Workspace-related API for backend modules
 
 :php:`BackendUtility::workspaceOL()`
    Overlaying record with workspace version if any. Works like
-   :php:`->sys_page->versionOL()` does, but for the backend. Input record must
+   :php-short:`\TYPO3\CMS\Core\Domain\Repository\PageRepository::versionOL()`,
+    but for the backend. Input record must
    have fields only from the table (no pseudo fields) and the record is
    passed by reference.
 
@@ -293,13 +294,6 @@ Workspace-related API for backend modules
        $row = BackendUtility::getRecord($table, $uid);
        BackendUtility::workspaceOL($table, $row);
 
-:php:`BackendUtility::isPidInVersionizedBranch()`
-   Will fetch the rootline for the pid, then check if anywhere in the
-   rootline there is a branch point. Returns either "branchpoint" (if
-   branch) or "first" (if page) or false if nothing. Alternatively, it
-   returns the value of :sql:`t3ver_stage` for the branchpoint (if any).
-
-
 :php:`BackendUtility::getWorkspaceVersionOfRecord()`
    Returns offline workspace version of a record, if found.
 
@@ -316,25 +310,11 @@ Workspace-related API for backend modules
        // use TYPO3\CMS\Core\Database\Query\Restriction\WorkspaceRestriction
 
 
-:php:`$BE_USER->workspaceCannotEditRecord()`
-   Checking if editing of an existing record is allowed in current
-   workspace if that is offline.
-
-:php:`$BE_USER->workspaceCreateNewRecord()`
-   Checks if new records can be created in a certain page (according to
-   workspace restrictions).
-
 :php:`$BE_USER->checkWorkspace()`
    Checks how the users access is for a specific workspace.
 
-:php:`$BE_USER->checkWorkspaceCurrent()`
-   Like ->checkWorkspace() but returns status for the current workspace.
-
 :php:`$BE_USER->setWorkspace()`
    Setting another workspace for backend user.
-
-:php:`$BE_USER->setWorkspacePreview()`
-   Setting frontend preview state.
 
 
 ..  _workspaces-backend-acess:
@@ -362,8 +342,8 @@ Detecting current workspace
 ===========================
 
 You can always check what the current workspace of the backend user is
-by reading :php:`WorkspaceAspect->getWorkspaceId()`. If the workspace is a
-custom workspace you will find its record loaded in
+by reading :php-short:`\TYPO3\CMS\Core\Context\WorkspaceAspect::getId()`. If
+the workspace is a custom workspace you will find its record loaded in
 :php:`$GLOBALS['BE_USER']->workspaceRec`.
 
 The values for workspaces is either 0 (online/live) or the uid of the
@@ -375,14 +355,19 @@ corresponding entry in the :sql:`sys_workspace` table.
 Using DataHandler with workspaces
 =================================
 
-Since admin users are also restricted by the workspace it is not
-possible to save any live records when in a workspace. However for
-very special occasions you might need to bypass this and to do so, you
-can set the instance variable
-:php:`\TYPO3\CMS\Core\DataHandling\DataHandler::bypassWorkspaceRestrictions` to `TRUE`. An example of
-this is when users are updating their user profile using the "User Tool >
-User Settings" module; that actually allows them to save to a live record
-(their user record) while in a draft workspace.
+Even for administrators, DataHandler blocks saving live records while in a draft
+workspace. The only exceptions are non-versioned tables, which can be saved live
+in two cases:
+
+*   The table sets the TCA option
+    `versioningWS_alwaysAllowLiveEdit <https://docs.typo3.org/permalink/t3tca:ctrl-reference-versioningws-alwaysallowliveedit>`_.
+    Its records can then be edited in every workspace. The table `be_users`
+    does this, so that users can change their profile in the module
+    :guilabel:`User Settings` while they are working in a workspace.
+*   The workspace has the option
+    :guilabel:`Allow "live" editing of records from tables without versioning`
+    (field `live_edit`) set. Records of all tables without versioning can
+    then be edited in this workspace.
 
 
 ..  _workspaces-moving:
