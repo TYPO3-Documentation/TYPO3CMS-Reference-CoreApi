@@ -1028,6 +1028,47 @@ const screenshots = {
       await badge(frame.locator('select[name$="[be_users__lang]"]').first(), 2);
     },
   },
+  'Security/ChangePassword': {
+    module: 'dashboard',
+    width: 1000,
+    height: 504,
+    prepare: async (context) => {
+      await openUserSettings(context);
+      await openTab('Account security')(context);
+      await fillIn(settingsField(context.frame, 'password').locator('input').first(), 'Screenshots-2027!');
+      await fillIn(settingsField(context.frame, 'password2').locator('input').first(), 'Screenshots-2027!');
+      await openUserMenu(context);
+    },
+    keepFocus: true,
+  },
+  'Security/NotifyOnLogin': {
+    module: 'dashboard',
+    width: 1000,
+    height: 620,
+    prepare: async (context) => {
+      await openUserSettings(context);
+      // User Settings opens the tab that was open last
+      await openTab('Personal Data')(context);
+      await openUserMenu(context);
+    },
+    keepFocus: true,
+    mark: ({ frame }) => outline(settingsField(frame, 'emailMeAtLogin')),
+    rect: { x: 244, y: 0, width: 756, height: 600 },
+  },
+  'Security/BeUserExpiryDate': {
+    module: 'backend_user_management',
+    width: 1200,
+    height: 700,
+    prepare: async (context) => {
+      await editInUsersModule('Backend users', 'a.doe')(context);
+      await openTab('Access')(context);
+      await fillIn(fieldGroup(context.frame, 'endtime').locator('input:visible').first(), '2027-04-01 00:00');
+      // Closes the calendar that opened with the field
+      await context.page.keyboard.press('Escape');
+      await context.page.waitForTimeout(500);
+    },
+    clip: (frame) => [frame.locator('h1'), fieldGroup(frame, 'endtime')],
+  },
   'ImportExport/ContextMenuMore': {
     module: 'records',
     width: 1200,
