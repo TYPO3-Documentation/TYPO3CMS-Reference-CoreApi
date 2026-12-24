@@ -36,13 +36,13 @@ the prompt:
 
         ..  code-block:: bash
 
-            vendor/bin/typo3 typo3 backend:user:create
+            vendor/bin/typo3 backend:user:create
 
     ..  group-tab:: Classic
 
         ..  code-block:: bash
 
-            typo3/sysext/core/bin/typo3 typo3 backend:user:create
+            typo3/sysext/core/bin/typo3 backend:user:create
 
 ..  _step-create-the-user:
 
