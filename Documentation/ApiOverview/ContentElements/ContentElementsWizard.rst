@@ -25,7 +25,7 @@ Any of these entries can be omitted. You **should** at
 least define a title.
 
 New content elements are usually added in extensions in file
-:file:`EXT:my_extension/Configuration/Overrides/tt_content.php`.
+:file:`EXT:my_extension/Configuration/TCA/Overrides/tt_content.php`.
 
 The following groups are available by default:
 
@@ -62,7 +62,7 @@ You can add a content element or plain plugin (no Extbase) using method
 of class :php:`\TYPO3\CMS\Core\Utility\ExtensionManagementUtility`.
 
 ..  literalinclude:: _AddingYourOwnContentElements/_tt_content_plugin.php
-    :caption: EXT:my_extension/Configuration/Overrides/tt_content.php
+    :caption: EXT:my_extension/Configuration/TCA/Overrides/tt_content.php
 
 The key `value` in the parameter `$itemArray` is used as key of the newly added
 content element representing the plugin.
@@ -94,7 +94,7 @@ This method is only available for Extbase plugins defined via
 `ExtensionUtility::configurePlugin` in file :file:`EXT:my_extension/ext_localconf.php`
 
 ..  literalinclude:: _AddingYourOwnContentElements/_tt_content_register_plugin.php
-    :caption: EXT:my_extension/Configuration/Overrides/tt_content.php
+    :caption: EXT:my_extension/Configuration/TCA/Overrides/tt_content.php
 
 ..  _content-element-wizard-page-tsconfig:
 
@@ -164,7 +164,7 @@ New groups are added on the fly, however it is recommended to set a localized
 header:
 
 ..  literalinclude:: _AddingYourOwnContentElements/_tt_content_register_group.php
-    :caption: EXT:my_extension/Configuration/Overrides/tt_content.php
+    :caption: EXT:my_extension/Configuration/TCA/Overrides/tt_content.php
 
 The headers can also be overridden on a per site basis using page TSconfig.
 
