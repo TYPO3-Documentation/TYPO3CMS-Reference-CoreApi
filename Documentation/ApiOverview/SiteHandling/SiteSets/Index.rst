@@ -149,6 +149,10 @@ Start with a minimal :file:`config.yaml`:
 
 `label`
     A human-readable, preferably unique label shown in the site module.
+    The label is required unless the set directory contains a
+    :file:`labels.xlf` file, in which case TYPO3 uses the `label` key in that
+    file. If a set has no label, TYPO3 logs an error and the set is not
+    available.
 
 The directory name groups the files but is not the public identifier. TYPO3
 resolves the set by its `name`, so keep that name stable once other sites or
@@ -305,6 +309,9 @@ The file supports YAML imports:
 
 ..  literalinclude:: _routeEnhancersImports.yaml
     :caption: EXT:my_extension/Configuration/Sets/Main/route-enhancers.yaml
+
+Wildcards such as `*.yaml` need the `glob: true` option. Without it, TYPO3 looks
+for a file named :file:`*.yaml` and does not import anything.
 
 See also:
 
