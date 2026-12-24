@@ -244,7 +244,8 @@ summarized here:
     Change/Add/Delete/Move page content.
 
   Edit page (2)
-    Change/Move the page, eg. change title, startdate, hidden flag.
+    Change the page, for example its title, start date or hidden flag.
+    Move the page inside the same parent page.
 
   Delete page (4)
     Delete the page and page content.
@@ -256,6 +257,10 @@ summarized here:
 
     Here "Page content" means all records related to that page,
     except other pages.
+
+To move a page to a different parent page, a user needs the "Delete page (4)"
+permission for the page and the "New pages (8)" permission for the new parent
+page.
 
 Page permissions are set and viewed with the module :guilabel:`Administration > Permissions`
 module:
