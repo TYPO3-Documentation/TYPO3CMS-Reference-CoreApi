@@ -22,7 +22,7 @@ Extension configuration (global)
 Here you can set global extensions settings. Changes are stored in file
 :file:`config/system/settings.php` under the `EXTENSIONS` key. You can
 override extension settings in file :file:`config/system/additional.php`,
-using the :php:`$GLOBALS['TYPO3_CONF_VARS']['EXTENSION']` variable.
+using the :php:`$GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']` variable.
 
 Extensions can define global settings in
 `ext_conf_template.txt <https://docs.typo3.org/permalink/t3coreapi:extension-options>`_.

@@ -13,7 +13,7 @@ the Extension manager:
 
 ..  attention::
     Extension specific configuration should be stored in
-    :php:`$GLOBALS['TYPO3_CONF_VARS']['EXTENSION']` and not here.
+    :php:`$GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']` and not here.
 
 ..  note::
     The configuration values listed here are keys in the global PHP array
