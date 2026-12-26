@@ -1,0 +1,7 @@
+<f:for each="{conferences}" as="conference">
+  <h2>{conference.title}</h2>
+  <p>{conference.conferenceDate -> f:format.date(format: 'd.m.Y')}</p>
+  <f:link.action action="show" arguments="{conference: conference}">
+    Read more
+  </f:link.action>
+</f:for>

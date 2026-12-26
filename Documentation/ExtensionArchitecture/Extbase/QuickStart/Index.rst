@@ -53,7 +53,7 @@ Step 2: create the domain model
 Add a class extending :php:`\TYPO3\CMS\Extbase\DomainObject\AbstractEntity` to
 :file:`Classes/Domain/Model/`. Properties map to database columns by name.
 
-..  literalinclude:: _snippets/_Conference.php
+..  literalinclude:: /_Examples/my_extension/Classes/Domain/Model/Conference.php
     :caption: EXT:my_extension/Classes/Domain/Model/Conference.php
 
 Key points:
@@ -84,7 +84,7 @@ The naming convention is mandatory: a model named :php:`Conference` must have a
 repository named :php:`ConferenceRepository` in the :php:`Domain\Repository`
 namespace.
 
-..  literalinclude:: _snippets/_ConferenceRepository.php
+..  literalinclude:: /_Examples/my_extension/Classes/Domain/Repository/ConferenceRepository.php
     :caption: EXT:my_extension/Classes/Domain/Repository/ConferenceRepository.php
 
 The base class provides :php:`findAll()`, :php:`findByUid()`,
@@ -115,6 +115,13 @@ The TCA column names must match the property names of your model
 (camelCase properties map to snake_case columns by default — for example
 :php:`$conferenceDate` maps to :sql:`conference_date`).
 
+..  literalinclude:: /_Examples/my_extension/Configuration/TCA/tx_myextension_domain_model_conference.php
+    :caption: EXT:my_extension/Configuration/TCA/tx_myextension_domain_model_conference.php
+
+The :sql:`slug` column has no property in the model. The
+:ref:`route enhancer <extbase-quickstart-routing>` reads it to build the URL of
+the detail view.
+
 ..  tip::
 
     The kickstarter generates TCA and SQL for you if you define your model
@@ -140,7 +147,7 @@ way — see also
 :ref:`Injecting repositories with dependency injection
 <extbase-domain-repository-di>`.
 
-..  literalinclude:: _snippets/_ConferenceController.php
+..  literalinclude:: /_Examples/my_extension/Classes/Controller/ConferenceController.php
     :caption: EXT:my_extension/Classes/Controller/ConferenceController.php
 
 *   Assign variables to the view with :php:`$this->view->assign()`.
@@ -184,16 +191,8 @@ The template name matches the action name — for example :php:`listAction()` ma
 to :file:`List.fluid.html`. Variables assigned in the controller are available
 directly in the template.
 
-..  code-block:: html
+..  literalinclude:: /_Examples/my_extension/Resources/Private/Templates/Conference/List.fluid.html
     :caption: EXT:my_extension/Resources/Private/Templates/Conference/List.fluid.html
-
-    <f:for each="{conferences}" as="conference">
-        <h2>{conference.title}</h2>
-        <p>{conference.conferenceDate -> f:format.date(format: 'd.m.Y')}</p>
-        <f:link.action action="show" arguments="{conference: conference}">
-            Read more
-        </f:link.action>
-    </f:for>
 
 ..  seealso::
 
@@ -208,22 +207,23 @@ directly in the template.
 Step 7: register the plugin
 ===========================
 
-Two calls are required — one in :file:`ext_localconf.php`, one in
-:file:`Configuration/TCA/Overrides/tt_content.php`.
+Two calls are required — one in :file:`ext_localconf.php`, one in a TCA
+override of the :sql:`tt_content` table in :file:`Configuration/TCA/Overrides/`.
+TYPO3 loads every file in that folder, so the file name only has to tell you
+what it changes.
 
 Since TYPO3 v14, plugins are registered as dedicated content types (:sql:`CType`).
 
 :file:`ext_localconf.php` tells Extbase which controller actions the plugin
 may call:
 
-..  literalinclude:: _snippets/_ext_localconf.php
+..  literalinclude:: /_Examples/my_extension/ext_localconf.php
     :caption: EXT:my_extension/ext_localconf.php
 
-:file:`Configuration/TCA/Overrides/tt_content.php` registers the plugin as a
-content element in the backend:
+The TCA override registers the plugin as a content element in the backend:
 
-..  literalinclude:: _snippets/_tt_content.php
-    :caption: EXT:my_extension/Configuration/TCA/Overrides/tt_content.php
+..  literalinclude:: /_Examples/my_extension/Configuration/TCA/Overrides/tt_content_conference_list.php
+    :caption: EXT:my_extension/Configuration/TCA/Overrides/tt_content_conference_list.php
 
 The icon argument passed to :php:`registerPlugin()` must be a
 :ref:`registered icon identifier <icon-registration>`, not a raw
