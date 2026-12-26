@@ -1,0 +1,4 @@
+<h1>{conference.title}</h1>
+<p>{conference.conferenceDate -> f:format.date(format: 'd.m.Y')}</p>
+<f:format.html>{conference.description}</f:format.html>
+<f:link.action action="list">Back to the list</f:link.action>

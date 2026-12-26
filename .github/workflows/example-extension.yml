@@ -12,7 +12,7 @@ on:
       - 'Build/phpstan/**'
       - 'Build/phpunit/**'
       - 'Build/Scripts/runTests.sh'
-      - 'Documentation/_Examples/my_extension/**'
+      - 'Documentation/_Examples/**'
       - 'Tests/**'
       - 'composer.json'
       - 'composer.json.testing'

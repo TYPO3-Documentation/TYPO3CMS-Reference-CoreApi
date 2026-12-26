@@ -1,7 +1,7 @@
 routeEnhancers:
   ConferenceList:
     type: Extbase
-    extension: MyExtension
+    extension: MyExtensionQuickstart
     plugin: ConferenceList
     defaultController: 'Conference::list'
     routes:
@@ -12,5 +12,5 @@ routeEnhancers:
     aspects:
       conference:
         type: PersistedAliasMapper
-        tableName: tx_myextension_domain_model_conference
+        tableName: tx_myextensionquickstart_domain_model_conference
         routeFieldName: slug

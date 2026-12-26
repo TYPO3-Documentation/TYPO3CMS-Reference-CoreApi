@@ -7,8 +7,8 @@ use TYPO3\CMS\Extbase\Utility\ExtensionUtility;
 defined('TYPO3') or die();
 
 ExtensionUtility::registerPlugin(
-  'MyExtension',
+  'MyExtensionQuickstart',
   'ConferenceList',
-  'my_extension.messages:plugin.conferencelist.title',
+  'my_extension_quickstart.messages:plugin.conferencelist.title',
   'content-plugin',
 );
