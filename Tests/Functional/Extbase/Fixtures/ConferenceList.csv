@@ -1,0 +1,14 @@
+"pages"
+,"uid","pid","title","is_siteroot","doktype","slug"
+,1,0,"Home",1,1,"/"
+,2,1,"Conferences",0,254,"/conferences-storage"
+,3,1,"Without storage page",0,1,"/without-storage-page"
+"tt_content"
+,"uid","pid","colPos","CType","pages"
+,1,1,0,"myextension_conferencelist","2"
+,2,3,0,"myextension_conferencelist",""
+"tx_myextension_domain_model_conference"
+,"uid","pid","title","slug","description","conference_date"
+,1,2,"TYPO3 Developer Days","typo3-developer-days","Three days of talks and workshops.",1810382400
+,2,2,"TYPO3 Camp","typo3-camp","Sessions planned by the participants.",1822305600
+,3,1,"Conference outside the storage page","conference-outside","Not in the storage folder.",1825329600
