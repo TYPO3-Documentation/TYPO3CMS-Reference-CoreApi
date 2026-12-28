@@ -1,0 +1,9 @@
+<h1>{conference.title}</h1>
+
+<f:if condition="{conference.logo}">
+  <f:image image="{conference.logo}" cropVariant="default" alt="{conference.title}" />
+</f:if>
+
+<f:for each="{conference.impressions}" as="impression">
+  <f:image image="{impression}" cropVariant="default" alt="{conference.title}" />
+</f:for>

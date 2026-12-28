@@ -34,19 +34,19 @@ and the corresponding TCA column definition.
 The domain model:
 
 ..  literalinclude:: _FileUpload/_Conference.php
-    :caption: EXT:my_extension/Classes/Domain/Model/Conference.php
+    :caption: EXT:my_extension_upload/Classes/Domain/Model/Conference.php
 
 The TCA definition:
 
-..  literalinclude:: _FileUpload/_tx_myextension_domain_model_conference.php
-    :caption: EXT:my_extension/Configuration/TCA/tx_myextension_domain_model_conference.php
+..  literalinclude:: /_Examples/my_extension_upload/Configuration/TCA/tx_myextensionupload_domain_model_conference.php
+    :caption: EXT:my_extension_upload/Configuration/TCA/tx_myextensionupload_domain_model_conference.php
 
 Once a record has files attached via the TYPO3 backend, the controller
 retrieves them through the standard Extbase getters and the Fluid template
 renders them:
 
-..  literalinclude:: _FileUpload/_Show.fluid.html
-    :caption: EXT:my_extension/Resources/Private/Templates/Conference/Show.fluid.html
+..  literalinclude:: /_Examples/my_extension_upload/Resources/Private/Templates/Conference/Show.fluid.html
+    :caption: EXT:my_extension_upload/Resources/Private/Templates/Conference/Show.fluid.html
 
 
 ..  _extbase-domain-fileupload-writing:
@@ -64,8 +64,8 @@ carried out automatically after property mapping succeeds.
 
 Here is a domain model with :php:`#[FileUpload]` on both properties:
 
-..  literalinclude:: _FileUpload/_ConferenceWithUpload.php
-    :caption: EXT:my_extension/Classes/Domain/Model/Conference.php
+..  literalinclude:: /_Examples/my_extension_upload/Classes/Domain/Model/Conference.php
+    :caption: EXT:my_extension_upload/Classes/Domain/Model/Conference.php
 
 The TCA definition is identical to the read-only case above. No special TCA
 configuration is required for upload handling.
@@ -74,15 +74,22 @@ The upload form must declare :html:`enctype="multipart/form-data"` and use
 :ref:`f:form.upload <t3viewhelper:typo3-fluid-form-upload>` for each file
 property:
 
-..  literalinclude:: _FileUpload/_New.fluid.html
-    :caption: EXT:my_extension/Resources/Private/Templates/Conference/New.fluid.html
+..  literalinclude:: /_Examples/my_extension_upload/Resources/Private/Templates/Conference/New.fluid.html
+    :caption: EXT:my_extension_upload/Resources/Private/Templates/Conference/New.fluid.html
 
 The controller actions do not require any special upload code. Extbase handles
 everything that happens between property mapping and persistence. The only requirement is
 that the model is persisted within the same request:
 
-..  literalinclude:: _FileUpload/_ConferenceController.php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceController.php
+..  literalinclude:: /_Examples/my_extension_upload/Classes/Controller/ConferenceController.php
+    :caption: EXT:my_extension_upload/Classes/Controller/ConferenceController.php
+
+The actions that show and process the forms are
+:ref:`non-cacheable <extbase-caching-noncacheable>`. Otherwise TYPO3 could answer
+a request from the page cache without calling the action:
+
+..  literalinclude:: /_Examples/my_extension_upload/ext_localconf.php
+    :caption: EXT:my_extension_upload/ext_localconf.php
 
 ..  important::
 
@@ -142,11 +149,13 @@ The :php:`#[FileUpload]` attribute accepts named arguments as follows:
 :php:`duplicationBehavior`
     FAL behavior when a file with the same name already exists in the target
     folder:
-    :php-short:`\TYPO3\CMS\Core\Resource\Enum\DuplicationBehavior::RENAME`
+    :php-short:`\TYPO3\CMS\Core\Resource\Enum\DuplicationBehavior::REPLACE`
     (default),
-    :php-short:`\TYPO3\CMS\Core\Resource\Enum\DuplicationBehavior::REPLACE`,
+    :php-short:`\TYPO3\CMS\Core\Resource\Enum\DuplicationBehavior::RENAME`,
     or
     :php-short:`\TYPO3\CMS\Core\Resource\Enum\DuplicationBehavior::CANCEL`.
+    Set `RENAME` or `CANCEL` if you disable `addRandomSuffix`.
+    Otherwise an upload replaces an existing file with the same name.
 
 
 ..  _extbase-domain-fileupload-validation:
@@ -246,7 +255,7 @@ validator class — create a
 manually in an :php:`initialize*Action()`:
 
 ..  literalinclude:: _FileUpload/_ConferenceControllerManual.php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceController.php (excerpt)
+    :caption: EXT:my_extension_upload/Classes/Controller/ConferenceController.php (excerpt)
 
 Note the :php:`skipProperties()` call: Extbase's property mapping must not
 operate on the file property when manual upload configuration is used.
@@ -258,7 +267,7 @@ to read the upload folder out of the TypoScript settings — retrieve the existi
 configuration object instead of creating a new one:
 
 ..  code-block:: php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceController.php
+    :caption: EXT:my_extension_upload/Classes/Controller/ConferenceController.php
 
     public function initializeCreateAction(): void
     {
@@ -296,8 +305,8 @@ ViewHelper renders a :guilabel:`Delete file` checkbox. When submitted, Extbase
 deletes the :sql:`sys_file_reference` record and the underlying file before
 persisting the updated model:
 
-..  literalinclude:: _FileUpload/_Edit.fluid.html
-    :caption: EXT:my_extension/Resources/Private/Templates/Conference/Edit.fluid.html
+..  literalinclude:: /_Examples/my_extension_upload/Resources/Private/Templates/Conference/Edit.fluid.html
+    :caption: EXT:my_extension_upload/Resources/Private/Templates/Conference/Edit.fluid.html
 
 ..  warning::
 

@@ -1,0 +1,26 @@
+<f:form.validationResults for="conference">
+  <f:for each="{validationResults.flattenedErrors}" as="errors">
+    <f:for each="{errors}" as="error">
+      <p class="error">{error}</p>
+    </f:for>
+  </f:for>
+</f:form.validationResults>
+
+<f:form action="create" name="conference" object="{conference}" enctype="multipart/form-data">
+  <div>
+    <label for="title">Title</label>
+    <f:form.textfield id="title" property="title" />
+  </div>
+
+  <div>
+    <label for="logo">Logo</label>
+    <f:form.upload id="logo" property="logo" />
+  </div>
+
+  <div>
+    <label for="impressions">Impressions</label>
+    <f:form.upload id="impressions" property="impressions" multiple="1" />
+  </div>
+
+  <f:form.submit value="Save" />
+</f:form>
