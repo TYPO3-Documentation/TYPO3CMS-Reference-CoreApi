@@ -1,0 +1,11 @@
+<f:for each="{conferences}" as="conference">
+  <h2>{conference.title}</h2>
+  <f:link.action action="show" arguments="{conference: conference}">
+    Read more
+  </f:link.action>
+  <f:link.action action="edit" arguments="{conference: conference}">
+    Edit
+  </f:link.action>
+</f:for>
+
+<f:link.action action="new">Add a conference</f:link.action>
