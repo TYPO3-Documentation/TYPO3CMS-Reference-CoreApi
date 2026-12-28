@@ -53,8 +53,8 @@ Step 2: create the domain model
 Add a class extending :php:`\TYPO3\CMS\Extbase\DomainObject\AbstractEntity` to
 :file:`Classes/Domain/Model/`. Properties map to database columns by name.
 
-..  literalinclude:: _snippets/_Conference.php
-    :caption: EXT:my_extension/Classes/Domain/Model/Conference.php
+..  literalinclude:: /_Examples/my_extension_quickstart/Classes/Domain/Model/Conference.php
+    :caption: EXT:my_extension_quickstart/Classes/Domain/Model/Conference.php
 
 Key points:
 
@@ -84,8 +84,8 @@ The naming convention is mandatory: a model named :php:`Conference` must have a
 repository named :php:`ConferenceRepository` in the :php:`Domain\Repository`
 namespace.
 
-..  literalinclude:: _snippets/_ConferenceRepository.php
-    :caption: EXT:my_extension/Classes/Domain/Repository/ConferenceRepository.php
+..  literalinclude:: /_Examples/my_extension_quickstart/Classes/Domain/Repository/ConferenceRepository.php
+    :caption: EXT:my_extension_quickstart/Classes/Domain/Repository/ConferenceRepository.php
 
 The base class provides :php:`findAll()`, :php:`findByUid()`,
 :php:`findBy(array $criteria)`, and :php:`findOneBy(array $criteria)` out of the
@@ -101,7 +101,7 @@ box.
 Step 4: define the database table (TCA)
 =======================================
 
-Create :file:`Configuration/TCA/tx_myextension_domain_model_conference.php` with the
+Create :file:`Configuration/TCA/tx_myextensionquickstart_domain_model_conference.php` with the
 column definitions matching your model properties.
 
 Since TYPO3 v13, database columns are
@@ -114,6 +114,13 @@ in :file:`ext_tables.sql` and it will take precedence.
 The TCA column names must match the property names of your model
 (camelCase properties map to snake_case columns by default — for example
 :php:`$conferenceDate` maps to :sql:`conference_date`).
+
+..  literalinclude:: /_Examples/my_extension_quickstart/Configuration/TCA/tx_myextensionquickstart_domain_model_conference.php
+    :caption: EXT:my_extension_quickstart/Configuration/TCA/tx_myextensionquickstart_domain_model_conference.php
+
+The :sql:`slug` column does not have a property in the model. The
+:ref:`route enhancer <extbase-quickstart-routing>` reads it to build the URL of
+the detail view.
 
 ..  tip::
 
@@ -140,8 +147,8 @@ way — see also
 :ref:`Injecting repositories with dependency injection
 <extbase-domain-repository-di>`.
 
-..  literalinclude:: _snippets/_ConferenceController.php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceController.php
+..  literalinclude:: /_Examples/my_extension_quickstart/Classes/Controller/ConferenceController.php
+    :caption: EXT:my_extension_quickstart/Classes/Controller/ConferenceController.php
 
 *   Assign variables to the view with :php:`$this->view->assign()`.
 *   Return :php:`$this->htmlResponse()` to render the Fluid template.
@@ -165,7 +172,7 @@ Create the template files Extbase expects by convention:
 ..  directory-tree::
     :show-file-icons: true
 
-    *   EXT:my_extension/Resources/Private/
+    *   EXT:my_extension_quickstart/Resources/Private/
 
         *   Templates/
 
@@ -184,16 +191,11 @@ The template name matches the action name — for example :php:`listAction()` ma
 to :file:`List.fluid.html`. Variables assigned in the controller are available
 directly in the template.
 
-..  code-block:: html
-    :caption: EXT:my_extension/Resources/Private/Templates/Conference/List.fluid.html
+..  literalinclude:: /_Examples/my_extension_quickstart/Resources/Private/Templates/Conference/List.fluid.html
+    :caption: EXT:my_extension_quickstart/Resources/Private/Templates/Conference/List.fluid.html
 
-    <f:for each="{conferences}" as="conference">
-        <h2>{conference.title}</h2>
-        <p>{conference.conferenceDate -> f:format.date(format: 'd.m.Y')}</p>
-        <f:link.action action="show" arguments="{conference: conference}">
-            Read more
-        </f:link.action>
-    </f:for>
+..  literalinclude:: /_Examples/my_extension_quickstart/Resources/Private/Templates/Conference/Show.fluid.html
+    :caption: EXT:my_extension_quickstart/Resources/Private/Templates/Conference/Show.fluid.html
 
 ..  seealso::
 
@@ -216,14 +218,14 @@ Since TYPO3 v14, plugins are registered as dedicated content types (:sql:`CType`
 :file:`ext_localconf.php` tells Extbase which controller actions the plugin
 may call:
 
-..  literalinclude:: _snippets/_ext_localconf.php
-    :caption: EXT:my_extension/ext_localconf.php
+..  literalinclude:: /_Examples/my_extension_quickstart/ext_localconf.php
+    :caption: EXT:my_extension_quickstart/ext_localconf.php
 
 :file:`Configuration/TCA/Overrides/tt_content.php` registers the plugin as a
 content element in the backend:
 
-..  literalinclude:: _snippets/_tt_content.php
-    :caption: EXT:my_extension/Configuration/TCA/Overrides/tt_content.php
+..  literalinclude:: /_Examples/my_extension_quickstart/Configuration/TCA/Overrides/tt_content.php
+    :caption: EXT:my_extension_quickstart/Configuration/TCA/Overrides/tt_content.php
 
 The icon argument passed to :php:`registerPlugin()` must be a
 :ref:`registered icon identifier <icon-registration>`, not a raw
@@ -234,9 +236,9 @@ Registering a custom icon is optional. If you want one, register it in
 :file:`Configuration/Icons.php`:
 
 ..  literalinclude:: _snippets/_Icons.php
-    :caption: EXT:my_extension/Configuration/Icons.php
+    :caption: EXT:my_extension_quickstart/Configuration/Icons.php
 
-and reference its identifier (`my-extension-conference-list`)
+and reference its identifier (`my-extension-quickstart-conference-list`)
 instead of `content-plugin` in the :php:`registerPlugin()` call above.
 
 ..  seealso::
@@ -251,7 +253,7 @@ Step 8: configure routing (optional but recommended)
 ====================================================
 
 Without a route enhancer, URLs contain the raw plugin namespace parameters
-(for example: :samp:`?tx_myextension_conferencelist[action]=show&tx_myextension_conferencelist[conference]=5`).
+(for example: :samp:`?tx_myextensionquickstart_conferencelist[action]=show&tx_myextensionquickstart_conferencelist[conference]=5`).
 Add an Extbase route enhancer to your site configuration to get
 clean URLs like :samp:`/conferences/my-conference`.
 
@@ -275,7 +277,7 @@ require it first:
 ..  code-block:: bash
     :caption: In your project root
 
-    composer require myvendor/my-extension
+    composer require myvendor/my-extension-quickstart
 
 In non-composer-based projects, the extension is already in place, as you develop it within the code base.
 In both cases, you need to activate it:
@@ -283,7 +285,7 @@ In both cases, you need to activate it:
 ..  code-block:: bash
     :caption: In your project root
 
-    vendor/bin/typo3 extension:activate my_extension
+    vendor/bin/typo3 extension:activate my_extension_quickstart
 
 Then in the TYPO3 backend:
 
@@ -292,7 +294,7 @@ Then in the TYPO3 backend:
     plugin from the content element type list.
 3.  Set the **Record Storage Page** on the plugin content element to
     the sysfolder from step 1 (or configure
-    :typoscript:`plugin.tx_myextension.persistence.storagePid` in TypoScript).
+    :typoscript:`plugin.tx_myextensionquickstart.persistence.storagePid` in TypoScript).
 4.  Open the page in the frontend — you should see your list view.
 
 If the list is empty, check the storagePid first. See
