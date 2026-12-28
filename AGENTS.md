@@ -46,8 +46,8 @@ Signed-off-by: Firstname Lastname <email>
 
 ```
 Documentation/              # the manual (reST source, published to docs.typo3.org)
-Documentation/_Examples/my_extension/  # example extension, installed and tested
-Tests/Functional/           # functional tests of the example extension
+Documentation/_Examples/    # example extensions, installed and tested
+Tests/Functional/           # functional tests of the example extensions
 .Build/vendor/typo3/cms-*   # composer-installed TYPO3 Core, for verifying facts against real source
 Makefile                    # local install/build/test commands
 ```
@@ -94,9 +94,8 @@ Makefile                    # local install/build/test commands
   is its own formatting, and check what a file's whitespace actually does
   before touching it.
 - `make test-extension` — run the functional tests in `Tests/Functional/`
-  against the example extension in `Documentation/_Examples/my_extension/`,
-  on SQLite.
-- `make test-phpstan` — run PHPStan on the example extension and its
+  against the example extensions in `Documentation/_Examples/`, on SQLite.
+- `make test-phpstan` — run PHPStan on the example extensions and their
   tests, on level 8. A test only covers the paths it runs, PHPStan also
   finds a wrong method name or a removed Core API in the others. Level 9
   would need a cast for every value of type mixed, such as the argument
@@ -217,18 +216,31 @@ Makefile                    # local install/build/test commands
     originals landed on `main`, and let `mergeable_state` leave
     `unknown` before merging the next one — GitHub recomputes it for a
     minute or two after a merge moved the base.
-8.  **Example extension**: a complete example that does something the
-    manual makes claims about belongs in the example extension in
-    `Documentation/_Examples/my_extension/` (`myvendor/my-extension`),
-    with a functional test in `Tests/Functional/` that runs it and checks
-    the result the text describes. The page includes the file with
-    `..  literalinclude:: /_Examples/my_extension/...`. Every class in the
-    extension is loaded at the same time, so give each one a name that says
-    what it does, and give every command, identifier, and table its own
-    name. Fragments, variants of one class, and examples that show wrong
-    code on purpose stay in `_*.php` files next to their page. The extension
-    is installed through a `path` repository, so run `make install` after
-    changing its `composer.json`.
+8.  **Example extensions**: a complete example that does something the
+    manual makes claims about belongs in an example extension in
+    `Documentation/_Examples/`, with a functional test in
+    `Tests/Functional/` that runs it and checks the result the text
+    describes. The page includes the file with
+    `..  literalinclude:: /_Examples/<extension_key>/...`.
+
+    An example that needs several files, such as an Extbase plugin, gets an
+    extension of its own, so that the files a page shows contain nothing
+    else and the classes keep the names they would have in a real extension.
+    Name the package `myvendor/my-extension-<topic>`, for example
+    `myvendor/my-extension-quickstart` with the namespace
+    `MyVendor\MyExtensionQuickstart` and the extension key
+    `my_extension_quickstart`. Add it to `require-dev` in `composer.json`
+    and its `Classes` folder to `Build/phpstan/phpstan.neon`.
+
+    A small example, such as one command or one event listener, goes into
+    `my_extension` (`myvendor/my-extension`). Every class in an extension is
+    loaded at the same time, so give each one a name that says what it does,
+    and give every command, identifier, and table its own name.
+
+    Fragments, variants of one class, and examples that show wrong code on
+    purpose stay in `_*.php` files next to their page. The extensions are
+    installed through a `path` repository, so run `make install` after
+    changing a `composer.json`.
 
 ## References
 

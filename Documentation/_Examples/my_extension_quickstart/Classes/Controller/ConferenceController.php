@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace MyVendor\MyExtension\Controller;
+namespace MyVendor\MyExtensionQuickstart\Controller;
 
-use MyVendor\MyExtension\Domain\Model\Conference;
-use MyVendor\MyExtension\Domain\Repository\ConferenceRepository;
+use MyVendor\MyExtensionQuickstart\Domain\Model\Conference;
+use MyVendor\MyExtensionQuickstart\Domain\Repository\ConferenceRepository;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 
