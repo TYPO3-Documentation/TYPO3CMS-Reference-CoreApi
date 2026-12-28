@@ -5,4 +5,5 @@ parameters:
   paths:
     - ../../Documentation/_Examples/my_extension/Classes
     - ../../Documentation/_Examples/my_extension_quickstart/Classes
+    - ../../Documentation/_Examples/my_extension_upload/Classes
     - ../../Tests/Functional

@@ -1,0 +1,7 @@
+"pages"
+,"uid","pid","title","is_siteroot","doktype","slug"
+,1,0,"Home",1,1,"/"
+,2,1,"Conferences",0,254,"/conferences-storage"
+"tt_content"
+,"uid","pid","colPos","CType","pages"
+,1,1,0,"myextensionupload_conferenceupload","2"
