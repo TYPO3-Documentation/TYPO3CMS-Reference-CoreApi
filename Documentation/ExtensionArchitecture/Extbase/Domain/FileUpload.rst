@@ -84,6 +84,11 @@ that the model is persisted within the same request:
 ..  literalinclude:: /_Examples/my_extension_upload/Classes/Controller/ConferenceController.php
     :caption: EXT:my_extension_upload/Classes/Controller/ConferenceController.php
 
+..  warning::
+    In this example, every visitor can create and edit every conference. In
+    your own extension, restrict these actions, for example with
+    `the #[Authorize] attribute <https://docs.typo3.org/permalink/t3coreapi:extbase-controller-action-authorize>`_.
+
 The actions that show and process the forms are
 :ref:`non-cacheable <extbase-caching-noncacheable>`. Otherwise TYPO3 could answer
 a request from the page cache without calling the action:
