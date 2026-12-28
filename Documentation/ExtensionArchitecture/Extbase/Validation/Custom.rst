@@ -37,12 +37,13 @@ property; it needs both `$startDate` and `$speaker` at the same time:
 
 ..  literalinclude:: /_Examples/my_extension_validation/Classes/Validation/Validator/ConferenceSpeakerValidator.php
     :caption: EXT:my_extension_validation/Classes/Validation/Validator/ConferenceSpeakerValidator.php
+    :emphasize-lines: 13
 
-Both approaches can be combined on the same type. Extbase runs the validators
-of the action parameter first and those of the model properties afterwards.
-It always runs all of them, so a validator on the action parameter also
-receives an object with empty or invalid properties. Check for :php:`null`
-before you use a property, as the example above does.
+Both approaches can be combined on the same type. Extbase runs the
+action parameter validators first, then the model property validators.
+All validators run, even if an earlier one fails. An action parameter
+validator can therefore receive an object with empty or invalid properties.
+Check for :php:`null` before you use a property, as the example above does.
 
 ..  contents:: On this page
     :local:
