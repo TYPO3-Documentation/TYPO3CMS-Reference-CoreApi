@@ -58,7 +58,7 @@ Writing uploaded files with `#[FileUpload]`
 The :php:`\TYPO3\CMS\Extbase\Attribute\FileUpload` attribute on a model
 property is all that is needed for upload processing. Extbase validates
 the upload, moves the file into the configured
-:abbr:`FAL (File Abstraction Layer)` storage folder, and creates the
+:abbr:`FAL (File Abstraction Layer)` storage folder, and creates a
 :php-short:`\TYPO3\CMS\Core\Resource\FileReference` record. This is all
 carried out automatically after property mapping succeeds.
 
@@ -67,8 +67,9 @@ Here is a domain model with :php:`#[FileUpload]` on both properties:
 ..  literalinclude:: /_Examples/my_extension_upload/Classes/Domain/Model/Conference.php
     :caption: EXT:my_extension_upload/Classes/Domain/Model/Conference.php
 
-The TCA definition is identical to the read-only case above. No special TCA
-configuration is required for upload handling.
+Use the same TCA definition as in
+`Reading a file reference from a domain model <https://docs.typo3.org/permalink/t3coreapi:extbase-domain-fileupload-reading>`_.
+Uploads do not need any special TCA configuration.
 
 The upload form must declare :html:`enctype="multipart/form-data"` and use
 :ref:`f:form.upload <t3viewhelper:typo3-fluid-form-upload>` for each file
@@ -86,7 +87,7 @@ that the model is persisted within the same request:
 
 ..  warning::
     In this example, every visitor can create and edit every conference. In
-    your own extension, restrict these actions, for example with
+    your own extension, restrict these actions, for example by using
     `the #[Authorize] attribute <https://docs.typo3.org/permalink/t3coreapi:extbase-controller-action-authorize>`_.
 
 The actions that show and process the forms are
