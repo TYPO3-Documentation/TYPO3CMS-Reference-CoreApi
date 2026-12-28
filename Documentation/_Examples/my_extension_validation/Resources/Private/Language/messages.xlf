@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en" datatype="plaintext" original="messages" product-name="my_extension_validation">
+    <header/>
+    <body>
+      <trans-unit id="plugin.conferenceregistration.title" resname="plugin.conferenceregistration.title">
+        <source>Conference registration</source>
+      </trans-unit>
+      <trans-unit id="validator.endBeforeStart" resname="validator.endBeforeStart">
+        <source>The conference must end after it starts.</source>
+      </trans-unit>
+      <trans-unit id="validator.speakerRequired" resname="validator.speakerRequired">
+        <source>A conference that starts in less than four weeks needs a speaker.</source>
+      </trans-unit>
+      <trans-unit id="validator.notEnoughSeats" resname="validator.notEnoughSeats">
+        <source>At least %s seat(s) must be available for registration.</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
