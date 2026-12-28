@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace MyVendor\MyExtension\Controller;
+namespace MyVendor\MyExtensionUpload\Controller;
 
-use MyVendor\MyExtension\Domain\Repository\ConferenceRepository;
-use MyVendor\MyExtension\Validation\Validator\LogoDimensionsValidator;
+use MyVendor\MyExtensionUpload\Domain\Repository\ConferenceRepository;
+use MyVendor\MyExtensionUpload\Validation\Validator\LogoDimensionsValidator;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 use TYPO3\CMS\Extbase\Mvc\Controller\FileUploadConfiguration;

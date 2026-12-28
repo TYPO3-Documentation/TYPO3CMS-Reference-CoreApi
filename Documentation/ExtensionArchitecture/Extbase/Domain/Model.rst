@@ -270,7 +270,7 @@ a nullable property. A collection uses
 :php-short:`\TYPO3\CMS\Extbase\Persistence\ObjectStorage`:
 
 ..  literalinclude:: _FileUpload/_Conference.php
-    :caption: EXT:my_extension/Classes/Domain/Model/Conference.php
+    :caption: EXT:my_extension_upload/Classes/Domain/Model/Conference.php
 
 The corresponding TCA column must be of :ref:`type=file <t3tca:columns-file>`.
 
@@ -279,8 +279,8 @@ In a Fluid template, pass the
 :ref:`f:image <t3viewhelper:typo3-fluid-image>`. This will honor crop
 configuration or any additional properties set in the TYPO3 backend for that file reference:
 
-..  literalinclude:: _FileUpload/_Show.fluid.html
-    :caption: EXT:my_extension/Resources/Private/Templates/Conference/Show.fluid.html
+..  literalinclude:: /_Examples/my_extension_upload/Resources/Private/Templates/Conference/Show.fluid.html
+    :caption: EXT:my_extension_upload/Resources/Private/Templates/Conference/Show.fluid.html
 
 ..  seealso::
 
