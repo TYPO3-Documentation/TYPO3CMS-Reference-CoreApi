@@ -118,7 +118,7 @@ The TCA column names must match the property names of your model
 ..  literalinclude:: /_Examples/my_extension_quickstart/Configuration/TCA/tx_myextensionquickstart_domain_model_conference.php
     :caption: EXT:my_extension_quickstart/Configuration/TCA/tx_myextensionquickstart_domain_model_conference.php
 
-The :sql:`slug` column has no property in the model. The
+The :sql:`slug` column does not have a property in the model. The
 :ref:`route enhancer <extbase-quickstart-routing>` reads it to build the URL of
 the detail view.
 
