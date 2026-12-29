@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace MyVendor\MyExtension\Middleware;
+namespace MyVendor\MyExtensionBeyondHtml\Middleware;
 
-use MyVendor\MyExtension\Domain\Repository\ConferenceRepository;
+use MyVendor\MyExtensionBeyondHtml\Domain\Repository\ConferenceRepository;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
@@ -36,13 +36,19 @@ class ConferenceSeatsMiddleware implements MiddlewareInterface
       return new JsonResponse(null, 405, ['Allow' => 'GET']);
     }
 
-    $storagePid = (int)$site->getSettings()->get('myExtension.conferenceStoragePid', 0);
+    $storagePid = (int)$site->getSettings()->get(
+      'myExtensionBeyondHtml.conferenceStoragePid',
+      0,
+    );
     if ($storagePid === 0) {
       return $handler->handle($request);
     }
 
+    $conferences = $this->conferenceRepository->findUpcomingInFolders(
+      [$storagePid],
+    );
     $seats = [];
-    foreach ($this->conferenceRepository->findUpcomingInFolders([$storagePid]) as $conference) {
+    foreach ($conferences as $conference) {
       $seats[] = [
         'uid' => $conference->getUid(),
         'seatsLeft' => $conference->getSeatsLeft(),

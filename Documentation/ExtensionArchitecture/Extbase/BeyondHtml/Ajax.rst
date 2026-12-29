@@ -52,20 +52,22 @@ The plugin is only configured, not registered as a content element: no editor
 places it on a page, the page type renders it. Its action is listed as
 non-cacheable, so the numbers are current on every request:
 
-..  literalinclude:: _snippets/_ext_localconf_seats.php
-    :caption: EXT:my_extension/ext_localconf.php
+..  literalinclude:: /_Examples/my_extension_beyond_html/ext_localconf.php
+    :caption: EXT:my_extension_beyond_html/ext_localconf.php
+    :visible-lines: 24-29
 
 The action collects the numbers and renders them with
 :ref:`JsonView <extbase-beyond-html-jsonview>`:
 
-..  literalinclude:: _snippets/_ConferenceSeatsController.php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceSeatsController.php
+..  literalinclude:: /_Examples/my_extension_beyond_html/Classes/Controller/ConferenceSeatsController.php
+    :caption: EXT:my_extension_beyond_html/Classes/Controller/ConferenceSeatsController.php
+    :visible-lines: 19-38
 
-:php:`findUpcoming()` stands for the repository method the list uses, and
-:php:`getSeatsLeft()` for a model method that computes the free seats. The
-action builds a small array per conference with exactly the two values the
-script needs, and renders a single variable, so the response is a bare JSON
-array:
+:php:`findUpcoming()` is a repository method that returns the conferences from
+today on, and :php:`getSeatsLeft()` a model method that computes the free
+seats. The action builds a small array per conference with exactly the two
+values the script needs, and renders a single variable, so the response is a
+bare JSON array:
 
 ..  code-block:: json
     :caption: Response of seatsAction()
@@ -87,8 +89,9 @@ A plugin on a regular page cannot deliver the JSON on its own, see
 :ref:`typeNum page type <extbase-beyond-html-page-type>` that renders only the
 plugin gives it a URL:
 
-..  literalinclude:: _snippets/_setup_seats.typoscript
-    :caption: EXT:my_extension/Configuration/Sets/MyExtension/setup.typoscript
+..  literalinclude:: /_Examples/my_extension_beyond_html/Configuration/Sets/Main/setup.typoscript
+    :caption: EXT:my_extension_beyond_html/Configuration/Sets/Main/setup.typoscript
+    :visible-lines: 77-95
 
 The page type renders the plugin directly, without a content element, so the
 plugin takes its storage folder from TypoScript, see
@@ -114,8 +117,9 @@ current page in its current language, with the page type of the seats plugin.
 Each conference carries its uid, and an empty, hidden placeholder for the
 number:
 
-..  literalinclude:: _snippets/_ListSeats.fluid.html
-    :caption: EXT:my_extension/Resources/Private/Templates/Conference/List.fluid.html
+..  literalinclude:: /_Examples/my_extension_beyond_html/Resources/Private/Templates/Conference/List.fluid.html
+    :caption: EXT:my_extension_beyond_html/Resources/Private/Templates/Conference/List.fluid.html
+    :visible-lines: 1-18
 
 The :ref:`f:asset.script <t3viewhelper:typo3-fluid-asset-script>` ViewHelper
 adds the script to the page once, however often the template is rendered.
@@ -132,8 +136,8 @@ Fetching and displaying Extbase JSON data with JavaScript
 The script requests the URL, reads the JSON, and fills in the number for every
 conference it finds in the list:
 
-..  literalinclude:: _snippets/_conference-seats.js
-    :caption: EXT:my_extension/Resources/Public/JavaScript/conference-seats.js
+..  literalinclude:: /_Examples/my_extension_beyond_html/Resources/Public/JavaScript/conference-seats.js
+    :caption: EXT:my_extension_beyond_html/Resources/Public/JavaScript/conference-seats.js
 
 *   :js:`fetch()` sends a `GET` request to the URL from the
     `data- attribute <https://developer.mozilla.org/en-US/docs/Web/HTML/How_to/Use_data_attributes>`_
@@ -187,13 +191,9 @@ The status code of the action's response reaches the browser when it is 300
 or higher. An action that has to report an error, for example because a
 requested record does not exist, returns a response with such a status:
 
-..  code-block:: php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceSeatsController.php (excerpt)
-
-    return $this->jsonResponse(json_encode(
-        ['error' => 'Conference not found'],
-        JSON_THROW_ON_ERROR,
-    ))->withStatus(404);
+..  literalinclude:: /_Examples/my_extension_beyond_html/Classes/Controller/ConferenceSeatsController.php
+    :caption: EXT:my_extension_beyond_html/Classes/Controller/ConferenceSeatsController.php
+    :visible-lines: 40-54
 
 Status codes below 300, such as `201 Created` or `204 No Content`, do not
 reach the browser: TYPO3 answers with `200 OK`.

@@ -1,0 +1,6 @@
+settings:
+  myExtensionBeyondHtml.conferenceStoragePid:
+    label: 'Conference storage folder'
+    description: 'Folder that stores the conferences of this site.'
+    type: page
+    default: 0
