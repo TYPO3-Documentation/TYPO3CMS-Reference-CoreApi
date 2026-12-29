@@ -1,0 +1,12 @@
+"pages"
+,"uid","pid","title","is_siteroot","doktype","slug"
+,1,0,"Home",1,1,"/"
+,2,1,"Conferences",0,254,"/conferences-storage"
+"tt_content"
+,"uid","pid","colPos","CType","pages"
+,1,1,0,"myextensionvalidation_conferenceregistration","2"
+"tx_myextensionvalidation_domain_model_conference"
+,"uid","pid","title","start_date","end_date","speaker","available_seats"
+,1,2,"Sold out",1810382400,1810468800,"Kim",0
+,2,2,"Few seats",1810382400,1810468800,"Kim",3
+,3,2,"Many seats",1810382400,1810468800,"Kim",50
