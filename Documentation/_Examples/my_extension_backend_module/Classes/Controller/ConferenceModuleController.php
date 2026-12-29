@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace MyVendor\MyExtension\Controller;
+namespace MyVendor\MyExtensionBackendModule\Controller;
 
-use MyVendor\MyExtension\Domain\Model\ConferenceDemand;
-use MyVendor\MyExtension\Domain\Repository\ConferenceRepository;
+use MyVendor\MyExtensionBackendModule\Domain\Model\ConferenceDemand;
+use MyVendor\MyExtensionBackendModule\Domain\Repository\ConferenceRepository;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Backend\Module\ModuleData;
 use TYPO3\CMS\Backend\Template\ModuleTemplate;
@@ -18,8 +18,8 @@ use TYPO3\CMS\Extbase\Pagination\QueryResultPaginator;
 
 class ConferenceModuleController extends ActionController
 {
-  protected ?ModuleData $moduleData = null;
-  protected ?ModuleTemplate $moduleTemplate = null;
+  protected ModuleData $moduleData;
+  protected ModuleTemplate $moduleTemplate;
 
   public function __construct(
     protected readonly ModuleTemplateFactory $moduleTemplateFactory,
@@ -74,7 +74,10 @@ class ConferenceModuleController extends ActionController
   protected function getNewRecordPid(): int
   {
     // A single page. Extension configuration values are strings.
-    return (int)$this->extensionConfiguration->get('my_extension', 'newRecordPid');
+    return (int)$this->extensionConfiguration->get(
+      'my_extension_backend_module',
+      'newRecordPid',
+    );
   }
 
   protected function getBackendUser(): BackendUserAuthentication

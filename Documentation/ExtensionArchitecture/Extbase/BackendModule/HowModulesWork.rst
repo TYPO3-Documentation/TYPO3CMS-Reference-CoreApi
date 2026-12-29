@@ -39,11 +39,11 @@ steps. Steps 3 and 4 run the very same code; the others differ:
 
     There is no page and no content element. TYPO3 registers a backend route
     for every action listed in the module's
-    :confval:`controllerActions <backend-module-controllerActions>`. The first
-    action of the first controller answers the module's own route; every
-    other action gets a route named after the module identifier, the
-    controller name without its `Controller` suffix and the action, for
-    example `my_extension_conferences.Conference_show`.
+    :confval:`controllerActions <backend-module-controllerActions>`. The route
+    is named after the module identifier, the controller name without its
+    `Controller` suffix, and the action, for example
+    `my_extension_conferences.Conference_show`. The first action of the first
+    controller also answers the module's own route.
 
     Before Extbase is involved, the backend checks that the current user may
     access the module and loads the module's stored state for this user.

@@ -13,10 +13,13 @@
 
   <table class="table table-striped">
     <f:for each="{comments}" as="comment">
-      <tr data-uid="{comment.uid}" data-table="tx_myextension_domain_model_comment">
+      <tr
+        data-uid="{comment.uid}"
+        data-table="tx_myextensionbackendmodule_domain_model_comment"
+      >
         <td class="col-icon">
           <core:iconForRecord
-            table="tx_myextension_domain_model_comment"
+            table="tx_myextensionbackendmodule_domain_model_comment"
             row="{uid: comment.uid, hidden: comment.hidden}"
           />
         </td>

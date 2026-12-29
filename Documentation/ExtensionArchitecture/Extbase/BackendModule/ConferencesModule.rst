@@ -45,9 +45,10 @@ module registered below it inherits the page tree unless it opts out with
 :confval:`inheritNavigationComponentFromMainModule
 <backend-module-inheritNavigationComponentFromMainModule>`:
 
-..  literalinclude:: _snippets/_ModulesWithoutPageTree.php
-    :caption: EXT:my_extension/Configuration/Backend/Modules.php
-    :emphasize-lines: 15-16
+..  literalinclude:: /_Examples/my_extension_backend_module/Configuration/Backend/Modules.php
+    :caption: EXT:my_extension_backend_module/Configuration/Backend/Modules.php
+    :visible-lines: 1-24,42
+    :emphasize-lines: 16-17
 
 Core's form module is registered the same way: it sits in
 :guilabel:`Content`, where editors look for it, but shows no tree. The other
@@ -73,12 +74,15 @@ A module without a page tree gets no page TypoScript, so its configuration
 has to be global. Register it in the extension's :file:`ext_localconf.php`
 with :php:`\TYPO3\CMS\Core\Utility\ExtensionManagementUtility::addTypoScriptSetup()`:
 
-..  literalinclude:: _snippets/_ext_localconf_module_typoscript.php
-    :caption: EXT:my_extension/ext_localconf.php
+..  literalinclude:: /_Examples/my_extension_backend_module/ext_localconf.php
+    :caption: EXT:my_extension_backend_module/ext_localconf.php
+    :visible-lines: 1-14,19
 
-The :typoscript:`module.tx_myextension` scope applies to every module of the
-extension. To configure this module alone, append the module identifier:
-:typoscript:`module.tx_myextension_my_extension_conferences`. Without the
+The :typoscript:`module.tx_myextensionbackendmodule` scope applies to every
+module of the extension. To configure this module alone, append the module
+identifier:
+:typoscript:`module.tx_myextensionbackendmodule_my_extension_backend_module_conferences`.
+Without the
 :typoscript:`storagePid` the list stays empty, unless the conferences are
 stored on page `0`: there is no selected page for Extbase to fall back on.
 The full resolution order is described in :ref:`The storagePid resolution
@@ -102,8 +106,8 @@ module works with the same pattern.
 The demand is a plain PHP class, not a domain model. It has no table and is
 never persisted by Extbase:
 
-..  literalinclude:: _snippets/_ConferenceDemand.php
-    :caption: EXT:my_extension/Classes/Domain/Model/ConferenceDemand.php
+..  literalinclude:: /_Examples/my_extension_backend_module/Classes/Domain/Model/ConferenceDemand.php
+    :caption: EXT:my_extension_backend_module/Classes/Domain/Model/ConferenceDemand.php
 
 When the filter form is submitted, Extbase maps the form fields to the
 constructor arguments of the same name, see :ref:`How Extbase property mapping
@@ -122,9 +126,9 @@ section.
 The repository method builds its constraints from the demand. Each filter the
 editor left empty adds no constraint:
 
-..  literalinclude:: _snippets/_ConferenceModuleRepository.php
-    :caption: EXT:my_extension/Classes/Domain/Repository/ConferenceRepository.php
-    :visible-lines: 15-41
+..  literalinclude:: /_Examples/my_extension_backend_module/Classes/Domain/Repository/ConferenceRepository.php
+    :caption: EXT:my_extension_backend_module/Classes/Domain/Repository/ConferenceRepository.php
+    :visible-lines: 18-44
 
 How to build constraints and combine them is described in :ref:`Building
 Extbase queries <extbase-persistence-queries-constraints>`.
@@ -143,8 +147,8 @@ arrives with every module request as the `moduleData` request attribute.
 The list action reads the demand from the module data when the request
 brings none, and stores it there when it does:
 
-..  literalinclude:: _snippets/_ConferenceListModuleController.php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceModuleController.php
+..  literalinclude:: /_Examples/my_extension_backend_module/Classes/Controller/ConferenceModuleController.php
+    :caption: EXT:my_extension_backend_module/Classes/Controller/ConferenceModuleController.php
     :visible-lines: 39-60
 
 ..  warning::
@@ -178,8 +182,8 @@ With the demand known, the list action asks the repository for the matching
 conferences and paginates them. The template receives the paginator, the
 pagination and the demand, which prefills the filter form:
 
-..  literalinclude:: _snippets/_ConferenceListModuleController.php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceModuleController.php
+..  literalinclude:: /_Examples/my_extension_backend_module/Classes/Controller/ConferenceModuleController.php
+    :caption: EXT:my_extension_backend_module/Classes/Controller/ConferenceModuleController.php
     :visible-lines: 62-71
 
 Paginators and pagination strategies are described in :ref:`Paginating a
@@ -190,8 +194,8 @@ The template uses the backend `Module` layout, which
 :php-short:`\TYPO3\CMS\Backend\Template\ModuleTemplate` wraps in the backend
 page frame. The filter form is an ordinary Extbase form bound to the demand:
 
-..  literalinclude:: _snippets/_ConferenceList.fluid.html
-    :caption: EXT:my_extension/Resources/Private/Templates/ConferenceModule/List.fluid.html
+..  literalinclude:: /_Examples/my_extension_backend_module/Resources/Private/Templates/ConferenceModule/List.fluid.html
+    :caption: EXT:my_extension_backend_module/Resources/Private/Templates/ConferenceModule/List.fluid.html
     :visible-lines: 1-25,77-86
 
 The page links pass only `currentPage`. The demand comes from the module data,
@@ -206,8 +210,8 @@ Setting up an Extbase module controller in `initializeAction()`
 The controller reads the module data and creates the module template in
 :php:`initializeAction()`, not in its constructor:
 
-..  literalinclude:: _snippets/_ConferenceListModuleController.php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceModuleController.php
+..  literalinclude:: /_Examples/my_extension_backend_module/Classes/Controller/ConferenceModuleController.php
+    :caption: EXT:my_extension_backend_module/Classes/Controller/ConferenceModuleController.php
     :visible-lines: 20-37
 
 The constructor runs when the controller is created, before Extbase hands it

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace MyVendor\MyExtension\Controller;
+namespace MyVendor\MyExtensionBackendModule\Controller;
 
-use MyVendor\MyExtension\Domain\Model\Comment;
-use MyVendor\MyExtension\Domain\Repository\CommentRepository;
+use MyVendor\MyExtensionBackendModule\Domain\Model\Comment;
+use MyVendor\MyExtensionBackendModule\Domain\Repository\CommentRepository;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Backend\Module\ModuleData;
 use TYPO3\CMS\Backend\Template\Components\ComponentFactory;
@@ -28,10 +28,10 @@ class CommentModerationController extends ActionController
   use AllowedMethodsTrait;
 
   protected const ALL_LANGUAGES = -1;
-  protected const TABLE = 'tx_myextension_domain_model_comment';
+  protected const TABLE = 'tx_myextensionbackendmodule_domain_model_comment';
 
-  protected ?ModuleData $moduleData = null;
-  protected ?ModuleTemplate $moduleTemplate = null;
+  protected ModuleData $moduleData;
+  protected ModuleTemplate $moduleTemplate;
   protected int $pageId = 0;
 
   public function __construct(
@@ -116,10 +116,15 @@ class CommentModerationController extends ActionController
   }
 
   public function answerAction(
+    #[IgnoreValidation]
     Comment $comment,
     #[IgnoreValidation]
     ?Comment $answer = null,
   ): ResponseInterface {
+    if (!$this->mayAnswer($comment)) {
+      return $this->refuseAnswer();
+    }
+
     $this->moduleTemplate->assignMultiple([
       'comment' => $comment,
       'answer' => $answer ?? new Comment(),
@@ -137,12 +142,7 @@ class CommentModerationController extends ActionController
     Comment $answer,
   ): ResponseInterface {
     if (!$this->mayAnswer($comment)) {
-      $this->addFlashMessage(
-        'You are not allowed to add comments on this page.',
-        'Answer not saved',
-        ContextualFeedbackSeverity::ERROR,
-      );
-      return $this->redirect('list');
+      return $this->refuseAnswer();
     }
 
     $answer->setReplyTo($comment);
@@ -152,6 +152,16 @@ class CommentModerationController extends ActionController
     $this->commentRepository->add($answer);
 
     $this->addFlashMessage('The answer has been saved.');
+    return $this->redirect('list');
+  }
+
+  protected function refuseAnswer(): ResponseInterface
+  {
+    $this->addFlashMessage(
+      'You are not allowed to add comments on this page.',
+      'Answer not possible',
+      ContextualFeedbackSeverity::ERROR,
+    );
     return $this->redirect('list');
   }
 
