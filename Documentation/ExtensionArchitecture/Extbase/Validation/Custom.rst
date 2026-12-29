@@ -35,11 +35,15 @@ than four weeks from now, a speaker assignment is optional — but if it starts
 sooner, a speaker is required. That rule cannot be expressed on any single
 property; it needs both `$startDate` and `$speaker` at the same time:
 
-..  literalinclude:: _snippets/_ConferenceSpeakerValidator.php
-    :caption: EXT:my_extension/Classes/Validation/Validator/ConferenceSpeakerValidator.php
+..  literalinclude:: /_Examples/my_extension_validation/Classes/Validation/Validator/ConferenceSpeakerValidator.php
+    :caption: EXT:my_extension_validation/Classes/Validation/Validator/ConferenceSpeakerValidator.php
+    :emphasize-lines: 13
 
-Both approaches can be combined on the same type — property validators run
-first, and action-parameter validators run afterwards.
+Both approaches can be combined on the same type. Extbase runs the
+action parameter validators first, then the model property validators.
+All validators run, even if an earlier one fails. An action parameter
+validator can therefore receive an object with empty or invalid properties.
+Check for :php:`null` before you use a property, as the example above does.
 
 ..  contents:: On this page
     :local:
@@ -63,8 +67,8 @@ return anything. The framework reads :php:`$this->result` after
 Place validators in :file:`Classes/Validation/Validator/` inside your
 extension, following the naming convention :php:`<Subject>Validator`:
 
-..  literalinclude:: _snippets/_ConferenceDateValidator.php
-    :caption: EXT:my_extension/Classes/Validation/Validator/ConferenceDateValidator.php
+..  literalinclude:: /_Examples/my_extension_validation/Classes/Validation/Validator/ConferenceDateValidator.php
+    :caption: EXT:my_extension_validation/Classes/Validation/Validator/ConferenceDateValidator.php
 
 Key points:
 
@@ -80,7 +84,7 @@ Key points:
     way to generate a unique number.
 *   Translation keys use the domain syntax introduced in TYPO3 v14:
     `my_extension.messages:some.key` resolves to
-    :file:`EXT:my_extension/Resources/Private/Language/locallang.xlf`. See
+    :file:`EXT:my_extension/Resources/Private/Language/messages.xlf`. See
     :ref:`Translation domain syntax
     <extbase-upgrading-translation-domain-syntax>`
     for the full syntax including non-default language files.
@@ -98,14 +102,13 @@ the validated object rather than to the object itself. The
 <t3viewhelper:typo3-fluid-form-validationresults>`
 view helper can then display the message adjacent to the right form field:
 
-..  code-block:: html
-    :caption: EXT:my_extension/Resources/Private/Templates/Conference/New.fluid.html
+..  literalinclude:: /_Examples/my_extension_validation/Resources/Private/Templates/Conference/New.fluid.html
+    :caption: EXT:my_extension_validation/Resources/Private/Templates/Conference/New.fluid.html
 
-    <f:form.validationResults for="conference.endDate">
-        <f:for each="{validationResults.errors}" as="error">
-            <p class="error">{error.message}</p>
-        </f:for>
-    </f:form.validationResults>
+The controller attaches both validators to the action that receives the form:
+
+..  literalinclude:: /_Examples/my_extension_validation/Classes/Controller/ConferenceController.php
+    :caption: EXT:my_extension_validation/Classes/Controller/ConferenceController.php
 
 Use :php:`$this->addError()` instead when the error applies to the whole
 object and does not belong to any single field.
@@ -121,17 +124,13 @@ minimum seat count, declare the options in :php:`$supportedOptions`. Each option
 an array with values `[default, description, type]`. Access resolved values using
 :php:`$this->options`:
 
-..  literalinclude:: _snippets/_SeatCountValidator.php
-    :caption: EXT:my_extension/Classes/Validation/Validator/SeatCountValidator.php
+..  literalinclude:: /_Examples/my_extension_validation/Classes/Validation/Validator/SeatCountValidator.php
+    :caption: EXT:my_extension_validation/Classes/Validation/Validator/SeatCountValidator.php
 
-The error message in :file:`locallang.xlf` uses a `%s` placeholder:
+The error message in :file:`messages.xlf` uses a `%s` placeholder:
 
-..  code-block:: xml
-    :caption: EXT:my_extension/Resources/Private/Language/locallang.xlf (excerpt)
-
-    <trans-unit id="validator.conference.notEnoughSeats">
-        <source>At least %s seat(s) must be available for registration.</source>
-    </trans-unit>
+..  literalinclude:: /_Examples/my_extension_validation/Resources/Private/Language/messages.xlf
+    :caption: EXT:my_extension_validation/Resources/Private/Language/messages.xlf
 
 :php:`translateErrorMessage()` accepts the values to be substituted as its third
 argument and passes them through :php:`vsprintf()`. The same values are passed
@@ -150,8 +149,8 @@ access:
 
 Attach the validator with its option on the action parameter:
 
-..  literalinclude:: _snippets/_ConferenceControllerWithCustomValidator.php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceController.php
+..  literalinclude:: /_Examples/my_extension_validation/Classes/Controller/RegistrationController.php
+    :caption: EXT:my_extension_validation/Classes/Controller/RegistrationController.php
 
 
 ..  _extbase-validation-custom-translated-messages:
@@ -171,7 +170,7 @@ then replace the message at the call site:
 
     #[Validate(SeatCountValidator::class, options: [
         'minimum' => 1,
-        'message' => 'my_extension.messages:validator.conference.notEnoughSeats.short',
+        'message' => 'my_extension.messages:validator.notEnoughSeats.short',
     ])]
 
 
@@ -188,13 +187,18 @@ the controller or a domain service where :php:`$this->settings` is available,
 or dynamically attach a configured validator to the argument in
 :php:`initializeAction()` or in the initializer of the action itself:
 
-..  literalinclude:: _snippets/_ConferenceControllerSettingsValidator.php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceController.php
+..  literalinclude:: /_Examples/my_extension_validation/Classes/Controller/GroupRegistrationController.php
+    :caption: EXT:my_extension_validation/Classes/Controller/GroupRegistrationController.php
+
+The TypoScript of the extension sets the minimum:
+
+..  literalinclude:: /_Examples/my_extension_validation/Configuration/Sets/Main/setup.typoscript
+    :caption: EXT:my_extension_validation/Configuration/Sets/Main/setup.typoscript
 
 Extbase attaches the validators declared with :php:`#[Validate]` to each
 argument before :php:`initializeRegisterAction()` runs, and maps and validates
 the argument afterwards. The added
-:php-short:`\MyVendor\MyExtension\Validation\Validator\SeatCountValidator`
+:php-short:`\MyVendor\MyExtensionValidation\Validation\Validator\SeatCountValidator`
 runs together with the declared ones. An argument marked with
 :php:`#[IgnoreValidation]` has no validator to add to.
 

@@ -1,0 +1,57 @@
+<f:form action="create" name="conference" object="{conference}">
+  <div>
+    <label for="title">Title</label>
+    <f:form.textfield id="title" property="title" />
+    <f:form.validationResults for="conference.title">
+      <f:for each="{validationResults.errors}" as="error">
+        <p class="error">{error.message}</p>
+      </f:for>
+    </f:form.validationResults>
+  </div>
+
+  <div>
+    <label for="startDate">Start date</label>
+    <f:form.textfield id="startDate" property="startDate" type="date" />
+    <f:form.validationResults for="conference.startDate">
+      <f:for each="{validationResults.errors}" as="error">
+        <p class="error">{error.message}</p>
+      </f:for>
+    </f:form.validationResults>
+  </div>
+
+  <div>
+    <label for="endDate">End date</label>
+    <f:form.textfield id="endDate" property="endDate" type="date" />
+    <f:form.validationResults for="conference.endDate">
+      <f:for each="{validationResults.errors}" as="error">
+        <p class="error">{error.message}</p>
+      </f:for>
+    </f:form.validationResults>
+  </div>
+
+  <div>
+    <label for="speaker">Speaker</label>
+    <f:form.textfield id="speaker" property="speaker" />
+    <f:form.validationResults for="conference.speaker">
+      <f:for each="{validationResults.errors}" as="error">
+        <p class="error">{error.message}</p>
+      </f:for>
+    </f:form.validationResults>
+  </div>
+
+  <div>
+    <label for="availableSeats">Available seats</label>
+    <f:form.textfield
+      id="availableSeats"
+      property="availableSeats"
+      type="number"
+    />
+    <f:form.validationResults for="conference.availableSeats">
+      <f:for each="{validationResults.errors}" as="error">
+        <p class="error">{error.message}</p>
+      </f:for>
+    </f:form.validationResults>
+  </div>
+
+  <f:form.submit value="Save" />
+</f:form>
