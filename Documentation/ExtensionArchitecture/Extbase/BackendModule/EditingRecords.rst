@@ -36,8 +36,8 @@ Opening a record in FormEngine from an Extbase module
 The :ref:`be:link.editRecord <t3viewhelper:typo3-backend-link-editrecord>`
 ViewHelper links to the edit form of one record:
 
-..  literalinclude:: _snippets/_ConferenceList.fluid.html
-    :caption: EXT:my_extension/Resources/Private/Templates/ConferenceModule/List.fluid.html
+..  literalinclude:: /_Examples/my_extension_backend_module/Resources/Private/Templates/ConferenceModule/List.fluid.html
+    :caption: EXT:my_extension_backend_module/Resources/Private/Templates/ConferenceModule/List.fluid.html
     :visible-lines: 48-55
 
 When the editor saves and closes the form, the backend returns to the page
@@ -56,10 +56,10 @@ offers a quick way to rename a conference does not need to show the whole
 record:
 
 ..  code-block:: html
-    :caption: EXT:my_extension/Resources/Private/Templates/ConferenceModule/List.fluid.html (excerpt)
+    :caption: EXT:my_extension_backend_module/Resources/Private/Templates/ConferenceModule/List.fluid.html (excerpt)
 
     <be:link.editRecord
-      table="tx_myextension_domain_model_conference"
+      table="tx_myextensionbackendmodule_domain_model_conference"
       uid="{conference.uid}"
       fields="title,description"
     >
@@ -74,7 +74,7 @@ The editor can still open the complete record from the form.
 Editing a record without leaving the list
 =========================================
 
-..  versionadded:: 14.3
+..  versionadded:: 14.3.6
     :changelog: important-110307-1753690555
 
     The `contextual` argument of `be:link.editRecord` was added.
@@ -83,8 +83,8 @@ With `contextual="true"` the form opens in a panel next to the list instead
 of replacing it. Together with `fields` this makes a quick edit of a single
 value:
 
-..  literalinclude:: _snippets/_ConferenceList.fluid.html
-    :caption: EXT:my_extension/Resources/Private/Templates/ConferenceModule/List.fluid.html
+..  literalinclude:: /_Examples/my_extension_backend_module/Resources/Private/Templates/ConferenceModule/List.fluid.html
+    :caption: EXT:my_extension_backend_module/Resources/Private/Templates/ConferenceModule/List.fluid.html
     :visible-lines: 38-45
 
 The ViewHelper loads the JavaScript the panel needs. The module adds nothing.
@@ -99,8 +99,8 @@ The :ref:`be:link.newRecord <t3viewhelper:typo3-backend-link-newrecord>`
 ViewHelper opens an empty form for a new record. `pid` names the page the
 record is created on:
 
-..  literalinclude:: _snippets/_ConferenceList.fluid.html
-    :caption: EXT:my_extension/Resources/Private/Templates/ConferenceModule/List.fluid.html
+..  literalinclude:: /_Examples/my_extension_backend_module/Resources/Private/Templates/ConferenceModule/List.fluid.html
+    :caption: EXT:my_extension_backend_module/Resources/Private/Templates/ConferenceModule/List.fluid.html
     :visible-lines: 27-32
 
 In a module with a page tree the selected page is the natural choice. A module
@@ -109,16 +109,16 @@ page `0`, the root of the page tree, where most tables do not allow records.
 The conferences module therefore reads the page from the extension
 configuration:
 
-..  literalinclude:: _snippets/_ConferenceListModuleController.php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceModuleController.php
-    :visible-lines: 65-70,74-78
+..  literalinclude:: /_Examples/my_extension_backend_module/Classes/Controller/ConferenceModuleController.php
+    :caption: EXT:my_extension_backend_module/Classes/Controller/ConferenceModuleController.php
+    :visible-lines: 65-70,74-81
 
 The option is declared in the extension's :ref:`ext_conf_template.txt
 <extension-options>`, and administrators set it in :guilabel:`System >
 Settings`:
 
-..  literalinclude:: _snippets/_ext_conf_template.txt
-    :caption: EXT:my_extension/ext_conf_template.txt
+..  literalinclude:: /_Examples/my_extension_backend_module/ext_conf_template.txt
+    :caption: EXT:my_extension_backend_module/ext_conf_template.txt
     :language: typoscript
 
 :php-short:`\TYPO3\CMS\Core\Configuration\ExtensionConfiguration` is public
@@ -130,7 +130,7 @@ without a page tree <extbase-backend-module-no-page-tree-configuration>`, so
 new conferences are created where the list finds them.
 
 To prefill fields of the new record, pass `defaultValues`, for example
-:html:`defaultValues="{tx_myextension_domain_model_conference: {published: 0}}"`.
+:html:`defaultValues="{tx_myextensionbackendmodule_domain_model_conference: {published: 0}}"`.
 
 
 ..  _extbase-backend-module-editing-delete:
@@ -144,8 +144,8 @@ needs no controller action either: the button links to the backend's
 DataHandler gateway, the `tce_db` route, with a delete command for the
 record:
 
-..  literalinclude:: _snippets/_ConferenceList.fluid.html
-    :caption: EXT:my_extension/Resources/Private/Templates/ConferenceModule/List.fluid.html
+..  literalinclude:: /_Examples/my_extension_backend_module/Resources/Private/Templates/ConferenceModule/List.fluid.html
+    :caption: EXT:my_extension_backend_module/Resources/Private/Templates/ConferenceModule/List.fluid.html
     :visible-lines: 9,48-71
     :emphasize-lines: 56-70
 

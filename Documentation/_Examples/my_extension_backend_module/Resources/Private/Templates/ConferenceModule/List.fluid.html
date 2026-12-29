@@ -25,7 +25,7 @@
   </f:form>
 
   <be:link.newRecord
-    table="tx_myextension_domain_model_conference"
+    table="tx_myextensionbackendmodule_domain_model_conference"
     pid="{newRecordPid}"
   >
     New conference
@@ -36,7 +36,7 @@
       <tr>
         <td>
           <be:link.editRecord
-            table="tx_myextension_domain_model_conference"
+            table="tx_myextensionbackendmodule_domain_model_conference"
             uid="{conference.uid}"
             fields="title"
             contextual="true"
@@ -47,7 +47,7 @@
         <td>
           <div class="btn-group">
             <be:link.editRecord
-              table="tx_myextension_domain_model_conference"
+              table="tx_myextensionbackendmodule_domain_model_conference"
               uid="{conference.uid}"
               class="btn btn-default"
             >
@@ -56,7 +56,7 @@
             <a
               href="{be:moduleLink(
                 route: 'tce_db',
-                query: 'cmd[tx_myextension_domain_model_conference][{conference.uid}][delete]=1',
+                query: 'cmd[tx_myextensionbackendmodule_domain_model_conference][{conference.uid}][delete]=1',
                 currentUrlParameterName: 'redirect'
               )}"
               class="btn btn-default t3js-modal-trigger"
