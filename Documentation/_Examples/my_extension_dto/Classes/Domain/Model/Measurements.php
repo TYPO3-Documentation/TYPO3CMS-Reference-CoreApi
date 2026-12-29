@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace T3docs\BmiCalculator\Domain\Model;
+namespace MyVendor\MyExtensionDto\Domain\Model;
 
-use T3docs\BmiCalculator\Domain\Model\Dto\MeasurementsDto;
+use MyVendor\MyExtensionDto\Domain\Model\Dto\MeasurementsDto;
 use TYPO3\CMS\Extbase\DomainObject\AbstractEntity;
 
 final class Measurements extends AbstractEntity
@@ -16,8 +16,18 @@ final class Measurements extends AbstractEntity
   {
     $model = new self();
     $model->weight = $measurementsDto->getWeight();
-    $model->height = (int)($measurementsDto->getHeight() * 100);
+    // A cast alone would turn 1.15 meters into 114 centimeters
+    $model->height = (int)round($measurementsDto->getHeight() * 100);
     return $model;
   }
-  // Getters and Setters
+
+  public function getHeight(): int
+  {
+    return $this->height;
+  }
+
+  public function getWeight(): int
+  {
+    return $this->weight;
+  }
 }
