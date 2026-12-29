@@ -1,0 +1,95 @@
+conferenceFeed = PAGE
+conferenceFeed {
+  typeNum = 1762214400
+
+  config {
+    disableAllHeaderCode = 1
+    admPanel = 0
+  }
+
+  10 = CONTENT
+  10 {
+    table = tt_content
+    select {
+      where = {#CType} = 'myextensionbeyondhtml_conferencelist'
+      orderBy = sorting
+      max = 1
+    }
+
+    renderObj = EXTBASEPLUGIN
+    renderObj {
+      extensionName = MyExtensionBeyondHtml
+      pluginName = ConferenceFeed
+    }
+  }
+}
+
+plugin.tx_myextensionbeyondhtml_conferencefeed {
+  settings {
+    title = Conferences
+    description = Conferences of the community
+  }
+}
+
+conferenceListUpdate = PAGE
+conferenceListUpdate {
+  typeNum = 1762214401
+
+  config {
+    disableAllHeaderCode = 1
+    admPanel = 0
+  }
+
+  10 = EXTBASEPLUGIN
+  10 {
+    extensionName = MyExtensionBeyondHtml
+    pluginName = ConferenceList
+    persistence.storagePid = {$myExtensionBeyondHtml.conferenceStoragePid}
+  }
+}
+
+plugin.tx_myextensionbeyondhtml_conferencelist {
+  settings.itemsPerPage = 10
+}
+
+conferenceShortList = PAGE
+conferenceShortList {
+  typeNum = 1762214403
+
+  config {
+    disableAllHeaderCode = 1
+    admPanel = 0
+  }
+
+  10 = RECORDS
+  10 {
+    tables = tt_content
+    source = 123
+
+    conf.tt_content = EXTBASEPLUGIN
+    conf.tt_content {
+      extensionName = MyExtensionBeyondHtml
+      pluginName = ConferenceList
+    }
+  }
+}
+
+conferenceSeats = PAGE
+conferenceSeats {
+  typeNum = 1762214402
+
+  config {
+    disableAllHeaderCode = 1
+    admPanel = 0
+  }
+
+  10 = EXTBASEPLUGIN
+  10 {
+    extensionName = MyExtensionBeyondHtml
+    pluginName = ConferenceSeats
+  }
+}
+
+plugin.tx_myextensionbeyondhtml_conferenceseats {
+  persistence.storagePid = {$myExtensionBeyondHtml.conferenceStoragePid}
+}

@@ -65,15 +65,15 @@ The middleware below answers requests to :file:`api/seats.json` with the
 same JSON array as the seats action of the page type. Any other request is
 passed on to the next middleware:
 
-..  literalinclude:: _snippets/_ConferenceSeatsMiddleware.php
-    :caption: EXT:my_extension/Classes/Middleware/ConferenceSeatsMiddleware.php
+..  literalinclude:: /_Examples/my_extension_beyond_html/Classes/Middleware/ConferenceSeatsMiddleware.php
+    :caption: EXT:my_extension_beyond_html/Classes/Middleware/ConferenceSeatsMiddleware.php
 
 *   The storage folder comes from a site setting, and the repository method
     passes it to the query, as described in
     :ref:`Supplying storage pages and language from the request attributes
     <extbase-no-frontend-middleware-attributes>`.
-    :php:`findUpcomingInFolders()` stands for such a method, and
-    :php:`getSeatsLeft()` for the model method of the seats example.
+    :php:`findUpcomingInFolders()` is such a method, and
+    :php:`getSeatsLeft()` is the model method of the seats example.
 *   :php:`\TYPO3\CMS\Core\Http\JsonResponse` encodes the array and sets the
     content type :php:`application/json`.
 *   The response can carry any status code. A request with another method than
@@ -112,7 +112,7 @@ The list template receives the URL of the endpoint from its action, built from
 the base of the current language:
 
 ..  code-block:: php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceController.php (excerpt)
+    :caption: EXT:my_extension_beyond_html/Classes/Controller/ConferenceController.php (excerpt)
 
     public function listAction(): ResponseInterface
     {
@@ -131,7 +131,7 @@ unchanged. To ask again every 30 seconds, it calls its function on an
 interval:
 
 ..  code-block:: javascript
-    :caption: EXT:my_extension/Resources/Public/JavaScript/conference-seats.js (excerpt)
+    :caption: EXT:my_extension_beyond_html/Resources/Public/JavaScript/conference-seats.js (excerpt)
 
     const list = document.querySelector('[data-seats-url]');
     if (list) {
@@ -148,8 +148,8 @@ Placing the endpoint middleware in the frontend chain
 Where the middleware sits in the chain decides what it has available and
 which of the frontend's checks apply to it:
 
-..  literalinclude:: _snippets/_RequestMiddlewares_seats.php
-    :caption: EXT:my_extension/Configuration/RequestMiddlewares.php
+..  literalinclude:: /_Examples/my_extension_beyond_html/Configuration/RequestMiddlewares.php
+    :caption: EXT:my_extension_beyond_html/Configuration/RequestMiddlewares.php
 
 *   After `typo3/cms-frontend/authentication`, the site and the language are
     resolved and the frontend user is known. The frontend authentication runs
