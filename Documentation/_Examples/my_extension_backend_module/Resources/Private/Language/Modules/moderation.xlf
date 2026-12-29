@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en" datatype="plaintext" original="moderation" product-name="my_extension_backend_module">
+    <header/>
+    <body>
+      <trans-unit id="title" resname="title">
+        <source>Comment moderation</source>
+      </trans-unit>
+      <trans-unit id="short_description" resname="short_description">
+        <source>Moderate comments</source>
+      </trans-unit>
+      <trans-unit id="description" resname="description">
+        <source>Lists the comments of the selected page to hide, show, and answer them.</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

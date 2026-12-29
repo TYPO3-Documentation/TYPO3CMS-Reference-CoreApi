@@ -45,8 +45,9 @@ The simplest way to get the page tree is to register the module below the
 shows it. A module below `content` inherits the tree, so the registration
 needs no key for it:
 
-..  literalinclude:: _snippets/_ModulesWithPageTree.php
-    :caption: EXT:my_extension/Configuration/Backend/Modules.php
+..  literalinclude:: /_Examples/my_extension_backend_module/Configuration/Backend/Modules.php
+    :caption: EXT:my_extension_backend_module/Configuration/Backend/Modules.php
+    :visible-lines: 1-8,25-42
 
 A module below another main module can add the page tree with
 :confval:`navigationComponent <backend-module-navigationComponent>` set to
@@ -85,8 +86,8 @@ From the selected page, the module receives:
 A controller can read the page uid once, in :php:`initializeAction()`, and
 use it in every action:
 
-..  literalinclude:: _snippets/_CommentModerationController.php
-    :caption: EXT:my_extension/Classes/Controller/CommentModerationController.php
+..  literalinclude:: /_Examples/my_extension_backend_module/Classes/Controller/CommentModerationController.php
+    :caption: EXT:my_extension_backend_module/Classes/Controller/CommentModerationController.php
     :visible-lines: 26-50
 
 There is no need to pass the page on. Links, forms and redirects that
@@ -107,22 +108,23 @@ does not store anything, it only sends the `id`.
 
 This matters as soon as an extension has more than one module. Suppose the
 :ref:`conferences module <extbase-backend-module-no-page-tree-configuration>`
-sets its storagePid in :typoscript:`module.tx_myextension`, the scope shared by
-every module of the extension. A moderation module would inherit that
-storagePid and list the comments of folder `42`, wherever the moderator
+sets its storagePid in :typoscript:`module.tx_myextensionbackendmodule`, the
+scope shared by every module of the extension. A moderation module would inherit
+that storagePid and list the comments of folder `42`, wherever the moderator
 clicks. One way out is to remove the value on the key of the moderation
 module:
 
-..  literalinclude:: _snippets/_ext_localconf_moderation_typoscript.php
-    :caption: EXT:my_extension/ext_localconf.php
-    :emphasize-lines: 14-16
+..  literalinclude:: /_Examples/my_extension_backend_module/ext_localconf.php
+    :caption: EXT:my_extension_backend_module/ext_localconf.php
+    :emphasize-lines: 16-18
 
 :typoscript:`__UNSET` is not TypoScript syntax. It is a value that removes a
 key when the configuration of the module is merged over the shared scope. The
 TypoScript operator :typoscript:`>` does not work here: the key it would
 remove does not exist below the module key, and the shared value is merged in
-afterwards regardless. Applied to :typoscript:`module.tx_myextension`, it
-would remove the storagePid of the conferences module as well.
+afterwards regardless. Applied to
+:typoscript:`module.tx_myextensionbackendmodule`, it would remove the storagePid
+of the conferences module as well.
 
 An inherited :typoscript:`recursive = 1` stays and then starts at the
 selected page. That can suit moderation: a moderator who selects the site root
@@ -132,7 +134,7 @@ subpages of the storagePid <extbase-persistence-storagepid-recursive>`.
 The other way round works too, and is easier to follow when only one module
 needs a fixed storage folder: leave the shared scope empty and set the
 storagePid only on the module that needs it, in
-:typoscript:`module.tx_myextension_my_extension_conferences`.
+:typoscript:`module.tx_myextensionbackendmodule_my_extension_backend_module_conferences`.
 
 
 ..  _extbase-backend-module-page-tree-no-page:
@@ -145,8 +147,8 @@ yet. Extbase would then search page `0`, which usually holds no comments.
 Instead of an empty list, the module could display a hint as a
 :ref:`flash message <flash-messages-api>`:
 
-..  literalinclude:: _snippets/_CommentModerationController.php
-    :caption: EXT:my_extension/Classes/Controller/CommentModerationController.php
+..  literalinclude:: /_Examples/my_extension_backend_module/Classes/Controller/CommentModerationController.php
+    :caption: EXT:my_extension_backend_module/Classes/Controller/CommentModerationController.php
     :visible-lines: 52-62
 
 
@@ -175,9 +177,9 @@ from the list the moment the moderator hides it, and could not be shown again
 from the module. A repository method can still state it explicitly, and order
 the comments newest first, for example:
 
-..  literalinclude:: _snippets/_CommentRepository.php
-    :caption: EXT:my_extension/Classes/Domain/Repository/CommentRepository.php
-    :visible-lines: 13-37
+..  literalinclude:: /_Examples/my_extension_backend_module/Classes/Domain/Repository/CommentRepository.php
+    :caption: EXT:my_extension_backend_module/Classes/Domain/Repository/CommentRepository.php
+    :visible-lines: 16-40
 
 In a backend module, :php:`setIgnoreEnableFields(true)` repeats the default.
 Setting it anyway keeps the list independent of where the method is called:
@@ -190,8 +192,8 @@ model: Extbase uses the column of the same name.
 
 The list action can then hand the result to the template:
 
-..  literalinclude:: _snippets/_CommentModerationController.php
-    :caption: EXT:my_extension/Classes/Controller/CommentModerationController.php
+..  literalinclude:: /_Examples/my_extension_backend_module/Classes/Controller/CommentModerationController.php
+    :caption: EXT:my_extension_backend_module/Classes/Controller/CommentModerationController.php
     :visible-lines: 82-89
 
 
@@ -204,8 +206,8 @@ The site of the selected page knows its languages. A module can offer them
 in the language selector of the document header, together with
 "All languages", and list the comments of the chosen language:
 
-..  literalinclude:: _snippets/_CommentModerationController.php
-    :caption: EXT:my_extension/Classes/Controller/CommentModerationController.php
+..  literalinclude:: /_Examples/my_extension_backend_module/Classes/Controller/CommentModerationController.php
+    :caption: EXT:my_extension_backend_module/Classes/Controller/CommentModerationController.php
     :visible-lines: 52,64-84,95-116
 
 What is Extbase-specific here:
@@ -248,9 +250,9 @@ itself. It can reuse that button: render the same markup, load the same
 JavaScript, and let Core do the rest. This is the recommended way, because
 Core then takes care of permissions and of writing the record.
 
-..  literalinclude:: _snippets/_CommentList.fluid.html
-    :caption: EXT:my_extension/Resources/Private/Templates/CommentModeration/List.fluid.html
-    :visible-lines: 1-41,49-56
+..  literalinclude:: /_Examples/my_extension_backend_module/Resources/Private/Templates/CommentModeration/List.fluid.html
+    :caption: EXT:my_extension_backend_module/Resources/Private/Templates/CommentModeration/List.fluid.html
+    :visible-lines: 1-44,52-59
 
 The JavaScript module :js:`@typo3/backend/recordlist.js` reacts to every
 button with :html:`data-datahandler-action="visibility"`. It expects this
@@ -280,6 +282,12 @@ clearing. The row stays in the list, only its state changes.
 The module writes nothing itself. All the table needs is a hidden field,
 configured in :ref:`enablecolumns <t3tca:ctrl-reference-enablecolumns>`.
 
+TYPO3 makes the hidden field an
+`exclude field <https://docs.typo3.org/permalink/t3tca:columns-properties-exclude>`_.
+A moderator who is not an administrator therefore also needs access to this
+field in the backend user group. Without it, DataHandler does not change the
+record, and the button shows no error message.
+
 
 ..  _extbase-backend-module-page-tree-answer:
 
@@ -296,15 +304,15 @@ them to FormEngine, see
 For this, the example uses a :php:`Comment` model with only the fields the
 answer form and the list need:
 
-..  literalinclude:: _snippets/_Comment.php
-    :caption: EXT:my_extension/Classes/Domain/Model/Comment.php
+..  literalinclude:: /_Examples/my_extension_backend_module/Classes/Domain/Model/Comment.php
+    :caption: EXT:my_extension_backend_module/Classes/Domain/Model/Comment.php
     :visible-lines: 10-21
 
 The list can link every comment to the answer form:
 
-..  literalinclude:: _snippets/_CommentList.fluid.html
-    :caption: EXT:my_extension/Resources/Private/Templates/CommentModeration/List.fluid.html
-    :visible-lines: 42-48
+..  literalinclude:: /_Examples/my_extension_backend_module/Resources/Private/Templates/CommentModeration/List.fluid.html
+    :caption: EXT:my_extension_backend_module/Resources/Private/Templates/CommentModeration/List.fluid.html
+    :visible-lines: 45-51
 
 Property mapping loads the comment of the action argument with the same
 default, so hidden comments can be answered as well. A module that should
@@ -312,18 +320,27 @@ not allow this could render the link only for visible comments.
 
 The two actions can follow the usual pattern of a form in Extbase, see
 :ref:`Validation <extbase-validation>`. Here, :php:`answerAction()` shows the
-form and :php:`createAnswerAction()` stores the answer:
+form and :php:`createAnswerAction()` stores the answer. The form only displays
+the answered comment, so :php:`#[IgnoreValidation]` skips the validation of both
+arguments of :php:`answerAction()`:
 
-..  literalinclude:: _snippets/_CommentModerationController.php
-    :caption: EXT:my_extension/Classes/Controller/CommentModerationController.php
-    :visible-lines: 118-165
+..  literalinclude:: /_Examples/my_extension_backend_module/Classes/Controller/CommentModerationController.php
+    :caption: EXT:my_extension_backend_module/Classes/Controller/CommentModerationController.php
+    :visible-lines: 118-175
+
+The attribute on `$comment` is required. Both arguments have the same class, and
+Extbase reuses the validator of a class within one request. Without the
+attribute, Extbase would report the error of an empty answer for the comment as
+well, and TYPO3 would throw an exception instead of showing the form again.
 
 A module that writes records itself takes over what Core would do
 otherwise. The example covers these points:
 
 *   **Checking the permissions.** :php:`mayAnswer()` requires that the
     moderator may change records of the comment table and edit the content of
-    the page the comment is stored on.
+    the page the comment is stored on. Both actions call it. TYPO3 only checks
+    the access to the selected page, but the URL can name a comment of any
+    other page.
 *   **Setting the page of the answer.** Without :php:`setPid()`, Extbase stores
     a new record on the first storagePid. With :typoscript:`recursive`, that
     is the selected page, which can be the parent of the comment's folder.
@@ -342,8 +359,8 @@ in the default language, whichever language the answered comment has.
 
 The answer form can be an ordinary Extbase form:
 
-..  literalinclude:: _snippets/_CommentAnswer.fluid.html
-    :caption: EXT:my_extension/Resources/Private/Templates/CommentModeration/Answer.fluid.html
+..  literalinclude:: /_Examples/my_extension_backend_module/Resources/Private/Templates/CommentModeration/Answer.fluid.html
+    :caption: EXT:my_extension_backend_module/Resources/Private/Templates/CommentModeration/Answer.fluid.html
 
 The answer could go through FormEngine instead: a :html:`<be:link.newRecord>`
 link with :html:`defaultValues` that prefill the reference to the comment and

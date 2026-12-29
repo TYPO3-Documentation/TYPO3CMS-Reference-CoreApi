@@ -1,0 +1,37 @@
+pages
+,uid,pid,title,doktype,slug,perms_userid,perms_groupid,perms_everybody
+,1,0,Main site,1,/,1,0,31
+,42,1,Conferences,254,/conferences,1,0,31
+,43,42,Conferences of partners,254,/conferences/partners,1,0,31
+,60,1,Comments,254,/comments,1,0,31
+,61,60,Comments on talks,254,/comments/talks,1,0,31
+,62,1,Comments to read,254,/comments-to-read,1,0,1
+,63,1,Comments of others,254,/comments-of-others,1,0,0
+be_groups
+,uid,pid,title,groupMods,tables_select,tables_modify,non_exclude_fields,db_mountpoints
+,1,0,Moderators,my_extension_backend_module_moderation,"pages,tx_myextensionbackendmodule_domain_model_comment",tx_myextensionbackendmodule_domain_model_comment,tx_myextensionbackendmodule_domain_model_comment:hidden,1
+,2,0,Readers,"my_extension_backend_module_moderation,my_extension_backend_module_conferences","pages,tx_myextensionbackendmodule_domain_model_comment,tx_myextensionbackendmodule_domain_model_conference",,,1
+,3,0,Writers,my_extension_backend_module_moderation,"pages,tx_myextensionbackendmodule_domain_model_comment",tx_myextensionbackendmodule_domain_model_comment,,1
+be_users
+,uid,pid,username,password,admin,usergroup,options
+,1,0,admin,unused,1,,0
+,2,0,moderator,unused,0,1,3
+,3,0,reader,unused,0,2,3
+,4,0,writer,unused,0,3,3
+tx_myextensionbackendmodule_domain_model_conference
+,uid,pid,title,description,published
+,1,42,TYPO3 Camp,Two days in Leipzig,1
+,2,42,Developer Days,Talks and a TYPO3 workshop,0
+,3,43,Partner Meeting,A day in Bern,1
+,4,60,Outside the storage folder,TYPO3,1
+,5,0,On the root page,TYPO3,1
+tx_myextensionbackendmodule_domain_model_comment
+,uid,pid,author,text,hidden,crdate,sys_language_uid
+,1,60,Kim,First comment,0,1000,0
+,2,60,Lou,Hidden comment,1,3000,0
+,3,61,Sam,Comment in a subfolder,0,2000,0
+,4,60,Mika,German comment,0,4000,1
+,5,42,Alex,Comment between the conferences,0,5000,0
+,6,62,Robin,Comment to read,0,6000,0
+,7,63,Toni,Comment of others,0,7000,0
+,8,0,Max,Comment on the root page,0,8000,0

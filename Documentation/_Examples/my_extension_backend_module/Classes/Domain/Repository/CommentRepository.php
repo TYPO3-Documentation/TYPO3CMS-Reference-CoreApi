@@ -2,19 +2,22 @@
 
 declare(strict_types=1);
 
-namespace MyVendor\MyExtension\Domain\Repository;
+namespace MyVendor\MyExtensionBackendModule\Domain\Repository;
 
-use MyVendor\MyExtension\Domain\Model\Comment;
+use MyVendor\MyExtensionBackendModule\Domain\Model\Comment;
 use TYPO3\CMS\Core\Context\LanguageAspect;
 use TYPO3\CMS\Extbase\Persistence\QueryInterface;
 use TYPO3\CMS\Extbase\Persistence\QueryResultInterface;
 use TYPO3\CMS\Extbase\Persistence\Repository;
 
+/**
+ * @extends Repository<Comment>
+ */
 class CommentRepository extends Repository
 {
   /**
    * @param LanguageAspect|null $languageAspect null lists all languages
-   * @return QueryResultInterface<Comment>
+   * @return QueryResultInterface<int, Comment>
    */
   public function findForModeration(
     ?LanguageAspect $languageAspect,

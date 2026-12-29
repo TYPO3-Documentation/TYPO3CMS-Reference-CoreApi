@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace MyVendor\MyExtension\Domain\Model;
+namespace MyVendor\MyExtensionBackendModule\Domain\Model;
 
 final readonly class ConferenceDemand
 {
@@ -14,6 +14,7 @@ final readonly class ConferenceDemand
     public string $status = '',
   ) {}
 
+  /** @param array<string, mixed> $data */
   public static function fromArray(array $data): self
   {
     return new self(
@@ -22,6 +23,7 @@ final readonly class ConferenceDemand
     );
   }
 
+  /** @return array{searchWord: string, status: string} */
   public function toArray(): array
   {
     return [
