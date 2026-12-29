@@ -6,4 +6,5 @@ parameters:
     - ../../Documentation/_Examples/my_extension/Classes
     - ../../Documentation/_Examples/my_extension_quickstart/Classes
     - ../../Documentation/_Examples/my_extension_upload/Classes
+    - ../../Documentation/_Examples/my_extension_validation/Classes
     - ../../Tests/Functional

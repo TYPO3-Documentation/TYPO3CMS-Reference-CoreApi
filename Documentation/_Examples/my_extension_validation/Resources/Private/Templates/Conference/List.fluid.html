@@ -1,0 +1,19 @@
+<f:form.validationResults for="conference">
+  <f:for each="{validationResults.errors}" as="error">
+    <p class="error">{error.message}</p>
+  </f:for>
+</f:form.validationResults>
+
+<f:for each="{conferences}" as="conference">
+  <h2>{conference.title}</h2>
+  <f:form controller="Registration" action="register">
+    <f:form.hidden name="conference" value="{conference}" />
+    <f:form.submit value="Register" />
+  </f:form>
+  <f:form controller="GroupRegistration" action="register">
+    <f:form.hidden name="conference" value="{conference}" />
+    <f:form.submit value="Register a group" />
+  </f:form>
+</f:for>
+
+<f:link.action action="new">Add a conference</f:link.action>
