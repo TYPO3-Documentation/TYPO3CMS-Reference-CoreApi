@@ -1,0 +1,25 @@
+<f:flashMessages />
+
+<f:form action="result" name="measurements" object="{defaultValues}">
+  <div>
+    <label for="height">Height in meters</label>
+    <f:form.textfield id="height" property="height" />
+    <f:form.validationResults for="measurements.height">
+      <f:for each="{validationResults.errors}" as="error">
+        <p class="error">{error.message}</p>
+      </f:for>
+    </f:form.validationResults>
+  </div>
+
+  <div>
+    <label for="weight">Weight in kilograms</label>
+    <f:form.textfield id="weight" property="weight" />
+    <f:form.validationResults for="measurements.weight">
+      <f:for each="{validationResults.errors}" as="error">
+        <p class="error">{error.message}</p>
+      </f:for>
+    </f:form.validationResults>
+  </div>
+
+  <f:form.submit value="Calculate" />
+</f:form>
