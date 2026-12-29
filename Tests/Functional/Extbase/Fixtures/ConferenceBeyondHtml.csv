@@ -1,0 +1,29 @@
+"pages"
+,"uid","pid","title","is_siteroot","doktype","slug","sys_language_uid","l10n_parent","fe_group"
+,1,0,"Home",1,1,"/",0,0,""
+,2,1,"Europe",0,1,"/europe",0,0,""
+,3,1,"World",0,1,"/world",0,0,""
+,4,1,"About",0,1,"/about",0,0,""
+,5,1,"Members",0,1,"/members",0,0,"-2"
+,6,1,"This year",0,1,"/this-year",0,0,""
+,10,1,"Conferences",0,254,"/storage",0,0,""
+,11,1,"More conferences",0,254,"/more-storage",0,0,""
+,20,1,"Europa",0,1,"/europa",1,2,""
+"tt_content"
+,"uid","pid","colPos","sorting","CType","header","pages","pi_flexform","sys_language_uid","l18n_parent"
+,1,2,0,10,"text","Welcome","","",0,0
+,2,2,0,20,"myextensionbeyondhtml_conferencelist","List in Europe","10","<?xml version=""1.0"" encoding=""utf-8"" standalone=""yes"" ?><T3FlexForms><data><sheet index=""sDEF""><language index=""lDEF""><field index=""settings.region""><value index=""vDEF"">Europe</value></field></language></sheet></data></T3FlexForms>",0,0
+,3,2,0,30,"myextensionbeyondhtml_conferencelist","Second list","11","",0,0
+,4,3,0,10,"myextensionbeyondhtml_conferencelist","List of the world","10,11","",0,0
+,5,4,0,10,"text","About us","","",0,0
+,6,5,0,10,"myextensionbeyondhtml_conferencelist","List for members","10","",0,0
+,7,6,0,10,"myextensionbeyondhtml_conferencelist","List of this year","10,11","<?xml version=""1.0"" encoding=""utf-8"" standalone=""yes"" ?><T3FlexForms><data><sheet index=""sDEF""><language index=""lDEF""><field index=""settings.currentYearOnly""><value index=""vDEF"">1</value></field></language></sheet></data></T3FlexForms>",0,0
+,123,3,0,20,"myextensionbeyondhtml_conferencelist","Short list","11","",0,0
+,8,2,0,20,"myextensionbeyondhtml_conferencelist","Liste in Europa","10","",1,2
+"tx_myextensionbeyondhtml_domain_model_conference"
+,"uid","pid","title","description","region","conference_date","seats","registrations"
+,1,10,"Past Days","In 2001","Europe",1000000000,10,0
+,2,10,"Camp & <Friends>","Tips & tricks","Europe",4102444800,10,6
+,3,10,"Asia Summit","","Asia",4102531200,5,5
+,4,11,"World Summit","","World",4102617600,100,1
+,5,0,"Without folder","","",4102704000,1,0

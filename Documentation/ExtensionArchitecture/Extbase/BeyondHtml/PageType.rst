@@ -84,16 +84,18 @@ as usual. The feed plugin is only configured: editors never place it, the
 :typoscript:`PAGE` object renders it, so it needs no
 :php:`registerPlugin()` call:
 
-..  literalinclude:: _snippets/_ext_localconf.php
-    :caption: EXT:my_extension/ext_localconf.php
+..  literalinclude:: /_Examples/my_extension_beyond_html/ext_localconf.php
+    :caption: EXT:my_extension_beyond_html/ext_localconf.php
+    :visible-lines: 12-22
 
 The :typoscript:`PAGE` object selects the list content element with a
 `CONTENT <https://docs.typo3.org/permalink/t3tsref:cobj-content>`_ object and
 renders the feed plugin for it with
 `EXTBASEPLUGIN <https://docs.typo3.org/permalink/t3tsref:cobj-extbaseplugin>`_:
 
-..  literalinclude:: _snippets/_setup.typoscript
-    :caption: EXT:my_extension/Configuration/Sets/MyExtension/setup.typoscript
+..  literalinclude:: /_Examples/my_extension_beyond_html/Configuration/Sets/Main/setup.typoscript
+    :caption: EXT:my_extension_beyond_html/Configuration/Sets/Main/setup.typoscript
+    :visible-lines: 1-32
 
 *   :typoscript:`CONTENT` searches the current page, in the current language,
     as the page template does. The :typoscript:`where` clause restricts it to
@@ -105,9 +107,9 @@ renders the feed plugin for it with
     storage folder and the FlexForm settings of the list, see
     :ref:`What the PAGE object renders decides the configuration <extbase-beyond-html-page-type-content-element>`.
 *   The :typoscript:`renderObj` is :typoscript:`EXTBASEPLUGIN` and not
-    :typoscript:`tt_content.myextension_conferencelist`. The content element
-    rendering wraps the plugin output in the HTML of the content element
-    layout, which has no place in an XML document.
+    :typoscript:`tt_content.myextensionbeyondhtml_conferencelist`. The
+    content element rendering wraps the plugin output in the HTML of the
+    content element layout, which has no place in an XML document.
 *   `disableAllHeaderCode <https://docs.typo3.org/permalink/t3tsref:confval-config-disableallheadercode>`_
     removes everything TYPO3 adds around the content: the HTML document
     structure, the `<head>` and the `<body>`. Only the plugin output is left.
@@ -121,11 +123,11 @@ The controller applies the same filter the list uses. It sets the request
 format to `xml` before the view is created, and returns the rendered view with
 the content type of an RSS feed:
 
-..  literalinclude:: _snippets/_ConferenceFeedController.php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceFeedController.php
+..  literalinclude:: /_Examples/my_extension_beyond_html/Classes/Controller/ConferenceFeedController.php
+    :caption: EXT:my_extension_beyond_html/Classes/Controller/ConferenceFeedController.php
 
-:php:`findFiltered()` stands for the repository method the list action calls
-with the same settings, see
+:php:`findFiltered()` is the repository method that the list action calls with
+the same settings, see
 :ref:`Queries in Extbase <extbase-persistence-queries>`. The storage folder
 needs no code: Extbase takes it from the list element and restricts every
 query to it.
@@ -142,8 +144,8 @@ would change the default for every action of the plugin.
 The template is plain XML with Fluid syntax. Fluid escapes every variable it
 outputs, so titles and descriptions containing `&` or `<` stay valid XML:
 
-..  literalinclude:: _snippets/_Feed.fluid.xml
-    :caption: EXT:my_extension/Resources/Private/Templates/ConferenceFeed/Feed.fluid.xml
+..  literalinclude:: /_Examples/my_extension_beyond_html/Resources/Private/Templates/ConferenceFeed/Feed.fluid.xml
+    :caption: EXT:my_extension_beyond_html/Resources/Private/Templates/ConferenceFeed/Feed.fluid.xml
 
 The :php:`Content-Type` header of the action's response becomes the
 content type of the whole page. TYPO3 stores it with the page in the page
@@ -160,8 +162,8 @@ maps the page type to a URL suffix, so the feed of the page
 :samp:`https://example.org/conferences/europe/feed.xml` instead of
 :samp:`https://example.org/conferences/europe?type=1762214400`:
 
-..  literalinclude:: _snippets/_route-enhancers.yaml
-    :caption: EXT:my_extension/Configuration/Sets/MyExtension/route-enhancers.yaml
+..  literalinclude:: /_Examples/my_extension_beyond_html/Configuration/Sets/Main/route-enhancers.yaml
+    :caption: EXT:my_extension_beyond_html/Configuration/Sets/Main/route-enhancers.yaml
 
 If the site already defines a PageType decorator, add the entry to its
 :yaml:`map` rather than defining a second one.
@@ -169,10 +171,9 @@ If the site already defines a PageType decorator, add the entry to its
 The list template links to the feed of its own page by passing the page type
 to a page link:
 
-..  code-block:: html
-    :caption: EXT:my_extension/Resources/Private/Templates/Conference/List.fluid.html
-
-    <f:link.page pageType="1762214400">Subscribe to this list as a feed</f:link.page>
+..  literalinclude:: /_Examples/my_extension_beyond_html/Resources/Private/Templates/Conference/List.fluid.html
+    :caption: EXT:my_extension_beyond_html/Resources/Private/Templates/Conference/List.fluid.html
+    :visible-lines: 30
 
 A new list page needs nothing but the list content element. The feed follows
 the editor's filter without any further configuration, and on a page without
@@ -214,8 +215,15 @@ A page type that renders :typoscript:`EXTBASEPLUGIN` directly suits output
 of one plugin that is configured in TypoScript, for example the next page of
 a paginated list that a script loads without reloading the page:
 
-..  literalinclude:: _snippets/_setup_plugin.typoscript
-    :caption: EXT:my_extension/Configuration/Sets/MyExtension/setup.typoscript
+..  literalinclude:: /_Examples/my_extension_beyond_html/Configuration/Sets/Main/setup.typoscript
+    :caption: EXT:my_extension_beyond_html/Configuration/Sets/Main/setup.typoscript
+    :visible-lines: 34-53
+
+The storage folder is set in the :typoscript:`EXTBASEPLUGIN` object, so it
+applies to this page type only. Do not set it in
+:typoscript:`plugin.tx_myextensionbeyondhtml_conferencelist.persistence.storagePid`:
+that value applies to every conference list and overrides the storage folder
+that an editor chose in the content element.
 
 The links of the pagination carry the page type and the plugin arguments, so
 the plugin receives the requested page number as it does on the regular page,
@@ -235,8 +243,9 @@ fragment that is the same on every page, for example a short list of upcoming
 conferences in the sidebar, which a small script in the page layout loads
 from the page type:
 
-..  literalinclude:: _snippets/_setup_records.typoscript
-    :caption: EXT:my_extension/Configuration/Sets/MyExtension/setup.typoscript
+..  literalinclude:: /_Examples/my_extension_beyond_html/Configuration/Sets/Main/setup.typoscript
+    :caption: EXT:my_extension_beyond_html/Configuration/Sets/Main/setup.typoscript
+    :visible-lines: 55-75
 
 An editor configures the short list in content element `123`, and the plugin
 is rendered for exactly that element on whatever page requests the page type.
@@ -303,7 +312,7 @@ The frontend rendering runs for every uncached request
 
 The page type inherits the site's configuration
     The :typoscript:`PAGE` object starts from the global :typoscript:`config`
-    of the site, which is why page type examples switch off options such as
+    of the site, which is why page type examples set options such as
     :typoscript:`disableAllHeaderCode` and :typoscript:`admPanel`. A
     site-wide option added later reaches the page type as well.
 
@@ -316,9 +325,10 @@ The page type exists on every page
 
 The typeNum is a number nothing reserves
     Every :typoscript:`PAGE` object needs a number that is unique in the site's
-    TypoScript, and two extensions choosing the same number overwrite each
-    other's page type without an error. A number derived from a timestamp,
-    such as `1533906435` in :file:`EXT:seo`, makes a collision unlikely.
+    TypoScript. If two extensions choose the same number, TYPO3 renders the
+    first :typoscript:`PAGE` object that has it and ignores the other one
+    without an error. A number derived from a timestamp, such as `1533906435`
+    in :file:`EXT:seo`, makes a collision unlikely.
 
 The configuration spans several places
     The plugin configuration in :file:`ext_localconf.php`, the

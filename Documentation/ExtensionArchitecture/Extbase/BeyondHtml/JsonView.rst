@@ -46,21 +46,23 @@ Setting the property in an
 switches one action and leaves the others of the controller with Fluid.
 Extbase calls this method before it creates the view:
 
-..  literalinclude:: _snippets/_ConferenceControllerJsonView.php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceController.php
-    :visible-lines: 18-21
+..  literalinclude:: /_Examples/my_extension_beyond_html/Classes/Controller/ConferenceController.php
+    :caption: EXT:my_extension_beyond_html/Classes/Controller/ConferenceController.php
+    :visible-lines: 45-48
 
 The action then assigns its variables, names the ones to render with
 :php:`setVariablesToRender()`, and returns :php:`$this->jsonResponse()`, which
 renders the view and sets the content type `application/json`:
 
-..  literalinclude:: _snippets/_ConferenceControllerJsonView.php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceController.php
-    :visible-lines: 23-40
+..  literalinclude:: /_Examples/my_extension_beyond_html/Classes/Controller/ConferenceController.php
+    :caption: EXT:my_extension_beyond_html/Classes/Controller/ConferenceController.php
+    :visible-lines: 50-68
+
+The :php:`assert()` call only tells static analysis tools which view the
+action works with.
 
 A controller whose actions all answer with JSON sets the property once in its
-constructor instead, as the backend controllers of the extension manager in
-the TYPO3 Core do.
+constructor instead.
 
 :php-short:`\TYPO3\CMS\Extbase\Mvc\View\JsonView` is the only view class
 besides Fluid that Extbase accepts in :php:`$defaultViewObjectName`. Any other
@@ -125,9 +127,9 @@ follows:
     offset, as shown above.
 *   Other objects, such as domain models, become JSON objects with one member
     per readable property: each public property, and each property that has a
-    public getter. Only properties holding a scalar value are included.
-    A property that holds an object or an array, such as a relation to another
-    model, is left out without an error.
+    public getter. Only properties holding a scalar value or :php:`null` are
+    included. A property that holds an object or an array, such as a date or a
+    relation to another model, is left out without an error.
 
 Assigning domain models directly is therefore rarely what an endpoint needs.
 Every readable property becomes public, including fields such as :php:`pid`
@@ -151,16 +153,9 @@ When the action builds an array anyway, encoding it directly is just as short.
 :php:`$this->jsonResponse()` accepts the JSON string and uses it as the body,
 so no view configuration is needed:
 
-..  code-block:: php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceController.php (excerpt)
-
-    public function countAction(): ResponseInterface
-    {
-        return $this->jsonResponse(json_encode(
-            ['count' => $this->conferenceRepository->countAll()],
-            JSON_THROW_ON_ERROR,
-        ));
-    }
+..  literalinclude:: /_Examples/my_extension_beyond_html/Classes/Controller/ConferenceController.php
+    :caption: EXT:my_extension_beyond_html/Classes/Controller/ConferenceController.php
+    :visible-lines: 70-76
 
 Extbase still prepares the default view for such an action, but it is never
 rendered. :php-short:`\TYPO3\CMS\Extbase\Mvc\View\JsonView` is the better fit
