@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en" datatype="plaintext" original="conferences" product-name="my_extension_backend_module">
+    <header/>
+    <body>
+      <trans-unit id="title" resname="title">
+        <source>Conferences</source>
+      </trans-unit>
+      <trans-unit id="short_description" resname="short_description">
+        <source>Maintain the conferences</source>
+      </trans-unit>
+      <trans-unit id="description" resname="description">
+        <source>Lists the conferences with a search field and a filter.</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

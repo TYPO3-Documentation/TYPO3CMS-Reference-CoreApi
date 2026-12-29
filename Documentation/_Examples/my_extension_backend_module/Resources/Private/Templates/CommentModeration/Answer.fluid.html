@@ -12,7 +12,12 @@
     <footer class="blockquote-footer">{comment.author}</footer>
   </blockquote>
 
-  <f:form action="createAnswer" name="answer" object="{answer}" arguments="{comment: comment}">
+  <f:form
+    action="createAnswer"
+    name="answer"
+    object="{answer}"
+    arguments="{comment: comment}"
+  >
     <f:form.validationResults for="answer.text">
       <f:for each="{validationResults.errors}" as="error">
         <div class="alert alert-danger">{error.message}</div>

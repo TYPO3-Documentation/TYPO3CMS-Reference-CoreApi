@@ -2,17 +2,20 @@
 
 declare(strict_types=1);
 
-namespace MyVendor\MyExtension\Domain\Repository;
+namespace MyVendor\MyExtensionBackendModule\Domain\Repository;
 
-use MyVendor\MyExtension\Domain\Model\Conference;
-use MyVendor\MyExtension\Domain\Model\ConferenceDemand;
+use MyVendor\MyExtensionBackendModule\Domain\Model\Conference;
+use MyVendor\MyExtensionBackendModule\Domain\Model\ConferenceDemand;
 use TYPO3\CMS\Extbase\Persistence\QueryInterface;
 use TYPO3\CMS\Extbase\Persistence\QueryResultInterface;
 use TYPO3\CMS\Extbase\Persistence\Repository;
 
+/**
+ * @extends Repository<Conference>
+ */
 class ConferenceRepository extends Repository
 {
-  /** @return QueryResultInterface<Conference> */
+  /** @return QueryResultInterface<int, Conference> */
   public function findDemanded(ConferenceDemand $demand): QueryResultInterface
   {
     $query = $this->createQuery();

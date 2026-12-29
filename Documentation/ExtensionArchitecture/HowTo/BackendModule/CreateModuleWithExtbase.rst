@@ -71,8 +71,8 @@ extension that registered the module second. That is why
 :php-short:`\TYPO3\CMS\Backend\Template\ModuleTemplate` also supplies the
 document header and flash messages the layout renders:
 
-..  literalinclude:: /ExtensionArchitecture/Extbase/BackendModule/_snippets/_ConferenceList.fluid.html
-    :caption: EXT:my_extension/Resources/Private/Templates/ConferenceModule/List.fluid.html
+..  literalinclude:: /_Examples/my_extension_backend_module/Resources/Private/Templates/ConferenceModule/List.fluid.html
+    :caption: EXT:my_extension_backend_module/Resources/Private/Templates/ConferenceModule/List.fluid.html
     :visible-lines: 1-12,84-86
 
 ..  warning::
