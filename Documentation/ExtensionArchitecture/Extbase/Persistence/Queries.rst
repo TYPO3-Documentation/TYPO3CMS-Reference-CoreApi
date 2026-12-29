@@ -49,8 +49,9 @@ three steps:
     :php:`\TYPO3\CMS\Extbase\Persistence\QueryResultInterface` you can iterate
     and count.
 
-..  literalinclude:: _snippets/_FindPublished.php
-    :caption: EXT:my_extension/Classes/Domain/Repository/ConferenceRepository.php
+..  literalinclude:: /_Examples/my_extension_queries/Classes/Domain/Repository/ConferenceRepository.php
+    :caption: EXT:my_extension_queries/Classes/Domain/Repository/ConferenceRepository.php
+    :visible-lines: 22-32
 
 The method lives on the repository because the repository is the only place
 that should talk to the database. The controller calls
@@ -96,9 +97,9 @@ differ — most visibly PostgreSQL, which uses :sql:`ILIKE` for :php:`like()`.
     ..  confval:: like(string $property, string $value)
         :name: query-like
 
-        Pattern match on a string property. Use :php:`%` as the wildcard. Using
-        :php:`like()` on a non-string property throws an
-        :php-short:`\TYPO3\CMS\Extbase\Persistence\Exception\InvalidQueryException`.
+        Pattern match on a string property. Use :php:`%` as the wildcard.
+        Only use :php:`like()` on a column that contains text. Extbase does not
+        check the type of the property.
 
         ..  code-block:: php
 
@@ -111,8 +112,10 @@ differ — most visibly PostgreSQL, which uses :sql:`ILIKE` for :php:`like()`.
     ..  confval:: in(string $property, array $values)
         :name: query-in
 
-        Matches when the property equals any value in the array. An empty array
-        never matches.
+        Matches when the property equals any value in the array. If the array is
+        empty, the query throws a
+        :php-short:`\TYPO3\CMS\Extbase\Persistence\Generic\Storage\Exception\BadConstraintException`
+        when it runs. Check for an empty array before you use this constraint.
 
         ..  code-block:: php
 
@@ -126,9 +129,11 @@ differ — most visibly PostgreSQL, which uses :sql:`ILIKE` for :php:`like()`.
         :name: query-contains
 
         Matches when a multivalued property (an :php:`ObjectStorage` relation)
-        contains the given object. Passing :php:`null` never matches. Unlike the
-        scalar comparisons, this resolves through the relation: Extbase joins the
-        MM table (or matches the foreign key) for the related object's UID.
+        contains the given object. If you pass :php:`null`, the query throws a
+        :php-short:`\TYPO3\CMS\Extbase\Persistence\Generic\Storage\Exception\BadConstraintException`
+        when it runs. Unlike the scalar comparisons, this resolves through the
+        relation: Extbase searches the MM table (or the foreign key) for the
+        related object's UID.
 
         ..  code-block:: php
 
@@ -138,7 +143,8 @@ differ — most visibly PostgreSQL, which uses :sql:`ILIKE` for :php:`like()`.
             :caption: Resulting SQL query
 
             `uid` IN (
-                SELECT `uid_local` FROM `tx_myextension_conference_speaker_mm`
+                SELECT `uid_local`
+                FROM `tx_myextensionqueries_conference_speaker_mm`
                 WHERE `uid_foreign` = 42
             )
 
@@ -212,8 +218,9 @@ Combining constraints with `logicalAnd()`, `logicalOr()` and `logicalNot()`
 combine them with :php:`logicalAnd()`, :php:`logicalOr()` and
 :php:`logicalNot()`, which themselves return a single constraint:
 
-..  literalinclude:: _snippets/_FindUpcomingPublished.php
-    :caption: EXT:my_extension/Classes/Domain/Repository/ConferenceRepository.php
+..  literalinclude:: /_Examples/my_extension_queries/Classes/Domain/Repository/ConferenceRepository.php
+    :caption: EXT:my_extension_queries/Classes/Domain/Repository/ConferenceRepository.php
+    :visible-lines: 34-48
 
 A date range is a :php:`logicalAnd()` of :php:`greaterThanOrEqual()` and
 :php:`lessThanOrEqual()` — the snippet above pairs a comparison with an
@@ -236,8 +243,9 @@ property-versus-column rule are documented with the repository:
 To return a slice of the result, combine :php:`setLimit()` and
 :php:`setOffset()`:
 
-..  literalinclude:: _snippets/_LimitOffset.php
-    :caption: EXT:my_extension/Classes/Domain/Repository/ConferenceRepository.php
+..  literalinclude:: /_Examples/my_extension_queries/Classes/Domain/Repository/ConferenceRepository.php
+    :caption: EXT:my_extension_queries/Classes/Domain/Repository/ConferenceRepository.php
+    :visible-lines: 17-20,50-59
 
 :php:`setLimit()` expects a positive integer. Passing `0` throws an
 exception rather than returning an empty result, so guard against it if the
@@ -293,8 +301,9 @@ Every query carries a
 object that controls the implicit restrictions Extbase applies. Set it with
 :php:`$query->getQuerySettings()` inside a custom repository method:
 
-..  literalinclude:: _snippets/_QuerySettings.php
-    :caption: EXT:my_extension/Classes/Domain/Repository/ConferenceRepository.php
+..  literalinclude:: /_Examples/my_extension_queries/Classes/Domain/Repository/ConferenceRepository.php
+    :caption: EXT:my_extension_queries/Classes/Domain/Repository/ConferenceRepository.php
+    :visible-lines: 61-69
 
 The storagePid is one of these settings; its two methods
 (:php:`setRespectStoragePage()` and :php:`setStoragePageIds()`) are documented on
@@ -330,10 +339,12 @@ The remaining settings control language and visibility:
     ..  confval:: setIgnoreEnableFields(bool)
         :name: qs-ignoreEnableFields
         :type: `bool`
-        :default: `false`
+        :default: `false`, in a backend request `true`
 
-        When :php:`true`, hidden, start/stop-scheduled and access-restricted
-        records are included. By default these :sql:`enable fields` are honored.
+        When :php:`true`, hidden, start/stop-scheduled, and access-restricted
+        records are included. In the frontend, these :sql:`enable fields` are
+        honored by default. In a backend request, they are ignored by default,
+        so a backend module also finds hidden records.
 
     ..  confval:: setIncludeDeleted(bool)
         :name: qs-includeDeleted
@@ -342,6 +353,10 @@ The remaining settings control language and visibility:
 
         When :php:`true`, soft-deleted records (those flagged in the
         :sql:`deleted` column) are returned. Use with care.
+
+        In the frontend, also call :php:`setIgnoreEnableFields(true)`.
+        Otherwise, the query throws an
+        :php-short:`\TYPO3\CMS\Extbase\Persistence\Generic\Exception\InconsistentQuerySettingsException`.
 
 ..  warning::
 
@@ -381,21 +396,22 @@ For an Extbase query result you therefore combine a
 :php:`QueryResultPaginator` with the pagination strategy of your choice. The
 controller creates both and assigns them to the view:
 
-..  literalinclude:: _snippets/_Pagination.php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceController.php
+..  literalinclude:: /_Examples/my_extension_queries/Classes/Controller/ConferenceController.php
+    :caption: EXT:my_extension_queries/Classes/Controller/ConferenceController.php
+    :visible-lines: 22-33
 
-The paginator queries lazily — it only fetches the records for the current page,
-not the whole result set — so it is safe to use over large tables. In the
-template the records for the current page come from
-:html:`{paginator.paginatedItems}` (you loop over that to render the items),
+The paginator only fetches the records for the current page, not the whole
+result set, so it is safe to use over large tables. It runs additional queries
+that count the records. In the template the records for the current page come
+from :html:`{paginator.paginatedItems}` (you loop over that to render the items),
 while :html:`{pagination.allPageNumbers}` supplies the page numbers for the
 navigation links. :html:`{paginator.totalNumberOfItems}` gives the number of
 all records, see
 `Showing the number of items of a paginator <https://docs.typo3.org/permalink/t3coreapi:pagination-number-of-items>`_.
 The original :php:`findAll()` result is never passed to the view:
 
-..  literalinclude:: _snippets/_Pagination.fluid.html
-    :caption: EXT:my_extension/Resources/Private/Templates/Conference/List.fluid.html
+..  literalinclude:: /_Examples/my_extension_queries/Resources/Private/Templates/Conference/List.fluid.html
+    :caption: EXT:my_extension_queries/Resources/Private/Templates/Conference/List.fluid.html
 
 
 ..  _extbase-persistence-queries-write:
@@ -403,12 +419,14 @@ The original :php:`findAll()` result is never passed to the view:
 When changes reach the database
 ===============================
 
-Reads happen immediately. Writes do not. Extbase writes the pending changes
-once, automatically, at the end of the request. It writes only the objects that
-you passed to :php:`add()`, :php:`update()` or :php:`remove()`. A loaded object
-that you change must go to :php:`update()`, or the change is lost. For an
-object passed to :php:`update()`, Extbase writes only the properties that
-changed.
+A query runs when you first use its result. Changes are written later: Extbase
+writes the pending changes automatically after the action of a plugin or a
+backend module has returned its response. It starts with the objects that you
+passed to :php:`add()`, :php:`update()`, or :php:`remove()`, and also writes
+the changes of their related objects. A loaded object that you change must go
+to :php:`update()`, or be related to an object that does. Otherwise, the change
+is lost. For an object passed to :php:`update()`, Extbase writes only the
+properties that changed.
 
 This deferred flush is convenient, but has two consequences that are worth knowing.
 
@@ -427,8 +445,9 @@ Call :php:`$this->persistenceManager->persistAll()` in it:
 A redirect alone is no reason for :php:`persistAll()`: Extbase writes the
 changes also when the action returns a redirect.
 
-..  literalinclude:: _snippets/_PersistAll.php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceController.php
+..  literalinclude:: /_Examples/my_extension_queries/Classes/Controller/ConferenceController.php
+    :caption: EXT:my_extension_queries/Classes/Controller/ConferenceController.php
+    :visible-lines: 46-56
 
 
 ..  _extbase-persistence-queries-isnew:
@@ -438,18 +457,11 @@ Detecting an unpersisted object
 
 Before persistence, an object has no UID — :php:`getUid()` returns :php:`null`.
 To check whether Extbase still considers an object to be new (not yet written), use
-the persistence manager's public :php:`isNewObject()` method:
+:php:`\TYPO3\CMS\Extbase\Persistence\PersistenceManagerInterface::isNewObject()`:
 
-..  literalinclude:: _snippets/_IsNew.php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceController.php
-
-..  note::
-
-    The domain object also carries an :php:`_isNew()` method, but it is marked
-    as :php:`@internal`. Use
-    :php:`\TYPO3\CMS\Extbase\Persistence\PersistenceManagerInterface::isNewObject()`
-    in extension code — it is the supported public API and will return the same
-    answer.
+..  literalinclude:: /_Examples/my_extension_queries/Classes/Controller/ConferenceController.php
+    :caption: EXT:my_extension_queries/Classes/Controller/ConferenceController.php
+    :visible-lines: 67-76
 
 
 ..  _extbase-persistence-queries-debug:
@@ -469,8 +481,8 @@ checking for possibly incorrect constraint logic:
     it; an over-broad depth pulls in unrelated records.
 #.  **Check the language.** With :php:`setRespectSysLanguage(true)` (the
     default), records in other languages are filtered out or overlaid.
-#.  **Check enable fields.** Hidden or time-restricted records are excluded by
-    default — correct for the frontend, surprising during debugging.
+#.  **Check enable fields.** In the frontend, hidden or time-restricted records
+    are excluded by default — correct, but surprising during debugging.
 #.  **Inspect the generated SQL.** Extbase builds real SQL; seeing the exact
     SQL statement and its parameters will show the page restrictions and any conditions that
     have been applied.
