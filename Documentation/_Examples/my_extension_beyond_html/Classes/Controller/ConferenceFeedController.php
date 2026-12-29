@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace MyVendor\MyExtension\Controller;
+namespace MyVendor\MyExtensionBeyondHtml\Controller;
 
-use MyVendor\MyExtension\Domain\Repository\ConferenceRepository;
+use MyVendor\MyExtensionBeyondHtml\Domain\Repository\ConferenceRepository;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 

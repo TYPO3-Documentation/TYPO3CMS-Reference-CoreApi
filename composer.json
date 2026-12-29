@@ -13,6 +13,7 @@
         "garvinhicking/clinspector-gadget": "^0.1.7",
         "myvendor/my-extension": "@dev",
         "myvendor/my-extension-backend-module": "@dev",
+        "myvendor/my-extension-beyond-html": "@dev",
         "myvendor/my-extension-dto": "@dev",
         "myvendor/my-extension-quickstart": "@dev",
         "myvendor/my-extension-upload": "@dev",
