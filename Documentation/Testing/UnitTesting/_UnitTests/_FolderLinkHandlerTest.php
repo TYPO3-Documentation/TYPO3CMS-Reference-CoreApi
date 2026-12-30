@@ -3,6 +3,7 @@
 namespace TYPO3\CMS\Core\Tests\Unit\LinkHandling;
 
 use PHPUnit\Framework\Attributes\Test;
+use Symfony\Component\DependencyInjection\Container;
 use TYPO3\CMS\Core\LinkHandling\FolderLinkHandler;
 use TYPO3\CMS\Core\Resource\Folder;
 use TYPO3\CMS\Core\Resource\ResourceFactory;
@@ -12,7 +13,12 @@ use TYPO3\TestingFramework\Core\Unit\UnitTestCase;
 
 final class FolderLinkHandlerTest extends UnitTestCase
 {
-  protected bool $resetSingletonInstances = true;
+  protected function tearDown(): void
+  {
+    // Remove the container, so it does not affect other tests
+    GeneralUtility::purgeInstances();
+    parent::tearDown();
+  }
 
   #[Test]
   public function resolveHandlerDataReturnsFolder(): void
@@ -20,11 +26,14 @@ final class FolderLinkHandlerTest extends UnitTestCase
     $storage = self::createStub(ResourceStorage::class);
     $folder = new Folder($storage, '/images/', '/images/');
     $factory = $this->createMock(ResourceFactory::class);
-    $factory->method('getFolderObjectFromCombinedIdentifier')
+    $factory->expects(self::once())
+      ->method('getFolderObjectFromCombinedIdentifier')
       ->with('1:/images/')
       ->willReturn($folder);
     // FolderLinkHandler fetches the factory with makeInstance()
-    GeneralUtility::setSingletonInstance(ResourceFactory::class, $factory);
+    $container = new Container();
+    $container->set(ResourceFactory::class, $factory);
+    GeneralUtility::setContainer($container);
 
     $subject = new FolderLinkHandler();
 

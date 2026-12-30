@@ -155,30 +155,39 @@ can be manually registered for makeInstance:
 
 This works well for prototypes. :php:`addInstance()` adds objects to a LiFo, multiple instances
 of the same class can be stacked. The generic :php:`->tearDown()` later confirms the stack is
-empty to avoid side effects on other tests. Instances of a class that
-implements :php:`\TYPO3\CMS\Core\SingletonInterface` can be registered in a
-similar way:
+empty to avoid side effects on other tests.
+
+A shared service is different: :php:`makeInstance()` fetches it from the
+dependency injection container. To replace such a service, add the mock to a
+container and hand the container to
+:php-short:`\TYPO3\CMS\Core\Utility\GeneralUtility`:
 
 ..  literalinclude:: _UnitTests/_FolderLinkHandlerTest.php
-    :caption: typo3/sysext/core/Tests/Unit/LinkHandling/FolderLinkHandlerTest.php
+    :caption: typo3/sysext/core/Tests/Unit/LinkHandling/FolderLinkHandlerTest.php (simplified)
+    :emphasize-lines: 19,34-36
 
-:php-short:`\TYPO3\CMS\Core\Utility\GeneralUtility::setSingletonInstance()`
-throws a :php:`TypeError` for a class that does not implement
-:php-short:`\TYPO3\CMS\Core\SingletonInterface`. If the system under test
-gets such a service through constructor injection, hand a mock to the
-constructor instead.
+The method :php:`setContainer()` is internal. Use it only in tests, and only if
+the system under test calls :php:`makeInstance()`. If it gets the service
+through constructor injection, hand a mock to the constructor instead.
+
+The container stays set after the test. Call :php:`purgeInstances()` in
+:php:`tearDown()`, so the mock does not affect other tests.
 
 ..  versionchanged:: 15.0
     :changelog: breaking-110578-1788251919
 
     Many Core services, for example
-    :php:`\TYPO3\CMS\Core\Cache\CacheManager`, no longer implement
-    :php-short:`\TYPO3\CMS\Core\SingletonInterface`. A test that replaced
-    them with `setSingletonInstance()` fails.
+    :php:`\TYPO3\CMS\Core\Resource\ResourceFactory`, no longer implement
+    :php-short:`\TYPO3\CMS\Core\SingletonInterface`. A test that replaces
+    them with :php:`setSingletonInstance()` fails with a :php:`TypeError`.
 
-If adding singletons, make sure to set the property :php:`protected $resetSingletonInstances = true;`,
-otherwise :php:`->tearDown()` will detect a dangling singleton and let's the unit test fail
-to avoid side effects on other tests.
+If a class still implements :php:`\TYPO3\CMS\Core\SingletonInterface`, register
+the mock with
+:php-short:`\TYPO3\CMS\Core\Utility\GeneralUtility::setSingletonInstance()`.
+In this case, set the property
+:php:`protected bool $resetSingletonInstances = true;`. Otherwise,
+:php:`->tearDown()` detects the remaining singleton and lets the test fail, to
+avoid side effects on other tests.
 
 ..  _testing-writing-unit-dependencies:
 
