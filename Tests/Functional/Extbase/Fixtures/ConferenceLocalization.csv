@@ -1,0 +1,30 @@
+"pages"
+,"uid","pid","title","slug","doktype","is_siteroot","sys_language_uid","l10n_parent"
+,1,0,"Home","/",1,1,0,0
+,2,1,"Conferences","/storage",254,0,0,0
+,3,1,"Users","/users",254,0,0,0
+,4,0,"Outside of any site","/outside",1,0,0,0
+,11,0,"Start","/",1,1,1,1
+,12,0,"Startseite","/",1,1,2,1
+"be_users"
+,"uid","pid","username","admin"
+,1,0,"admin",1
+"fe_users"
+,"uid","pid","username","email","tx_myextensionlocalization_language"
+,1,3,"ada","ada@example.org",0
+,2,3,"ola","ola@example.org",1
+,3,3,"udo","udo@example.org",2
+"tt_content"
+,"uid","pid","colPos","CType","sys_language_uid"
+,1,1,0,"myextensionlocalization_conferenceproposal",-1
+"tx_myextensionlocalization_domain_model_location"
+,"uid","pid","name","sys_language_uid","l10n_parent"
+,1,2,"Warsaw",0,0
+,2,2,"Warszawa",1,1
+"tx_myextensionlocalization_domain_model_conference"
+,"uid","pid","title","location","sys_language_uid","l10n_parent"
+,1,2,"Developer Days",1,0,0
+,2,2,"Dni Deweloperow",1,1,1
+,3,2,"Not translated",1,0,0
+,4,2,"Only Polish",1,1,0
+,5,2,"All languages",1,-1,0

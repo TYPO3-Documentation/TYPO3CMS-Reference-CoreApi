@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en" datatype="plaintext" original="conferences" product-name="my_extension_localization">
+    <header/>
+    <body>
+      <trans-unit id="title" resname="title">
+        <source>Translated conferences</source>
+      </trans-unit>
+      <trans-unit id="short_description" resname="short_description">
+        <source>Conferences by language</source>
+      </trans-unit>
+      <trans-unit id="description" resname="description">
+        <source>Lists the conferences of the selected page as the frontend shows them.</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
