@@ -27,11 +27,20 @@ When Extbase persists a new object it fills in the language fields itself:
 A record submitted by a visitor browsing the Polish version of a site is
 therefore stored as a default-language record, not as a Polish one. Setting the
 language explicitly on the object before persisting it stores the record in
-that language:
+that language. Extbase keeps the language in the protected property
+:php:`$_languageUid`, which every model inherits. Add a method to the model that
+sets it:
 
-..  literalinclude:: _snippets/_ConferenceControllerLanguage.php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceController.php
-    :emphasize-lines: 21-26
+..  literalinclude:: /_Examples/my_extension_localization/Classes/Domain/Model/Conference.php
+    :caption: EXT:my_extension_localization/Classes/Domain/Model/Conference.php
+    :visible-lines: 14-22
+
+Call this method in the controller before you add the object to the repository:
+
+..  literalinclude:: /_Examples/my_extension_localization/Classes/Controller/ConferenceController.php
+    :caption: EXT:my_extension_localization/Classes/Controller/ConferenceController.php
+    :visible-lines: 20-29
+    :emphasize-lines: 22-24
 
 That is enough to file a record under a language. It is not enough to make it
 a translation.
@@ -69,6 +78,10 @@ it to its default language parent and so translates it.
 
 On `fallback` the same record stays visible in every language, because
 untranslated records show through from the default language.
+
+A record that you store in the language of the visitor behaves the other way
+round. On `strict`, it is shown in this language, although it has no record in
+the default language. On `fallback`, Extbase leaves it out, even in this language.
 
 ..  _extbase-localisation-writing-alternatives:
 

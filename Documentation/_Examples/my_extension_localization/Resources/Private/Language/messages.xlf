@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en" datatype="plaintext" original="messages" product-name="my_extension_localization">
+    <header/>
+    <body>
+      <trans-unit id="plugin.conferenceproposal.title" resname="plugin.conferenceproposal.title">
+        <source>Conference proposal</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

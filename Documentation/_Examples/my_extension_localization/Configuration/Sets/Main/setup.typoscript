@@ -1,0 +1,3 @@
+plugin.tx_myextensionlocalization.persistence {
+  storagePid = {$myExtensionLocalization.conferenceStoragePid}
+}

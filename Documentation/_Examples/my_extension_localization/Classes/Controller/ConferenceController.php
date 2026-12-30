@@ -1,12 +1,13 @@
 <?php
 
-namespace MyVendor\MyExtension\Controller;
+declare(strict_types=1);
 
-use MyVendor\MyExtension\Domain\Model\Conference;
-use MyVendor\MyExtension\Domain\Repository\ConferenceRepository;
+namespace MyVendor\MyExtensionLocalization\Controller;
+
+use MyVendor\MyExtensionLocalization\Domain\Model\Conference;
+use MyVendor\MyExtensionLocalization\Domain\Repository\ConferenceRepository;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\Context\Context;
-use TYPO3\CMS\Extbase\DomainObject\AbstractDomainObject;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 
 class ConferenceController extends ActionController
@@ -20,13 +21,21 @@ class ConferenceController extends ActionController
   {
     $languageId = $this->context
       ->getPropertyFromAspect('language', 'contentId');
-    $conference->_setProperty(
-      AbstractDomainObject::PROPERTY_LANGUAGE_UID,
-      $languageId,
-    );
+    $conference->setLanguageUid($languageId);
 
     $this->conferenceRepository->add($conference);
 
     return $this->redirect('list');
+  }
+
+  public function newAction(): ResponseInterface
+  {
+    return $this->htmlResponse();
+  }
+
+  public function listAction(): ResponseInterface
+  {
+    $this->view->assign('conferences', $this->conferenceRepository->findAll());
+    return $this->htmlResponse();
   }
 }
