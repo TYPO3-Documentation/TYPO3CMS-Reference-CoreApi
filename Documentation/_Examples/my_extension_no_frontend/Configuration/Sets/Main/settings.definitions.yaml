@@ -1,5 +1,5 @@
 settings:
-  myExtension.conferenceStoragePid:
+  myExtensionNoFrontend.conferenceStoragePid:
     label: 'Conference storage folder'
     description: 'Folder that stores the conferences of this site.'
     type: page

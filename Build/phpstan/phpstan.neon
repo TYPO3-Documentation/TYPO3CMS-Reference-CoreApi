@@ -7,6 +7,7 @@ parameters:
     - ../../Documentation/_Examples/my_extension_backend_module/Classes
     - ../../Documentation/_Examples/my_extension_beyond_html/Classes
     - ../../Documentation/_Examples/my_extension_dto/Classes
+    - ../../Documentation/_Examples/my_extension_no_frontend/Classes
     - ../../Documentation/_Examples/my_extension_queries/Classes
     - ../../Documentation/_Examples/my_extension_quickstart/Classes
     - ../../Documentation/_Examples/my_extension_routing/Classes

@@ -60,9 +60,9 @@ The pages a query searches can be set on its query settings with
 :php:`setStoragePageIds()`. A repository method can take them as an argument,
 so the caller decides:
 
-..  literalinclude:: _snippets/_ConferenceCommandRepository.php
-    :caption: EXT:my_extension/Classes/Domain/Repository/ConferenceRepository.php
-    :visible-lines: 13-32
+..  literalinclude:: /_Examples/my_extension_no_frontend/Classes/Domain/Repository/ConferenceRepository.php
+    :caption: EXT:my_extension_no_frontend/Classes/Domain/Repository/ConferenceRepository.php
+    :visible-lines: 18-35
 
 The pages are used exactly as given. The :typoscript:`recursive` setting that
 adds subpages in a plugin is applied while Extbase reads its configuration,
@@ -71,8 +71,8 @@ expand the list with
 :php:`\TYPO3\CMS\Core\Domain\Repository\PageRepository::getPageIdsRecursive()`,
 for example from a folder and a depth given on the command line:
 
-..  literalinclude:: _snippets/_UnpublishPastConferencesCommand.php
-    :caption: EXT:my_extension/Classes/Command/UnpublishPastConferencesCommand.php
+..  literalinclude:: /_Examples/my_extension_no_frontend/Classes/Command/UnpublishPastConferencesCommand.php
+    :caption: EXT:my_extension_no_frontend/Classes/Command/UnpublishPastConferencesCommand.php
     :visible-lines: 17-59
     :emphasize-lines: 52-55
 
@@ -104,13 +104,13 @@ described in :ref:`Setting the language explicitly
 Saving changes from an Extbase command with `persistAll()`
 ==========================================================
 
-In a plugin or a backend module, Extbase writes all changes at the end of the
-request. A command is not such a request, and nothing writes the changes for
-it. Changed, added and removed objects stay in memory until the command calls
+In a plugin or a backend module, Extbase writes all changes after the action has
+run. In a command, no Extbase action runs, so nothing writes the changes for it.
+Changed, added, and removed objects stay in memory until the command calls
 :php:`persistAll()` of the persistence manager:
 
-..  literalinclude:: _snippets/_UnpublishPastConferencesCommand.php
-    :caption: EXT:my_extension/Classes/Command/UnpublishPastConferencesCommand.php
+..  literalinclude:: /_Examples/my_extension_no_frontend/Classes/Command/UnpublishPastConferencesCommand.php
+    :caption: EXT:my_extension_no_frontend/Classes/Command/UnpublishPastConferencesCommand.php
     :visible-lines: 61-73
     :emphasize-lines: 67-68
 

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace MyVendor\MyExtension\Middleware;
+namespace MyVendor\MyExtensionNoFrontend\Middleware;
 
-use MyVendor\MyExtension\Domain\Repository\ConferenceRepository;
+use MyVendor\MyExtensionNoFrontend\Domain\Repository\ConferenceRepository;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
@@ -24,18 +24,22 @@ class ConferenceApiMiddleware implements MiddlewareInterface
     ServerRequestInterface $request,
     RequestHandlerInterface $handler,
   ): ResponseInterface {
-    if (!str_ends_with($request->getUri()->getPath(), '/api/conferences.json')) {
+    $path = $request->getUri()->getPath();
+    if (!str_ends_with($path, '/api/conferences.json')) {
       return $handler->handle($request);
     }
 
     $site = $request->getAttribute('site');
     $siteLanguage = $request->getAttribute('language');
-    // Not set for URLs outside any site
+    // A URL outside any site has a NullSite and no language
     if (!$site instanceof Site || !$siteLanguage instanceof SiteLanguage) {
       return $handler->handle($request);
     }
 
-    $storagePid = (int)$site->getSettings()->get('myExtension.conferenceStoragePid', 0);
+    $storagePid = (int)$site->getSettings()->get(
+      'myExtensionNoFrontend.conferenceStoragePid',
+      0,
+    );
     if ($storagePid === 0) {
       return $handler->handle($request);
     }
@@ -49,7 +53,7 @@ class ConferenceApiMiddleware implements MiddlewareInterface
     foreach ($conferences as $conference) {
       $data[] = [
         'title' => $conference->getTitle(),
-        'date' => $conference->getEventDate()?->format('Y-m-d'),
+        'date' => $conference->getConferenceDate()?->format('Y-m-d'),
       ];
     }
     return new JsonResponse($data);
