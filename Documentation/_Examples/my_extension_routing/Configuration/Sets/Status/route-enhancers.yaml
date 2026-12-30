@@ -3,10 +3,11 @@ routeEnhancers:
     type: Extbase
     limitToPages:
       - 'page["module"] == "conferences"'
-    extension: MyExtension
+    extension: MyExtensionRouting
     plugin: Conferences
-    defaultController: 'Conference::list'
     routes:
+      - routePath: '/'
+        _controller: 'Conference::list'
       - routePath: '/status/{status}'
         _controller: 'Conference::list'
     aspects:
@@ -16,3 +17,9 @@ routeEnhancers:
           upcoming: 1
           running: 2
           past: 3
+        localeMap:
+          - locale: 'de_DE.*'
+            map:
+              bevorstehend: 1
+              laufend: 2
+              vergangen: 3

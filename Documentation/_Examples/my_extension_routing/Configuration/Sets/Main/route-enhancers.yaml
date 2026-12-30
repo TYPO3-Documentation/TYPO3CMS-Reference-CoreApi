@@ -3,17 +3,25 @@ routeEnhancers:
     type: Extbase
     limitToPages:
       - 'page["module"] == "conferences"'
-    extension: MyExtension
+    extension: MyExtensionRouting
     plugin: Conferences
-    defaultController: 'Conference::show'
     routes:
+      - routePath: '/'
+        _controller: 'Conference::list'
+      - routePath: '/page-{page}'
+        _controller: 'Conference::list'
+        _arguments:
+          page: currentPage
       - routePath: '/{conference_slug}'
         _controller: 'Conference::show'
         _arguments:
           conference_slug: conference
     aspects:
+      page:
+        type: StaticRangeMapper
+        start: '1'
+        end: '100'
       conference_slug:
         type: PersistedAliasMapper
-        tableName: tx_myextension_domain_model_conference
+        tableName: tx_myextensionrouting_domain_model_conference
         routeFieldName: slug
-        routeValuePrefix: '/'
