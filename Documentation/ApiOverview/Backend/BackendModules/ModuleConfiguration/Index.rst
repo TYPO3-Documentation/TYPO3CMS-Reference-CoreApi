@@ -61,7 +61,28 @@ Module configuration options
         :name: backend-module-access
         :type: string
 
-        Can be `user` (editor permissions), `admin`, or  `systemMaintainer`.
+        Who can open the module:
+
+        `user`
+            Administrators, and users who have the permission for this module,
+            directly or through a backend group.
+
+        `admin`
+            Administrators.
+
+        `systemMaintainer`
+            System maintainers.
+
+        If the option is not set, each backend user can open the module.
+
+        ..  versionchanged:: 15.0
+            :changelog: feature-111236-1794934515
+
+            Security voters decide on the access.
+
+        An extension can use an access value of its own, and decide on it with
+        a `security voter <https://docs.typo3.org/permalink/t3coreapi:security-voters>`_.
+        If no voter decides on the value, nobody can open the module.
 
     ..  confval:: workspaces
         :name: backend-module-workspaces

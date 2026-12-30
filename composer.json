@@ -18,6 +18,7 @@
         "myvendor/my-extension-queries": "@dev",
         "myvendor/my-extension-quickstart": "@dev",
         "myvendor/my-extension-routing": "@dev",
+        "myvendor/my-extension-security-voters": "@dev",
         "myvendor/my-extension-upload": "@dev",
         "myvendor/my-extension-validation": "@dev",
         "phpstan/phpstan": "^2.1",
