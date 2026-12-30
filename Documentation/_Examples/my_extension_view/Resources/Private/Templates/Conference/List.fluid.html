@@ -1,0 +1,24 @@
+<h1>{title}</h1>
+
+<!-- Tag style -->
+<f:for each="{conferences}" as="conference">
+  <f:if condition="{conference.published}">
+    <h2>{conference.title}</h2>
+    <p><f:format.date format="d.m.Y">{conference.conferenceDate}</f:format.date></p>
+    <f:link.action action="show" arguments="{conference: conference}">
+      <f:translate key="conference.details" />
+    </f:link.action>
+  </f:if>
+</f:for>
+
+<!-- Inline style, useful inside HTML attributes -->
+<f:for each="{conferences}" as="conference">
+  <a href="{f:uri.action(action: 'show', arguments: '{conference: conference}')}">
+    {conference.title}
+  </a>
+  <time datetime="{conference.conferenceDate -> f:format.date(format: 'Y-m-d')}">
+    {conference.conferenceDate -> f:format.date(format: 'd.m.Y')}
+  </time>
+</f:for>
+
+<footer>{siteSettings.myExtensionView.organizer}</footer>

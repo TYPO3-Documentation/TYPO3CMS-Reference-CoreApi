@@ -1,0 +1,5 @@
+settings:
+  myExtensionView.organizer:
+    label: 'Name of the organizer'
+    type: string
+    default: 'TYPO3 Association'

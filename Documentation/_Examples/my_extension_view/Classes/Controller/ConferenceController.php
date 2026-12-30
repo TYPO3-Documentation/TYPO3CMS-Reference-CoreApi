@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace MyVendor\MyExtension\Controller;
+namespace MyVendor\MyExtensionView\Controller;
 
-use MyVendor\MyExtension\Domain\Model\Conference;
-use MyVendor\MyExtension\Domain\Repository\ConferenceRepository;
+use MyVendor\MyExtensionView\Domain\Model\Conference;
+use MyVendor\MyExtensionView\Domain\Repository\ConferenceRepository;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Core\View\ViewInterface;
@@ -19,20 +19,33 @@ class ConferenceController extends ActionController
 
   protected function initializeView(ViewInterface $view): void
   {
-    /** @var Site $site */
     $site = $this->request->getAttribute('site');
-    $view->assign('siteSettings', $site->getSettings()->all());
+    if ($site instanceof Site) {
+      $view->assign('siteSettings', $site->getSettings()->getAll());
+    }
   }
 
   public function listAction(): ResponseInterface
   {
     $this->view->assign('conferences', $this->conferenceRepository->findAll());
+    $this->view->assign('title', 'Upcoming conferences');
     return $this->htmlResponse();
   }
 
   public function showAction(Conference $conference): ResponseInterface
   {
-    $this->view->assign('conference', $conference);
+    $this->view->assignMultiple([
+      'conference' => $conference,
+      'speakers' => $conference->getSpeakers(),
+    ]);
     return $this->htmlResponse();
+  }
+
+  public function compactAction(): ResponseInterface
+  {
+    $this->view->assign('conferences', $this->conferenceRepository->findAll());
+    return $this->htmlResponse(
+      $this->view->render('Conference/CustomList'),
+    );
   }
 }
