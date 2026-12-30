@@ -239,6 +239,100 @@ Example:
     :caption: config/system/additional.php | typo3conf/system/additional.php
 
 
+..  index:: Mail; Profiles
+..  _mail-profiles:
+
+Mail profiles: send emails through different servers
+====================================================
+
+..  versionadded:: 15.0
+    :changelog: feature-110337-1785920446
+
+With mail profiles, TYPO3 can send emails through different mail servers. For
+example, use one server for newsletters and another server for all other
+emails.
+
+Configure the profiles in
+:php:`$GLOBALS['TYPO3_CONF_VARS']['MAIL']['profiles']`. Each profile has a
+name. It has the same options as the global mail settings:
+
+..  literalinclude:: _codesnippets/_MailProfiles.php
+    :caption: config/system/additional.php
+    :emphasize-lines: 12-17
+
+A profile inherits the global mail settings. Only set the options that differ.
+In this example, the profile `newsletter` inherits the transport `smtp` and the
+sender name "Example".
+
+A profile never inherits the
+`spool options <https://docs.typo3.org/permalink/t3coreapi:mail-spooling-profiles>`_.
+
+A profile with its own mail server does not inherit the credentials. TYPO3
+therefore never sends them to the wrong server. This applies if the profile
+sets one of these options:
+
+*   `transport`
+*   `transport_smtp_server`
+*   `dsn`
+
+..  _mail-profiles-send:
+
+Send an email through a mail profile
+------------------------------------
+
+Inject the :php:`\TYPO3\CMS\Core\Mail\MailerFactory`. Call :php:`getMailer()`
+with the name of the profile:
+
+..  literalinclude:: /_Examples/my_extension/Classes/Mail/NewsletterSender.php
+    :caption: EXT:my_extension/Classes/Mail/NewsletterSender.php
+    :emphasize-lines: 24
+
+If the profile does not exist, the method throws an
+:php:`\InvalidArgumentException`.
+
+..  _mail-profiles-site:
+
+Use a mail profile for a site
+-----------------------------
+
+..  versionadded:: 15.0
+    :changelog: feature-107307-1785920447
+
+Each site can have its own mail profile:
+
+#.  Add the site set `typo3/email` to the site.
+#.  Enter the name of the profile in the setting
+    `email.mailProfile <https://docs.typo3.org/permalink/t3coreapi:confval-mail-site-set-email-mailprofile>`_:
+
+    ..  literalinclude:: _codesnippets/_mail-profile-settings.yaml
+        :caption: config/sites/my-site/settings.yaml
+
+In an extension, call :php:`getMailerForRequest()` to use the profile of the
+site:
+
+..  literalinclude:: /_Examples/my_extension/Classes/Mail/OrderNotifier.php
+    :caption: EXT:my_extension/Classes/Mail/OrderNotifier.php
+    :emphasize-lines: 27
+
+If you have no request, call :php:`getMailerForSite()` with the site object.
+
+In these cases, TYPO3 uses the global mail settings:
+
+*   The request has no site.
+*   The site has no mail profile.
+*   The mail profile does not exist. TYPO3 also logs a warning.
+
+These emails of the TYPO3 Core use the mail profile of the site:
+
+*   Password recovery emails of :composer:`typo3/cms-felogin`
+*   Emails that forms of :composer:`typo3/cms-form` send
+
+All other emails of the TYPO3 Core use the global mail settings.
+
+..  note::
+    If your extension injects the :php:`MailerInterface`, its emails always use
+    the global mail settings.
+
 ..  index::
     Mail; Spooling
     Mail; transport_spool_type
@@ -315,6 +409,38 @@ To send the spooled emails you need to run the following CLI command:
 
 This command can be set up to be run periodically using the
 :doc:`TYPO3 Scheduler <ext_scheduler:Index>`.
+
+..  _mail-spooling-profiles:
+
+Spooling with mail profiles
+---------------------------
+
+..  versionadded:: 15.0
+    :changelog: feature-110337-1785920446
+
+A `mail profile <https://docs.typo3.org/permalink/t3coreapi:mail-profiles>`_
+does not inherit the spool options. If a profile has no spool options, TYPO3
+sends its emails immediately.
+
+If a profile spools to files, set a separate folder in
+`transport_spool_filepath`. If two profiles use the same folder, TYPO3 throws
+an exception. This also applies to the folder in the global mail settings.
+
+Run the command for each profile that spools to files:
+
+..  tabs::
+
+    ..  group-tab:: Composer-based installation
+
+        ..  code-block:: bash
+
+            vendor/bin/typo3 mailer:spool:send --profile=newsletter
+
+    ..  group-tab:: Classic mode installation (no Composer)
+
+        ..  code-block:: bash
+
+            typo3/sysext/core/bin/typo3 mailer:spool:send --profile=newsletter
 
 ..  index::
     Mail; How to create mails
@@ -451,6 +577,17 @@ settings:
     :name: mail-site-set-settings
     :type:
     :default:
+
+    ..  confval:: email.mailProfile
+        :name: mail-site-set-email-mailProfile
+        :type: string
+        :default: `''`
+        :added: 15.0 feature-107307-1785920447
+
+        The name of the
+        `mail profile <https://docs.typo3.org/permalink/t3coreapi:mail-profiles-site>`_
+        of the site. If the value is empty, TYPO3 uses the global mail
+        settings.
 
     ..  confval:: email.format
         :name: mail-site-set-email-format
@@ -612,6 +749,17 @@ This is how you can use these defaults:
 
 ..  literalinclude:: _codesnippets/_MyMailerControllerDefault.php
     :caption: EXT:my_extension/Classes/Controller/MyMailerController.php
+
+..  versionchanged:: 15.0
+    :changelog: feature-110337-1785920446
+
+    TYPO3 now reads the default sender when it creates the mailer. If your code
+    changes the default sender, change it before TYPO3 creates the mailer.
+
+A `mail profile <https://docs.typo3.org/permalink/t3coreapi:mail-profiles>`_
+can have its own default sender. TYPO3 uses it if you do not set a sender. Do
+not call :php:`MailUtility::getSystemFrom()` for these emails. This method
+always returns the default sender of the global mail settings.
 
 ..  index::
     Mail; Custom mailer
