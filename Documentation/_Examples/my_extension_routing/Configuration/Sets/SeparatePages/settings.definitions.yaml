@@ -1,0 +1,5 @@
+settings:
+  myExtensionRouting.detailPageUid:
+    label: 'Page with the conference details'
+    type: page
+    default: 0

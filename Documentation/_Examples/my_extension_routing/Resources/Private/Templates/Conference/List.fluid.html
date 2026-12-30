@@ -1,0 +1,38 @@
+<h1>Conferences</h1>
+
+<ul>
+  <f:for each="{paginator.paginatedItems}" as="conference">
+    <li>
+      <f:link.action
+        action="show"
+        controller="Conference"
+        arguments="{conference: conference}"
+        pageUid="{settings.detailPageUid}"
+      >
+        {conference.title}
+      </f:link.action>
+    </li>
+  </f:for>
+</ul>
+
+<nav aria-label="Pagination">
+  <f:for each="{pagination.allPageNumbers}" as="page">
+    <f:if condition="{page} == 1">
+      <f:then>
+        <f:link.action action="list">{page}</f:link.action>
+      </f:then>
+      <f:else>
+        <f:link.action action="list" arguments="{currentPage: page}">
+          {page}
+        </f:link.action>
+      </f:else>
+    </f:if>
+  </f:for>
+</nav>
+
+<nav aria-label="Status">
+  <f:link.action action="list" arguments="{status: 1}">Upcoming</f:link.action>
+  <f:link.action action="list" arguments="{status: 3}">Past</f:link.action>
+</nav>
+
+<f:link.action action="next">Next conference</f:link.action>

@@ -1,5 +1,5 @@
 routeEnhancers:
   ConferencesPlugin:
     type: Extbase
-    namespace: tx_myextension_conferences
+    namespace: tx_myextensionrouting_conferences
     # … routes …

@@ -14,7 +14,7 @@ no routing configuration exists:
 
 ..  code-block:: none
 
-    https://example.org/conferences?tx_myextension_conferences[action]=show&tx_myextension_conferences[controller]=Conference&tx_myextension_conferences[conference]=42&cHash=…
+    https://example.org/conferences?tx_myextensionrouting_conferences[action]=show&tx_myextensionrouting_conferences[controller]=Conference&tx_myextensionrouting_conferences[conference]=42&cHash=…
 
 Routing configuration transforms these into readable, :abbr:`SEO (Search Engine Optimisation)`-friendly URLs:
 
@@ -37,6 +37,11 @@ concepts first makes Extbase routing much easier to follow.
 
     *   `Route Enhancements and Aspects <https://docs.typo3.org/permalink/t3coreapi:routing-advanced-routing-configuration>`_ —
         the full reference for all enhancer types and aspects available in TYPO3 Core.
+
+The examples of this chapter are part of the extension
+`myvendor/my-extension-routing`. Each complete configuration is a site set of
+its own, so a site can use one of them by adding the set to its
+:ref:`dependencies <site-sets>`.
 
 
 ..  _extbase-routing-how-it-works:
@@ -63,17 +68,18 @@ Plugin argument namespaces
 ==========================
 
 Every Extbase plugin has an auto-generated namespace derived from its extension
-and plugin keys. For an extension :yaml:`my_extension` and plugin :yaml:`Conferences`:
+and plugin keys. For an extension :yaml:`my_extension_routing` and plugin
+:yaml:`Conferences`:
 
 ..  code-block:: none
 
-    tx_myextension_conferences
+    tx_myextensionrouting_conferences
 
 All plugin arguments appear under this namespace in the raw URL:
 
 ..  code-block:: none
 
-    ?tx_myextension_conferences[action]=show&tx_myextension_conferences[controller]=Conference&tx_myextension_conferences[conference]=42
+    ?tx_myextensionrouting_conferences[action]=show&tx_myextensionrouting_conferences[controller]=Conference&tx_myextensionrouting_conferences[conference]=42
 
 The :ref:`Extbase plugin enhancer <extbase-routing-enhancer>` uses exactly this
 namespace to match and generate URLs. You never need to write the namespace by
@@ -90,16 +96,17 @@ extension:
 
 ..  code-block:: none
 
-    EXT:my_extension/Configuration/Sets/Main/route-enhancers.yaml
+    EXT:my_extension_routing/Configuration/Sets/Main/route-enhancers.yaml
 
 The filename is fixed: a site set is scanned for a file named exactly
-:file:`route-enhancers.yaml` at the set root, and TYPO3 picks it up automatically
-when the set is active — no additional declaration is needed. The file must use
-:yaml:`routeEnhancers` as its single root key (TYPO3 raises an error on any other
-top-level key):
+:file:`route-enhancers.yaml` at the set root, and TYPO3 picks it up
+automatically when the set is active — no additional declaration is needed. The
+file must use :yaml:`routeEnhancers` as its single root key. With any other
+top-level key, TYPO3 treats the whole site set as invalid and writes an error
+to the log:
 
 ..  code-block:: yaml
-    :caption: EXT:my_extension/Configuration/Sets/Main/route-enhancers.yaml
+    :caption: EXT:my_extension_routing/Configuration/Sets/Main/route-enhancers.yaml
 
     routeEnhancers:
       MyExtensionPlugin:
@@ -137,8 +144,9 @@ Before routing can work:
 *   The site must have a site configuration (:file:`config/sites/`).
 
 A detail page URL like :samp:`/conferences/typo3camp-2025` requires both a
-:samp:`/conferences` page slug *and* a plugin instance placed on that page. If either is missing, TYPO3
-cannot resolve the route.
+:samp:`/conferences` page slug *and* a plugin instance placed on that page.
+Without the page slug, TYPO3 returns a 404 error. Without the plugin, TYPO3
+resolves the URL and shows the page, but the conference is missing on it.
 
 ..  toctree::
     :titlesonly:

@@ -27,7 +27,7 @@ Anatomy of a route entry
 ========================
 
 ..  code-block:: yaml
-    :caption: EXT:my_extension/Configuration/Sets/Main/route-enhancers.yaml
+    :caption: EXT:my_extension_routing/Configuration/Sets/Main/route-enhancers.yaml
 
     routes:
       - routePath: '/{conference_slug}'
@@ -85,7 +85,7 @@ correctly:
 With this route order, resolution works correctly:
 
 ..  code-block:: yaml
-    :caption: EXT:my_extension/Configuration/Sets/Main/route-enhancers.yaml
+    :caption: EXT:my_extension_routing/Configuration/Sets/Main/route-enhancers.yaml
 
     routes:
       - routePath: '/'
@@ -115,6 +115,12 @@ Put routes with a static segment first all the same:
     queries the database for every URL it is asked to resolve.
 *   If a value is valid for both routes, for example a conference with the slug
     :samp:`page-2`, the route listed first wins.
+*   A mapper with a :yaml:`fallbackValue` accepts every value, and slashes in
+    it as well. The route :yaml:`/{conference_slug}` then also takes the
+    requests for :samp:`/conferences/page-2` and
+    :samp:`/conferences/typo3camp-2025/talks`. List such a route last, see
+    :ref:`Handling deleted or hidden records
+    <extbase-routing-aspects-fallback>`.
 
 ..  seealso::
 
@@ -145,9 +151,9 @@ request for :samp:`/conferences/2025` passes an empty month to the action.
 Configure one route for each combination of arguments instead, and leave out
 :yaml:`defaults`:
 
-..  literalinclude:: _snippets/_routes-pagination.yaml
-    :caption: EXT:my_extension/Configuration/Sets/Main/route-enhancers.yaml
-    :emphasize-lines: 10-15
+..  literalinclude:: /_Examples/my_extension_routing/Configuration/Sets/Main/route-enhancers.yaml
+    :caption: EXT:my_extension_routing/Configuration/Sets/Main/route-enhancers.yaml
+    :emphasize-lines: 9-14
 
 *   A link to the list without :yaml:`currentPage` only fits the route
     :yaml:`/`, because :yaml:`/page-{page}` needs a value for its placeholder.
@@ -157,11 +163,12 @@ Configure one route for each combination of arguments instead, and leave out
 
 A link with :yaml:`currentPage` set to `1` generates
 :samp:`/conferences/page-1`, a second URL for the first page. The pagination
-template could leave out the argument for the first page. The action then
+template can leave out the argument for the first page. The action then
 uses the default value of its parameter:
 
-..  literalinclude:: _snippets/_pagination-first-page.fluid.html
-    :caption: EXT:my_extension/Resources/Private/Templates/Conference/List.fluid.html (excerpt)
+..  literalinclude:: /_Examples/my_extension_routing/Resources/Private/Templates/Conference/List.fluid.html
+    :caption: EXT:my_extension_routing/Resources/Private/Templates/Conference/List.fluid.html
+    :visible-lines: 18-31
 
 ..  seealso::
 
@@ -179,25 +186,34 @@ Constraining placeholders with requirements
 matches an incoming URL segment if it satisfies the requirement; without a
 requirement, any string matches.
 
-In the full example below, :yaml:`page: '\d+'` limits the pagination route to
+In the following example, :yaml:`page: '\d+'` limits the pagination route to
 digits: :samp:`/conferences/page-2` fits it, :samp:`/conferences/page-two` does
 not.
 
+..  code-block:: yaml
+    :caption: EXT:my_extension_routing/Configuration/Sets/Main/route-enhancers.yaml (excerpt)
+
+    routes:
+      - routePath: '/page-{page}'
+        _controller: 'Conference::list'
+        _arguments:
+          page: currentPage
+    requirements:
+      page: '\d+'
+    static:
+      page: true
+
 A requirement alone does not remove `cHash` from the generated URL, however
-strict it is. In the example, the
-:ref:`StaticRangeMapper <extbase-routing-aspects-static-range>` makes
-:yaml:`page` static. A placeholder without an aspect needs a :yaml:`static`
+strict it is. A placeholder without an aspect needs the :yaml:`static`
 declaration in addition to its requirement, see
-:ref:`The cHash parameter <extbase-routing-enhancer-chash>`.
+:ref:`The cHash parameter <extbase-routing-enhancer-chash>`. For a page number,
+the :ref:`StaticRangeMapper <extbase-routing-aspects-static-range>` is the
+better choice: it limits the number of pages and needs neither of the two.
 
 A requirement also applies to a placeholder that has an aspect. It is checked
 against the value in the URL, such as a slug, not against the value the action
 receives, such as a UID. See
 :ref:`Aspects and requirements together <extbase-routing-aspects-precedence>`.
-
-..  literalinclude:: _snippets/_routes-pagination.yaml
-    :caption: EXT:my_extension/Configuration/Sets/Main/route-enhancers.yaml
-    :emphasize-lines: 20-21
 
 The next step is configuring the :yaml:`aspects` entries that translate
 placeholder values into human-readable URL segments — see

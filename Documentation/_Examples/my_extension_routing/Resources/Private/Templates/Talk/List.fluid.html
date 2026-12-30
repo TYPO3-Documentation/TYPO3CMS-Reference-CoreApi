@@ -1,0 +1,15 @@
+<h1>Talks at {conference.title}</h1>
+
+<ul>
+  <f:for each="{talks}" as="talk">
+    <li>
+      <f:link.action
+        action="show"
+        controller="Talk"
+        arguments="{conference: conference, talk: talk}"
+      >
+        {talk.title}
+      </f:link.action>
+    </li>
+  </f:for>
+</ul>
