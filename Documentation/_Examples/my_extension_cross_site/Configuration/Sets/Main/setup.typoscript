@@ -1,0 +1,19 @@
+plugin.tx_myextensioncrosssite {
+  settings {
+    storageSiteIdentifier = {$myExtensionCrossSite.storageSiteIdentifier}
+    storagePageId = {$myExtensionCrossSite.storagePageId}
+  }
+
+  persistence {
+    # The shared folder of the other site, and a folder of this site
+    storagePid = {$myExtensionCrossSite.storagePageId}, {$myExtensionCrossSite.localStoragePageId}
+
+    # Without this setting, new conferences would be written to the first
+    # folder of the list above, which belongs to the other site
+    classes {
+      MyVendor\MyExtensionCrossSite\Domain\Model\Conference {
+        newRecordStoragePid = {$myExtensionCrossSite.localStoragePageId}
+      }
+    }
+  }
+}

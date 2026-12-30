@@ -1,6 +1,8 @@
 <?php
 
-namespace MyVendor\MyExtension\Service;
+declare(strict_types=1);
+
+namespace MyVendor\MyExtensionCrossSite\Service;
 
 use TYPO3\CMS\Core\Site\Entity\Site;
 use TYPO3\CMS\Core\Site\Entity\SiteLanguage;

@@ -1,0 +1,13 @@
+settings:
+  myExtensionCrossSite.storageSiteIdentifier:
+    label: 'Identifier of the site that owns the shared conferences'
+    type: string
+    default: ''
+  myExtensionCrossSite.storagePageId:
+    label: 'Shared folder in that site'
+    type: page
+    default: 0
+  myExtensionCrossSite.localStoragePageId:
+    label: 'Folder of this site for new conferences'
+    type: page
+    default: 0
