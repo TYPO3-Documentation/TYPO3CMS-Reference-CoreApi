@@ -44,8 +44,8 @@ Where the storage pages are decided at runtime — different for each visitor,
 each plugin instance or each site — the query settings carry the decision
 instead:
 
-..  literalinclude:: _snippets/_CrossSiteConferenceRepository.php
-    :caption: EXT:my_extension/Classes/Domain/Repository/ConferenceRepository.php
+..  literalinclude:: /_Examples/my_extension_cross_site/Classes/Domain/Repository/ConferenceRepository.php
+    :caption: EXT:my_extension_cross_site/Classes/Domain/Repository/ConferenceRepository.php
 
 :php:`setStoragePageIds()` replaces the configured storagePid for this one
 query. The repository takes both the pages and the language aspect as
@@ -103,7 +103,7 @@ the parent query could never have returned, wherever in the page tree they are
 stored.
 
 For cross-site reading this works in your favor — a conference in the shared
-folder keeps its categories regardless of which site reads it, and you need do
+folder keeps its location regardless of which site reads it, and you need do
 nothing to make that happen. The same mechanism also means a relation can pull
 in a record from a storage folder you did not intend to expose, which is worth
 knowing when the related table holds site-specific data.

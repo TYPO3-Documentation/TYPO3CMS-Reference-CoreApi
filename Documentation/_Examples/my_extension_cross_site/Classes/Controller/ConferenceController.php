@@ -1,14 +1,17 @@
 <?php
 
-namespace MyVendor\MyExtension\Controller;
+declare(strict_types=1);
 
-use MyVendor\MyExtension\Domain\Repository\ConferenceRepository;
-use MyVendor\MyExtension\Service\SharedStorageResolver;
+namespace MyVendor\MyExtensionCrossSite\Controller;
+
+use MyVendor\MyExtensionCrossSite\Domain\Model\Conference;
+use MyVendor\MyExtensionCrossSite\Domain\Repository\ConferenceRepository;
+use MyVendor\MyExtensionCrossSite\Service\SharedStorageResolver;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Core\Context\LanguageAspectFactory;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 
-class ConferenceListController extends ActionController
+class ConferenceController extends ActionController
 {
   public function __construct(
     protected readonly ConferenceRepository $conferenceRepository,
@@ -29,16 +32,27 @@ class ConferenceListController extends ActionController
       $currentLanguage,
     );
 
-    // storage site does not offer the visitor's locale
-    // fall back to storage default language
+    // The storage site does not offer the visitor's locale:
+    // fall back to its default language.
     $storageLanguage ??= $storageSite->getDefaultLanguage();
 
     $conferences = $this->conferenceRepository->findAllInStorage(
-      $this->settings['storagePageId'],
+      [(int)$this->settings['storagePageId']],
       LanguageAspectFactory::createFromSiteLanguage($storageLanguage),
     );
 
     $this->view->assign('conferences', $conferences);
     return $this->htmlResponse();
+  }
+
+  public function newAction(): ResponseInterface
+  {
+    return $this->htmlResponse();
+  }
+
+  public function createAction(Conference $conference): ResponseInterface
+  {
+    $this->conferenceRepository->add($conference);
+    return $this->redirect('list');
   }
 }

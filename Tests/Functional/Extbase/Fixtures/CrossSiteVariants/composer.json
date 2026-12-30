@@ -1,0 +1,18 @@
+{
+  "name": "t3docs/cross-site-variants",
+  "description": "What happens without the measures of the example extension",
+  "license": "GPL-2.0-or-later",
+  "type": "typo3-cms-extension",
+  "require": {
+    "typo3/cms-core": "*"
+  },
+  "extra": {
+    "typo3/cms": {
+      "extension-key": "cross_site_variants",
+      "version": "1.0.0",
+      "Package": {
+        "providesPackages": {}
+      }
+    }
+  }
+}
