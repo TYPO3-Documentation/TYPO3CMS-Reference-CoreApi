@@ -1,0 +1,15 @@
+<h1>{conference.title}</h1>
+
+<f:if condition="{conference.location}">
+  <p>{conference.location.name}</p>
+</f:if>
+
+<ul>
+  <f:for each="{conference.comments}" as="comment">
+    <li>{comment.text}</li>
+  </f:for>
+</ul>
+
+<f:link.action action="edit" arguments="{conference: conference}">
+  Edit
+</f:link.action>

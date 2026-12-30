@@ -51,8 +51,9 @@ The simplest relation points from one object to a single other one — a
 :php:`Conference` is held at a :php:`Location`. In the model this is a single,
 typed, usually nullable property:
 
-..  literalinclude:: _snippets/_ConferenceWithLocation.php
-    :caption: EXT:my_extension/Classes/Domain/Model/Conference.php
+..  literalinclude:: /_Examples/my_extension_queries/Classes/Domain/Model/Conference.php
+    :caption: EXT:my_extension_queries/Classes/Domain/Model/Conference.php
+    :visible-lines: 22,83-86
 
 The property is nullable because, from this object's side, the relation is
 optional: a conference may or may not have a location set. Reading it is a plain
@@ -85,14 +86,16 @@ When an object holds a collection of others, the property is an
 related objects. A :php:`Conference` collects many :php:`Comment` objects, and is
 staffed by many :php:`Speaker` objects; both are :php:`ObjectStorage` properties:
 
-..  literalinclude:: _snippets/_ConferenceWithComments.php
-    :caption: EXT:my_extension/Classes/Domain/Model/Conference.php
+..  literalinclude:: /_Examples/my_extension_queries/Classes/Domain/Model/Conference.php
+    :caption: EXT:my_extension_queries/Classes/Domain/Model/Conference.php
+    :visible-lines: 24-41,93-107
 
 You iterate the storage to read the related objects, and add or remove single
 objects through dedicated :php:`addComment()` / :php:`removeComment()` methods
-that call :php:`attach()` and :php:`detach()`. The :php:`@var
-ObjectStorage<Comment>` annotation is required so that IDEs and static analysis
-know the element type.
+that call :php:`attach()` and :php:`detach()`. Always add the :php:`@var
+ObjectStorage<Comment>` annotation: Extbase, IDEs, and static analysis read from
+it which class the related objects have. Without it, Extbase can only derive the
+class from other methods of the model, for example from :php:`addComment()`.
 
 The two collections above look identical in PHP, but they are stored
 differently in the database — and that difference decides what happens when you
@@ -115,7 +118,9 @@ express the same relation, but inline is the usual and most convenient choice
 for parent-owned children.
 
 Because the child belongs to the parent, this is the natural place for
-:php:`#[Cascade('remove')]`: deleting the conference deletes its comments. See
+:php:`#[Cascade('remove')]`: deleting the conference deletes its comments.
+Removing a comment from the :php:`ObjectStorage` deletes the comment as well,
+as soon as Extbase writes the changes. See
 :ref:`Modelling relations <extbase-domain-model-relations>`
 for the attribute.
 
@@ -145,8 +150,9 @@ Prefer the MM table for genuine many-relations: it scales, supports relation
 ordering, and can be queried efficiently. The comma-separated form is acceptable
 for short, fixed lists where those limitations do not matter.
 
-..  literalinclude:: _snippets/_ConferenceWithSpeakers.php
-    :caption: EXT:my_extension/Classes/Domain/Model/Conference.php
+..  literalinclude:: /_Examples/my_extension_queries/Classes/Domain/Model/Conference.php
+    :caption: EXT:my_extension_queries/Classes/Domain/Model/Conference.php
+    :visible-lines: 28-30,109-131
 
 Because the related objects are shared, **never** put
 :php:`#[Cascade('remove')]` on this kind of relation — removing the link must
@@ -201,8 +207,10 @@ maintaining the relation, and its TCA, on both models.
     When you do need cardinality made explicit in TCA, the
     :ref:`relationship <t3tca:columns-select>` key
     (`'oneToOne'`, `'manyToOne'`, `'oneToMany'`)
-    declares it on the field. Extbase honors it when deciding whether a column
-    is a single relation or a collection.
+    declares it on the field. This does not change how Extbase maps a property
+    with the type of a domain object or with :php:`ObjectStorage<Comment>`.
+    There, the type decides whether the property is a single relation or a
+    collection.
 
 
 ..  _extbase-persistence-relations-loading:
@@ -213,7 +221,11 @@ How Extbase loads related objects
 By default Extbase loads a relation **eagerly**: when the parent object is
 hydrated, its related objects are loaded in the same operation and the property
 already contains ready-to-use objects. You call :php:`$conference->getLocation()`
-or iterate :php:`$conference->getComments()` and the objects are simply there.
+or iterate :php:`$conference->getComments()` and the objects are already there.
+
+Extbase does not combine this with the query for the parent objects. It runs a
+separate query for each relation of each parent object. For a relation to one
+object, it skips the query if this object is already loaded.
 
 The order of children inside a collection is **not** controlled by repository
 queries — there is no query to override, because Extbase loads the children as
@@ -237,7 +249,8 @@ with an eagerly loaded :php:`ObjectStorage` of comments, means Extbase loads
 every comment of every conference up front — even if the list view never displays
 them.
 
-Marking the relation :php:`#[Lazy]` defers loading: Extbase creates a
+Marking the relation :php:`#[Lazy]`, as the example above does for the
+speakers, defers loading: Extbase creates a
 `native PHP lazy object <https://www.php.net/manual/en/language.oop5.lazy-objects.php>`__
 and loads the related objects only on first access. A lazy object is a real
 instance of its class:
@@ -265,17 +278,17 @@ the getter returns the property as it is.
     are deprecated and are not used anymore. Reduce the union type to the
     target type and remove the unwrapping from the getter.
 
-Lazy loading solves the *load-everything-up-front* problem but introduces its
-opposite — the **N+1 query problem**. Consider a template that *does* need the
-relation for every row:
+Lazy loading solves the *load-everything-up-front* problem, but not the
+**N+1 query problem**. Consider a template that *does* need the relation for
+every row:
 
 ..  literalinclude:: _snippets/_NPlusOne.fluid.html
     :caption: EXT:my_extension/Resources/Private/Templates/Conference/List.fluid.html
 
-If this were a lazy relation, it would run **one** query to fetch 50 conferences
-and then **one more query per conference** to load comments — 51 queries for one
-page. Making the relation lazy would not mean less work here; it would spread the
-same work across many small queries, which is usually slower than one larger one.
+Extbase runs **one** query to fetch 50 conferences and then **one more query per
+conference** to load the comments — 51 queries for one page. An eager relation
+runs them when the conferences are loaded, a lazy relation while the template is
+rendered. Making the relation lazy does not mean less work here.
 
 The rule of thumb:
 
