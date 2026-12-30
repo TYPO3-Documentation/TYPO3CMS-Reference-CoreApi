@@ -1,12 +1,14 @@
 <?php
 
-namespace MyVendor\MyExtension\Controller;
+declare(strict_types=1);
 
-use MyVendor\MyExtension\Domain\Repository\ConferenceRepository;
+namespace MyVendor\MyExtensionLocalization\Controller;
+
+use MyVendor\MyExtensionLocalization\Domain\Repository\ConferenceRepository;
 use Psr\Http\Message\ResponseInterface;
 use TYPO3\CMS\Backend\Template\ModuleTemplateFactory;
 use TYPO3\CMS\Core\Context\LanguageAspectFactory;
-use TYPO3\CMS\Core\Site\SiteFinder;
+use TYPO3\CMS\Core\Site\Entity\SiteInterface;
 use TYPO3\CMS\Extbase\Mvc\Controller\ActionController;
 
 class ConferenceModuleController extends ActionController
@@ -14,17 +16,16 @@ class ConferenceModuleController extends ActionController
   public function __construct(
     protected readonly ModuleTemplateFactory $moduleTemplateFactory,
     protected readonly ConferenceRepository $conferenceRepository,
-    protected readonly SiteFinder $siteFinder,
   ) {}
 
-  public function indexAction(
-    int $pageUid = 0,
-    int $languageId = 0,
-  ): ResponseInterface {
+  public function listAction(int $languageId = 0): ResponseInterface
+  {
     // The page selected in the page tree determines the site, and with it
     // the available languages and their fallback configuration.
-    $site = $this->siteFinder->getSiteByPageId($pageUid);
-    $siteLanguage = $site->getLanguageById($languageId);
+    /** @var SiteInterface $site */
+    $site = $this->request->getAttribute('site');
+    $languages = $site->getLanguages();
+    $siteLanguage = $languages[$languageId] ?? $site->getDefaultLanguage();
 
     // The same aspect the frontend would use for this site language.
     $languageAspect = LanguageAspectFactory::createFromSiteLanguage(
@@ -32,13 +33,13 @@ class ConferenceModuleController extends ActionController
     );
 
     $moduleTemplate = $this->moduleTemplateFactory->create($this->request);
-    $moduleTemplate->assign('languages', $site->getLanguages());
+    $moduleTemplate->assign('languages', $languages);
     $moduleTemplate->assign('selectedLanguage', $siteLanguage);
     $moduleTemplate->assign(
       'conferences',
       $this->conferenceRepository->findAllForLanguageAspect($languageAspect),
     );
 
-    return $moduleTemplate->renderResponse('Conference/Index');
+    return $moduleTemplate->renderResponse('ConferenceModule/List');
   }
 }
