@@ -1,0 +1,18 @@
+{
+  "name": "t3docs/caching-variants",
+  "description": "Caching behavior that the example extension does not use",
+  "license": "GPL-2.0-or-later",
+  "type": "typo3-cms-extension",
+  "require": {
+    "typo3/cms-core": "*"
+  },
+  "extra": {
+    "typo3/cms": {
+      "extension-key": "caching_variants",
+      "version": "1.0.0",
+      "Package": {
+        "providesPackages": {}
+      }
+    }
+  }
+}

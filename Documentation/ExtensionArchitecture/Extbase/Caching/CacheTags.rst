@@ -45,17 +45,34 @@ in the form:
 
     <tablename>_<uid>
 
-For a conference with UID 42 in the table :sql:`tx_myextension_domain_model_conference`,
-the tag is :sql:`tx_myextension_domain_model_conference_42`. The page that
-rendered the conference list is tagged with one such tag per conference it
-displayed. Each tag also carries a lifetime: a default lifetime is attached, and
-it is shortened when the record has a :sql:`starttime` or :sql:`endtime`, so the
-page cache expires no later than the record's own visibility window.
+For a conference with UID 42 in the table
+:sql:`tx_myextensioncaching_domain_model_conference`, the tag is
+:sql:`tx_myextensioncaching_domain_model_conference_42`. The page that rendered
+the conference list is tagged with one such tag per conference it displayed. The
+same happens for related records that Extbase loads, such as the location of a
+conference, so you do not have to tag them yourself.
+
+Each tag also carries a lifetime: a default lifetime is attached, and it is
+shortened when the record has a :sql:`starttime` or :sql:`endtime`, so the page
+cache expires no later than the record's own visibility window.
 
 Because the tagging is driven by what the query actually returned, you do not
-maintain any tag list yourself: add a record to the list, and the page that shows
-the list is tagged with it; change that record later, and clearing its tag
+maintain any tag list yourself: change a record of the list, and clearing its tag
 flushes the list page automatically.
+
+A record that does not exist yet has no such tag. For the repository methods
+:php:`findAll()`, :php:`findBy()`, :php:`findOneBy()`, :php:`count()`, and
+:php:`countAll()`, Extbase therefore adds a second tag for each storage page:
+
+..  code-block:: none
+
+    <tablename>_pid_<pid>
+
+Without a storage page, :php:`findAll()` and :php:`countAll()` add the name of
+the table instead. A new conference flushes these tags, so it appears in a list
+that uses one of these methods. A query of
+your own that you build with :php:`createQuery()` gets **no** such tag, see
+:ref:`Adding cache tags manually <extbase-caching-cachetags-manual>`.
 
 
 ..  _extbase-caching-cachetags-featureflag:
@@ -96,22 +113,29 @@ Toggles` in the backend.
 Adding cache tags manually in an Extbase controller
 ===================================================
 
-Automatic tagging covers the records a repository query returns. When a plugin's
-output depends on records that were *not* the query result — related records
-reached through a relation, an aggregate, or data fetched outside Extbase — those
-records produce no tag of their own. Add the tags yourself through the
+Automatic tagging covers the records that Extbase reads. Add a tag yourself when
+the output of a plugin depends on something else, for example:
+
+*   on **new records**, in a query you build with :php:`createQuery()`,
+*   on records you read without Extbase, for example a number you count with the
+    :php-short:`\TYPO3\CMS\Core\Database\Query\QueryBuilder`.
+
+A list of the latest conferences is such a case. Its repository method uses
+:php:`createQuery()`, so the page only has the tags of the conferences it shows,
+and a new conference would not appear. The
 :ref:`frontend cache collector
 <typo3-request-attribute-frontend-cache-collector>`
-request attribute:
+request attribute adds the missing tag:
 
-..  literalinclude:: _snippets/_ManualCacheTag.php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceController.php
+..  literalinclude:: /_Examples/my_extension_caching/Classes/Controller/ConferenceController.php
+    :caption: EXT:my_extension_caching/Classes/Controller/ConferenceController.php
+    :visible-lines: 28-41
+    :emphasize-lines: 32-34
 
-The example above tags each location by its own UID. Tagging with a table name
-alone (:sql:`tx_myextension_domain_model_location`, without a UID) instead tags
-the page against *every* record of that table, so any change in the table flushes
-the page. Use a record-specific tag where you can; use the table-wide tag only
-when the output genuinely depends on the whole table.
+The table name alone, without a UID, tags the page against *every* record of that
+table, so any change in the table flushes the page. Use a record-specific tag
+where you can; use the table-wide tag only when the output depends on the whole
+table.
 
 
 ..  _extbase-caching-cachetags-managetags:
@@ -136,6 +160,8 @@ depends on and its lifetime; it does not touch any other page.
             to that record flushes the page.
     *   -   Remove tags
         -   Drop a tag from the page being rendered that it should not carry.
+            Extbase adds its tags when it runs a query, so read the records
+            before you remove a tag.
 
 Use it to tag the page being built — as in
 :ref:`Adding cache tags manually <extbase-caching-cachetags-manual>` above — or
@@ -150,39 +176,26 @@ Flushing cached pages from Extbase code after data changes
 ==========================================================
 
 Most of the time you do not flush caches by hand — :ref:`automatic cache clearing
-<extbase-caching-autoclearing>` resolves the affected pages from the records you
-changed and flushes them at the end of the request. You need to act directly only
-when records change outside a rendering request — for example through an import, a
-command-line task, an event listener. The pages that display those records were
-cached earlier and must now be flushed. Inject Extbase's cache-clearing helper,
-which offers these operations:
+<extbase-caching-autoclearing>` flushes the affected pages after a plugin has
+saved records through Extbase. You need to act yourself in two cases:
 
-..  list-table::
-    :header-rows: 1
+*   Your code writes records without Extbase and without the
+    :ref:`DataHandler <data-handler>`, for example in an import that uses database
+    queries.
+*   Your code saves records through Extbase in a console command.
 
-    *   -   Operation
-        -   Effect
-    *   -   Clear specific pages
-        -   Flush the page cache for one or more page UIDs, by their
-            :sql:`pageId_<uid>` tag.
-    *   -   Clear all pages
-        -   Flush the entire page cache group. Use sparingly — it discards the
-            cache for the whole site.
-    *   -   Register a record for clearing
-        -   Record a table and UID whose pages should be flushed at the end of the
-            request. This is what :ref:`automatic cache clearing
-            <extbase-caching-autoclearing>` uses internally.
+The pages that display those records were cached earlier and must now be flushed.
+Use the :php-short:`\TYPO3\CMS\Core\Cache\CacheManager` to flush the cache tags
+in the group `pages`:
 
-..  literalinclude:: _snippets/_ManualCacheFlush.php
-    :caption: EXT:my_extension/Classes/Service/ConferenceImportService.php
+..  literalinclude:: /_Examples/my_extension_caching/Classes/Service/ConferenceImportService.php
+    :caption: EXT:my_extension_caching/Classes/Service/ConferenceImportService.php
+    :emphasize-lines: 26,29,33
 
-..  note::
-
-    This helper is marked :php:`@internal`. Prefer
-    :ref:`automatic cache clearing
-    <extbase-caching-autoclearing>` or the frontend
-    cache collector where they fit; reach for the helper only when you genuinely
-    need to flush already-cached pages from your own code.
+The tag of the storage page flushes lists that use :php:`findAll()` or a similar
+method, and the name of the table flushes pages that depend on the whole table.
+The tag of a single record matters when you change or delete records that are
+already shown somewhere.
 
 
 How records trigger cache clearing when they change is the subject of the next

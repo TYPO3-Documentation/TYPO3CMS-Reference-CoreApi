@@ -1,0 +1,23 @@
+"pages"
+,"uid","pid","title","slug","doktype","is_siteroot"
+,1,0,"Conferences","/",1,1
+,2,1,"Folder","/folder",254,0
+,3,1,"Search","/search",1,0
+,4,1,"Other search","/other-search",1,0
+,5,1,"Other folder","/other-folder",254,0
+,6,1,"Variants","/variants",1,0
+"tt_content"
+,"uid","pid","colPos","CType","pages"
+,1,1,0,"myextensioncaching_conferencelist","2"
+,2,3,0,"myextensioncaching_conferencesearch","2"
+,3,4,0,"myextensioncaching_conferencesearch","5"
+,4,6,0,"cachingvariants_variants","2"
+"tx_myextensioncaching_domain_model_location"
+,"uid","pid","name"
+,1,2,"City hall"
+"tx_myextensioncaching_domain_model_conference"
+,"uid","pid","title","location"
+,1,2,"Alpha Camp",1
+,2,2,"Beta Camp",1
+,3,2,"Gamma Days",0
+,4,5,"Delta Camp",0

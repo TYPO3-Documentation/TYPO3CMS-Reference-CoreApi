@@ -1,0 +1,5 @@
+settings:
+  myExtensionCaching.storagePid:
+    label: 'Folder with the recommended conferences'
+    type: page
+    default: 0

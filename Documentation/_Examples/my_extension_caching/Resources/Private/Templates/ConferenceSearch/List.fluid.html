@@ -1,0 +1,13 @@
+<f:form action="list" name="demand" object="{demand}">
+  <label for="searchWord">Search word</label>
+  <f:form.textfield property="searchWord" id="searchWord" />
+  <label for="descending">Sort from Z to A</label>
+  <f:form.checkbox property="descending" id="descending" value="1" />
+  <f:form.submit value="Search" />
+</f:form>
+
+<ul>
+  <f:for each="{teasers}" as="teaser">
+    <li><f:format.raw>{teaser}</f:format.raw></li>
+  </f:for>
+</ul>
