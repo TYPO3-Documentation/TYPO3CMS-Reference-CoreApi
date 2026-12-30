@@ -227,11 +227,50 @@ Extbase does not combine this with the query for the parent objects. It runs a
 separate query for each relation of each parent object. For a relation to one
 object, it skips the query if this object is already loaded.
 
-The order of children inside a collection is **not** controlled by repository
-queries — there is no query to override, because Extbase loads the children as
-part of the parent. Child ordering comes from the TCA of the relation
-(:sql:`foreign_sortby` / :sql:`foreign_default_sortby`), not from
-:php:`$defaultOrderings` or :php:`setOrderings()`. This catches developers out:
+
+..  _extbase-persistence-relations-loading-order:
+
+How Extbase sorts related objects
+---------------------------------
+
+The order of the objects in a collection comes from TCA. Extbase loads them as
+part of the parent object, so :php:`$defaultOrderings` and
+:php:`setOrderings()` of a repository do not affect it. Extbase uses the same
+order as the backend. It depends on how the relation is stored:
+
+Child records with a back-reference (`foreign_field`)
+    Extbase uses the first of these settings that exists:
+
+    #.  `foreign_sortby <https://docs.typo3.org/permalink/t3tca:confval-inline-foreign-sortby>`_
+        of the relation
+    #.  `foreign_default_sortby <https://docs.typo3.org/permalink/t3tca:confval-inline-foreign-default-sortby>`_
+        of the relation
+    #.  `sortby <https://docs.typo3.org/permalink/t3tca:confval-ctrl-sortby>`_
+        of the child table
+    #.  `default_sortby <https://docs.typo3.org/permalink/t3tca:confval-ctrl-default-sortby>`_
+        of the child table
+
+    If an editor sorts the child records in a workspace, Extbase returns them
+    in the new order in that workspace.
+
+Comma-separated list
+    The objects have the order of the list. If the relation sets
+    `foreign_default_sortby`, Extbase sorts them by that setting instead.
+
+MM table
+    The objects have the order that is stored in the MM table.
+
+If child records are sorted by `foreign_sortby` or `sortby`, Extbase also
+writes this field. When you add or move an object in the collection, Extbase
+numbers all child records of the parent object, starting with 1.
+
+..  versionchanged:: 14.3.15
+    :changelog: important-111811-1798026998
+
+    Existing extensions can get related objects in a different order. Before,
+    Extbase ignored `sortby` and `default_sortby` of the child table, and the
+    database decided the order of a comma-separated list. To keep a specific
+    order, set `foreign_sortby` or `foreign_default_sortby` in TCA.
 
 ..  seealso::
 
