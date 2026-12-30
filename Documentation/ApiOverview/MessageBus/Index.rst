@@ -283,15 +283,21 @@ with a working connection:
     stale connection.
 
 :php-short:`\TYPO3\CMS\Core\Messenger\Middleware\DoctrineCloseConnectionMiddleware`
-    After a message is handled, closes the open connections, also if the
-    handler throws an exception.
+    After a message is handled, closes the open connections and flushes the
+    `runtime` cache, also if the handler throws an exception.
 
 Because the connections are closed after each message, no connection stays
 idle between two messages.
 
+The `runtime` cache is meant to live for one request, see
+`Caches in the TYPO3 Core <https://docs.typo3.org/permalink/t3coreapi:caching-architecture-core>`_.
+Because it is flushed after each message, it never contains data from the
+previous message, such as an outdated page record or a prepared statement
+that belongs to a closed connection.
+
 The middlewares are active by default. They only act on messages that a worker
-consumes. A synchronous dispatch does not ping or close connections. SQLite
-connections are never pinged or closed.
+consumes. A synchronous dispatch does not ping or close connections, and does
+not flush the `runtime` cache. SQLite connections are never pinged or closed.
 
 To keep a connection open across messages, skip its close with the event
 `BeforeMessengerDoctrineCloseEvent <https://docs.typo3.org/permalink/t3coreapi:beforemessengerdoctrinecloseevent>`_.
