@@ -42,6 +42,11 @@ frontend users in TYPO3:
         Authentication services in TYPO3 manage user verification, allowing
         flexible and customizable login methods for secure access control.
 
+    ..  card:: `Security voters <https://docs.typo3.org/permalink/t3coreapi:security-voters>`_
+
+        Security voters decide what a user may do, for example open a backend
+        module. Extensions can add their own rules.
+
     ..  card:: `Password policies <https://docs.typo3.org/permalink/t3coreapi:password-policies>`_
 
         The password policy validator is used to validate passwords against
@@ -67,6 +72,7 @@ frontend users in TYPO3:
     FrontendUsers/Index
     Sessions/Index
     AuthenticationService/Index
+    SecurityVoters/Index
     PasswordPolicies/Index
     MultiFactorAuthentication/Index
     */Index

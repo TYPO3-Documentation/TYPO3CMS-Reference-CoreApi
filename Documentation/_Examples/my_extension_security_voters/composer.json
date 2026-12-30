@@ -1,0 +1,24 @@
+{
+  "name": "myvendor/my-extension-security-voters",
+  "description": "Example extension of TYPO3 Explained: security voters",
+  "license": "GPL-2.0-or-later",
+  "type": "typo3-cms-extension",
+  "require": {
+    "typo3/cms-backend": "^15.0",
+    "typo3/cms-core": "^15.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "MyVendor\\MyExtensionSecurityVoters\\": "Classes/"
+    }
+  },
+  "extra": {
+    "typo3/cms": {
+      "extension-key": "my_extension_security_voters",
+      "version": "1.0.0",
+      "Package": {
+        "providesPackages": {}
+      }
+    }
+  }
+}

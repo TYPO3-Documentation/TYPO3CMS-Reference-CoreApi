@@ -16,6 +16,14 @@ Backend module access gates
     * :php:`admin`
     * :php:`systemMaintainer`
 
+..  deprecated:: 15.0
+    :changelog: deprecation-111236-1794990000
+
+    Module access gates are deprecated and will be removed in TYPO3 v16. Use a
+    `security voter <https://docs.typo3.org/permalink/t3coreapi:security-voters>`_
+    instead, see
+    `Migrate an access gate to a security voter <https://docs.typo3.org/permalink/t3coreapi:backend-module-access-gates-migration>`_.
+
 The TYPO3 backend module system supports configurable access control through
 **module access gates**. Gates determine whether a backend user may access a
 specific backend module.
@@ -159,3 +167,25 @@ The `before` and `after` options of the
     {
         // ...
     }
+
+..  _backend-module-access-gates-migration:
+
+Migrate an access gate to a security voter
+==========================================
+
+Replace the gate with a security voter that supports the same access value.
+This voter decides on all modules with the access value `projectLead`. It
+grants them to administrators and to the members of one backend group:
+
+..  literalinclude:: /_Examples/my_extension_security_voters/Classes/Security/ProjectLeadModuleVoter.php
+    :caption: EXT:my_extension_security_voters/Classes/Security/ProjectLeadModuleVoter.php
+
+Use the access value in the module configuration, as before:
+
+..  literalinclude:: /_Examples/my_extension_security_voters/Configuration/Backend/Modules.php
+    :caption: EXT:my_extension_security_voters/Configuration/Backend/Modules.php
+    :emphasize-lines: 11
+
+If your gate replaced a gate of the TYPO3 Core, for example `user`, write a
+voter that supports modules with this access value. The voter can only restrict
+the access. It cannot grant a module that the TYPO3 Core denies.
