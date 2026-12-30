@@ -5,9 +5,10 @@
 Authentication services
 =======================
 
-The TYPO3 Core uses :ref:`Services <services>` for the authentication process.
-This family of services (of type "auth") are the only Core usage that consumes the
-Services API.
+Extensions can use :ref:`Services <services>` to change the authentication
+process. This family of services (of type "auth") are the only Core usage that
+consumes the Services API. TYPO3 calls them only under certain conditions, see
+`When TYPO3 calls the authentication services <https://docs.typo3.org/permalink/t3coreapi:authentication-service-usage>`_.
 
 The aim of this chapter is to describe the authentication
 services so that developers feel confident about writing
@@ -87,9 +88,8 @@ is performed in such a case.
 
 ..  note::
     When no session exists, the authentication process is triggered
-    by a login request. In the frontend, this happens when a form field
-    called `logintype` is submitted with value `login`. The same
-    happens for the backend, but with a form field called `login_status`.
+    by a login request, see
+    `Login and logout requests <https://docs.typo3.org/permalink/t3coreapi:authentication-process-requests>`_.
 
     A :ref:`CSRF-like request token handling <authentication-request-token>`
     is in place to mitigate potential cross-site requests on actions with
@@ -111,6 +111,50 @@ corresponding JWT message, which contains the following payload:
 
 *   `identifier` reflects the actual session identifier
 *   `time` reflects the time of creating the cookie (RFC 3339 format)
+
+..  _authentication-process-requests:
+
+Login and logout requests
+-------------------------
+
+..  versionchanged:: 15.0
+    :changelog: feature-111399-1786492801
+
+    In the backend, TYPO3 ignores `login_status` in the query string. A link
+    with `login_status=logout` no longer logs out the user.
+
+..  versionchanged:: 15.0
+    :changelog: feature-111400-1786492802
+
+    In the frontend, TYPO3 ignores `logintype=login` in the query string.
+
+A request parameter starts the login or the logout. It is called
+`login_status` in the backend and `logintype` in the frontend:
+
+..  list-table::
+    :header-rows: 1
+
+    *   -   Action
+        -   Backend
+        -   Frontend
+    *   -   Login
+        -   `login_status=login` in the body of a `POST` request to the login
+            form
+        -   `logintype=login` in the body of a `POST` request to any page
+    *   -   Logout
+        -   `login_status=logout` in the body of a `POST` request to any
+            backend URL
+        -   `logintype=logout` in the body or in the query string of a request
+            to any page
+
+TYPO3 refuses the login if more than one backend user has the submitted
+username. In the frontend, this applies to the users in the storage pages that
+the login form allows.
+
+These rules do not apply if TYPO3 calls the authentication services, see
+`When TYPO3 calls the authentication services <https://docs.typo3.org/permalink/t3coreapi:authentication-service-usage>`_.
+TYPO3 then accepts both parameters in the query string as well, and on every
+URL.
 
 
 ..  index:: Authentication; Login data
@@ -203,6 +247,46 @@ authUserFE, authUserBE
     to learn more about the possibilities offered during authentication services
     initialization.
 
+
+..  _authentication-service-usage:
+
+When TYPO3 calls the authentication services
+============================================
+
+..  versionchanged:: 15.0
+    :changelog: feature-111399-1786492801
+
+    TYPO3 checks the session and the password of a backend user without the
+    authentication services, unless an extension or the configuration changes
+    the authentication.
+
+..  versionchanged:: 15.0
+    :changelog: feature-111400-1786492802
+
+    The same applies to frontend users.
+
+TYPO3 calls the authentication services in the backend and in the frontend if
+at least one of these conditions is met:
+
+*   An extension registers an authentication service, for example for LDAP or
+    single sign-on, and this service is available.
+*   The authentication service of the TYPO3 Core is disabled, or another class
+    replaces it, also with an
+    `XCLASS <https://docs.typo3.org/permalink/t3coreapi:xclasses>`_.
+*   An extension registers a `postUserLookUp` hook.
+*   :php:`$GLOBALS['TYPO3_CONF_VARS']['SVCONF']['auth']['setup']` contains an
+    `advanced option <https://docs.typo3.org/permalink/t3coreapi:authentication-advanced-options>`_.
+
+You do not need to change an extension that registers an authentication
+service.
+
+..  warning::
+    Without any of these conditions, the login does not call the authentication
+    methods of :php-short:`\TYPO3\CMS\Core\Authentication\BackendUserAuthentication`
+    and :php-short:`\TYPO3\CMS\Frontend\Authentication\FrontendUserAuthentication`,
+    such as :php:`start()` and :php:`checkAuthentication()`. An XCLASS that
+    adds a check to one of these methods then has no effect on the login.
+    Register an authentication service instead.
 
 ..  index:: Authentication; Service chain
 ..  _authentication-service-chain:
