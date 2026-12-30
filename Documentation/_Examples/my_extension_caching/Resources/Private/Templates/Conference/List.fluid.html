@@ -1,0 +1,15 @@
+<h1>Conferences</h1>
+
+<ul>
+  <f:for each="{conferences}" as="conference">
+    <li>
+      <f:link.action action="show" arguments="{conference: conference}">
+        {conference.title}
+      </f:link.action>
+      {conference.location.name}
+    </li>
+  </f:for>
+</ul>
+
+<f:link.action action="latest">Latest conferences</f:link.action>
+<f:link.action action="new">Add a conference</f:link.action>

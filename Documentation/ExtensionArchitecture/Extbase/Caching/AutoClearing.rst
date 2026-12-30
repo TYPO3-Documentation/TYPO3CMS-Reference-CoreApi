@@ -25,22 +25,30 @@ default behavior, and the write-side counterpart to the read-side
 How an Extbase repository write clears the cache
 ================================================
 
-Three repository operations trigger cache clearing: adding, updating and
-removing a record. Each :sql:`INSERT`, :sql:`UPDATE` and :sql:`DELETE` that goes
+Three repository operations trigger cache clearing: adding, updating, and
+removing a record. Each :sql:`INSERT`, :sql:`UPDATE`, and :sql:`DELETE` that goes
 through the Extbase persistence layer registers the affected record — its table
 and :abbr:`UID (unique identifier, the primary key of a TYPO3 database record)` —
-for later clearing. At the **end of the request**, Extbase resolves the
-registered records to page UIDs and flushes the page cache for those pages.
+for clearing. As soon as Extbase has saved all changes, it flushes the caches of
+the registered records.
 
 Two details are worth knowing:
 
-*   Clearing happens **at the end of the request**, not the instant you call
-    :php:`add()` or :php:`update()`. Several writes in one request are collected
-    and their pages flushed together once.
+*   Clearing happens **when Extbase saves the changes**, not the instant you call
+    :php:`add()` or :php:`update()`. In a plugin, Extbase saves after the action.
+    A call of :php:`persistAll()` saves and clears at once, also in a console
+    command. Several writes are collected and their caches flushed together.
 
 *   Registration is driven by records, not relations. A write that only touches a
     relation (:abbr:`MM (many-to-many)`) table — with no record of its own —
     does not register a record for clearing.
+
+..  versionchanged:: 15.0
+    :changelog: important-111305-1793474510
+
+    Extbase flushes the caches at the end of every :php:`persistAll()`.
+    Previously, it flushed them after a plugin or module had been rendered, and
+    not at all in a console command.
 
 
 ..  _extbase-caching-autoclearing-pages:
@@ -48,7 +56,7 @@ Two details are worth knowing:
 Which pages an Extbase record change clears
 ===========================================
 
-For each changed record, Extbase clears three kinds of page:
+For each changed record, Extbase clears these pages:
 
 *   **Every page tagged with that record.** This is the primary mechanism and the
     reverse of :ref:`cache tags
@@ -59,6 +67,12 @@ For each changed record, Extbase clears three kinds of page:
     pages is therefore refreshed on all ten when it changes — without anyone
     configuring which pages those are. The storage page below is *not* how a list
     page gets cleared; the tag is.
+
+*   **Every page that lists the records of the storage page.** Extbase also
+    flushes the tags :sql:`<table>_pid_<pid>` and :sql:`<table>`. The first one is
+    on every page that uses :php:`findAll()` or a similar repository method, see
+    :ref:`cache tags <extbase-caching-cachetags-autotagging>`. This is how a
+    **new** conference gets into a cached list.
 
 *   **The record's storage page** — additionally, the page whose :sql:`pid` the
     record lives on is flushed (by its :sql:`pageId_<pid>` tag). This has no effect if
@@ -72,7 +86,8 @@ For each changed record, Extbase clears three kinds of page:
     *any* record on the storage page changes. Unlike the per-record tag above,
     this is a coarse, page-level rule the integrator maintains by hand — useful
     when a page depends on the storage folder as a whole rather than on one
-    record.
+    record. The commands `pages` and `all` are ignored for records that Extbase
+    saves.
 
 
 ..  _extbase-caching-autoclearing-lifetime:
@@ -93,12 +108,23 @@ narrowing the previous:
     that handles record and page lifetimes this fallback is one year; a separate
     24-hour fallback applies to the content-object rendering path. Treat these as
     innermost fallbacks, not as "the" default.
-#.  **Narrowed by record visibility.** The lifetime is then shortened to the next
-    :sql:`starttime` or :sql:`endtime` of the records on the page, so a page
-    expires no later than the moment its content becomes visible or hidden.
-#.  **Overridden by an event.** Finally, a listener on
+#.  **Narrowed by content elements.** The lifetime is then shortened to the next
+    :sql:`starttime` or :sql:`endtime` of the content elements on the page.
+#.  **Changed by an event.** A listener on
     :ref:`ModifyCacheLifetimeForPageEvent <ModifyCacheLifetimeForPageEvent>`
-    receives the resolved value and may replace it entirely.
+    receives this value and may replace it.
+#.  **Narrowed by cache tags.** Finally, each cache tag has a lifetime of its own,
+    and the shortest one wins, also over the value of the event. A conference that
+    ends in an hour limits the page to one hour.
+
+..  attention::
+
+    A conference whose :sql:`starttime` lies in the future is not part of the
+    query result yet, so it has no tag and does not shorten the lifetime. The
+    cached list does not show it until the list is flushed or expires. If editors
+    plan conferences this way, name the table and the storage folder in the
+    TypoScript option :ref:`config.cache <t3tsref:setup-config-cache>`. TYPO3
+    then also considers the start times in that folder.
 
 Because of this chain, do not rely on a hard-coded number for "how long a page is
 cached". If you need the real, effective value for a given page, verify it rather
@@ -110,8 +136,8 @@ than infer it:
 
 *   **Observe the resolved value.** A listener on
     :ref:`ModifyCacheLifetimeForPageEvent <ModifyCacheLifetimeForPageEvent>` is
-    handed the fully resolved lifetime for the page; logging it there reports
-    exactly what the system computed, after every source above has been applied.
+    handed the lifetime before the cache tags narrow it; logging it there reports
+    what the page, TypoScript, and the content elements allow.
 
 
 ..  _extbase-caching-autoclearing-setting:
@@ -127,8 +153,9 @@ Automatic clearing is controlled by
     :caption: EXT:my_extension/Configuration/Sets/Main/setup.typoscript
 
 The setting gates the *flush*, not the *registration*: repository writes always
-register their changed records, and the setting decides whether those registered
-pages are cleared at the end of the request.
+register their changed records, and the setting decides whether their caches are
+flushed. Code that runs without a request, such as a console command, always uses
+the default.
 
 This is a **global** TypoScript setting in :typoscript:`config.tx_extbase`. It
 applies to every repository write on the site for as long as it is set, and there
@@ -137,8 +164,7 @@ unlike :php:`\TYPO3\CMS\Core\DataHandling\DataHandler`, whose runtime behavior
 can be adjusted per instance. Setting it to `0` therefore means every
 repository write across the site stops refreshing the frontend, and clearing
 caches becomes your own responsibility through the
-:ref:`cache-clearing helper
-<extbase-caching-cachetags-clearing>`. Leave it at its
+:ref:`CacheFlusher <extbase-caching-cachetags-clearing>`. Leave it at its
 default unless a deliberate, site-wide cache strategy replaces it.
 
 
@@ -155,7 +181,7 @@ Extbase repository**. It does not cover:
     :php:`\TYPO3\CMS\Core\Database\Query\QueryBuilder` query bypass the Extbase
     persistence layer, register nothing, and clear no cache. After such a write
     you must clear the affected pages yourself with the
-    :ref:`cache-clearing helper <extbase-caching-cachetags-clearing>`.
+    :ref:`CacheFlusher <extbase-caching-cachetags-clearing>`.
 
 *   **Relation-only changes** — as noted above, a write that only touches an
     :abbr:`MM (many-to-many)` table registers no record.
@@ -166,16 +192,16 @@ Extbase repository**. It does not cover:
     is reached by this **if you register it into the** :php:`pages` **group and tag
     its entries** with the same :sql:`<table>_<uid>` value — which is exactly what
     you want for a cache that stores rendered output, so it is invalidated
-    together with the page cache. A custom cache left in the default :php:`all`
-    group is *not* in the pages group and is not touched, so you must invalidate
+    together with the page cache. A custom cache without the :php:`pages` group is
+    not touched, so you must invalidate
     it yourself. The two-level list cache from
     :ref:`the optimisation section <extbase-caching-noncacheable-optimise>` uses
     the pages group for precisely this reason.
 
 :php:`\TYPO3\CMS\Core\DataHandling\DataHandler` is a different case: it is not
 covered by *this* mechanism, but it clears caches on its own. A
-:ref:`DataHandler <data-handler>` write registers the changed record for
-page-cache clearing through its own routine and honors the same
+:ref:`DataHandler <data-handler>` write flushes the caches of the changed record
+with the same service and honors the same
 :ref:`TCEMAIN.clearCacheCmd <t3tsref:pagetcemain-clearcachecmd>` Page TSconfig —
 so records written through DataHandler do refresh the frontend, just not via the
 Extbase path described here.

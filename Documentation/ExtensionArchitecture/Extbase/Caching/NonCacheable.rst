@@ -51,14 +51,17 @@ Non-cacheable actions are declared in the fourth argument of
 same structure as the third (cacheable) argument: an array keyed by controller
 class name, with an array of action names as the value.
 
-..  literalinclude:: _snippets/_configurePlugin.php
-    :caption: EXT:my_extension/ext_localconf.php
+..  literalinclude:: /_Examples/my_extension_caching/ext_localconf.php
+    :caption: EXT:my_extension_caching/ext_localconf.php
+    :lines: 1-26
+    :emphasize-lines: 24-25
 
-Here :php:`list` and :php:`show` are cacheable, while :php:`create` — which
-persists a new conference and must not be served from cache — is listed again in
-the fourth argument to mark it non-cacheable. An action named in the fourth
-argument must also appear in the third; the fourth argument does not *add*
-actions, it only flags which of the registered actions are non-cacheable.
+Here :php:`list`, :php:`latest`, :php:`show`, and :php:`new` are cacheable, while
+:php:`create` — which persists a new conference and must not be served from
+cache — is listed again in the fourth argument to mark it non-cacheable. An
+action named in the fourth argument must also appear in the third; the fourth
+argument does not *add* actions, it only flags which of the registered actions
+are non-cacheable.
 
 ..  seealso::
 
@@ -85,7 +88,7 @@ cache has been read, so its output is never stored. This is the same mechanism
 TYPO3 uses for any dynamic content element.
 
 The caching state is therefore decided **per action**, not per plugin. A plugin
-that registers :php:`list`, :php:`show` and :php:`create` serves :php:`list` and
+that registers :php:`list`, :php:`show`, and :php:`create` serves :php:`list` and
 :php:`show` from the cache, while a request that resolves to :php:`create` is
 rendered uncached — the action the request resolves to is what decides. Actions
 that a listed action forwards to, or redirects into, are a separate step; it is
@@ -187,8 +190,9 @@ across visitors — that calls for a persistent cache of your own, invalidated w
 <extbase-caching-cachetags>`. Output that must differ per visitor
 and only needs to stay consistent *within* one render should die with the request
 — that is what the built-in runtime cache is for. The two examples below apply
-this test: the first uses a persistent cache throughout; the second combines both,
-a persistent layer for the stable part and a runtime layer for the volatile one.
+this test: the first keeps its output in persistent caches of its own; the second
+leaves the stable part to the page cache and uses the runtime cache for the
+volatile part.
 
 
 ..  _extbase-caching-noncacheable-optimise-persistent:
@@ -196,9 +200,10 @@ a persistent layer for the stable part and a runtime layer for the volatile one.
 Caching rendered HTML in your own persistent cache
 --------------------------------------------------
 
-Consider a conference list plugin with a filter form: a free-text search, a set
-of filters fed from the conference's own properties (categories, location, …),
-sorting options, and pagination. The form submits by **POST**.
+Consider a conference list plugin with a filter form: a free-text search and a
+sorting option, and in a real project also filters fed from the conference's own
+properties (categories, location, …) and pagination. The form submits by
+**POST**.
 
 This is the case that forces you off the page cache. TYPO3 builds the page cache
 identifier from the page arguments — the page ID, the page type, and the
@@ -214,16 +219,17 @@ list action must be non-cacheable, and caching its output becomes your job.
 Cache it on two layers:
 
 *   **The outer layer** is the whole rendered list. Its identifier is built from
-    every option that shapes the result — the search word, every active filter,
-    the sorting, and the pagination page. Hashing the whole normalized demand
-    object captures all of them at once. The first visitor with a given
-    combination waits for the list to render; the next visitor with the same
-    combination is served the stored HTML.
+    everything that shapes the result: every option of the form, the language of
+    the page, and the content element, because two plugins can show conferences
+    from different folders. Hashing the whole normalized demand object captures
+    all options of the form at once. The first visitor with a given combination
+    waits for the list to render; the next visitor with the same combination is
+    served the stored HTML.
 
-*   **The inner layer** caches each conference teaser separately under its own
-    :sql:`<table>_<uid>` identifier. When the outer list has to be rebuilt, the
-    teasers that did not change are reused from this layer instead of being
-    rendered again.
+*   **The inner layer** caches each conference teaser separately under an
+    identifier made of the table, the UID, and the language. When the outer list
+    has to be rebuilt, the teasers that did not change are reused from this layer
+    instead of being rendered again.
 
 Tie the two together with :ref:`cache tags
 <extbase-caching-cachetags>`: tag each
@@ -237,16 +243,26 @@ with no manual flush code. The next request rebuilds only what was dropped: the
 changed conference is rendered afresh, every other teaser still comes from the
 inner cache.
 
-..  literalinclude:: _snippets/_ConferenceListCache.php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceController.php
+..  literalinclude:: /_Examples/my_extension_caching/Classes/Controller/ConferenceSearchController.php
+    :caption: EXT:my_extension_caching/Classes/Controller/ConferenceSearchController.php
 
 Both caches here are ones you register yourself, because their entries must
-survive the request and be shared between visitors. Registering a custom cache
-is a caching-framework task, not an Extbase one — make sure to put them in
-the :php:`pages` group so record changes clear them along with the page cache.
-See :ref:`Quick start for integrators <caching-quickstart>` and
-:ref:`Cache registration <caching-developer-registration>` for the
-:php:`ext_localconf.php` configuration and the service names used above.
+survive the request and be shared between visitors. Put them in the :php:`pages`
+group so record changes clear them along with the page cache:
+
+..  literalinclude:: /_Examples/my_extension_caching/ext_localconf.php
+    :caption: EXT:my_extension_caching/ext_localconf.php
+    :start-after: // Both caches of the conference search
+
+The attribute :php:`#[Autowire]` in the controller only finds a cache that is
+defined as a service:
+
+..  literalinclude:: /_Examples/my_extension_caching/Configuration/Services.yaml
+    :caption: EXT:my_extension_caching/Configuration/Services.yaml
+    :emphasize-lines: 10-18
+
+See :ref:`Cache registration <caching-developer-registration>` for the other
+options of a cache, such as its backend.
 
 
 ..  _extbase-caching-noncacheable-optimise-lifetime:
@@ -267,18 +283,22 @@ contains means that when a conference **changes or is removed**, its
 :ref:`automatic cache clearing <extbase-caching-autoclearing>`. But a conference
 that is **added** carries no tag that any existing list entry was built with —
 the new record was not part of any cached list, so nothing references it and
-nothing is flushed. The filtered lists that should now include it keep serving
+nothing is flushed. The same is true for a conference that starts to match a
+filter after a change. The filtered lists that should now include it keep serving
 their old contents until they expire. The same blind spot applies to any change
 that bypasses Extbase's write path, and completely to data that lives outside
 TYPO3 altogether, so no write event ever fired.
-The only saving grace for this scenario is to include the page into the :ref:`TCEMAIN.clearCacheCmd <t3tsref:pagetcemain-clearcachecmd>`
-list, but this comes with the cost, that absolutely each change in the storage folder will invalidate
-absolutely all cache entries, which is usually expensive and therefor not wanted.
 
-The lifetime is what closes that gap, which is why it is worth choosing
-deliberately. We recommend not relying on the backend's default lifetime: if you
-omit the fourth argument of :php:`set()`, the entry inherits whatever the cache
-backend is configured with — a value the *integrator* chose for scenarios you may
+If new conferences have to appear at once, also tag each list entry with
+:sql:`<table>_pid_<pid>`, where `<pid>` is the UID of the storage folder. Extbase
+flushes this tag whenever a record of the table changes in that folder. The cost
+is that each change then flushes **all** lists of the folder. The teasers stay in
+the inner cache, so rebuilding a list needs one query and no teaser rendering.
+
+Without that tag, the lifetime is what closes the gap, which is why it is worth
+choosing deliberately. We recommend not relying on the backend's default
+lifetime: if you omit the fourth argument of :php:`set()`, the entry inherits
+whatever the cache backend is configured with — a value the *integrator* chose for scenarios you may
 know nothing about, and possibly unlimited. Passing an explicit lifetime, sized to
 how the data actually changes, keeps that decision in your hands:
 
@@ -290,7 +310,7 @@ how the data actually changes, keeps that decision in your hands:
 
 *   Each **teaser** can take a long lifetime — a year in the example — because it
     is flushed by its own tag the moment its conference changes, and if the
-    conference is removed it will simply never requested again.
+    conference is removed it will never be requested again.
     A stale cache entry does not hurt, so a long lifetime costs nothing here.
 
 The right values are a trade-off between freshness and load, and only you know the
@@ -300,64 +320,56 @@ purpose, rather than inherit one by leaving the argument out.
 
 ..  _extbase-caching-noncacheable-optimise-runtime:
 
-Mixing a persistent and a runtime cache in one non-cacheable action
--------------------------------------------------------------------
+Combining the page cache and the runtime cache in one detail view
+-----------------------------------------------------------------
 
-Now the harder case: a conference detail view that is fully cacheable — except for
-one section in the middle of the content, "conferences you might find
-interesting", that must be picked fresh for every visitor.
+Now a conference detail view that is the same for every visitor — except for a
+box "Conferences you might find interesting", which shows a different choice on
+every visit. The box appears twice, in the middle of the content and in the
+sidebar, and both have to show the same conferences.
 
-First, the reassuring part: **a detail view with no dynamic parts needs none of
-this.** If everything on the page is the same for every visitor, leave the action
-cacheable and let the page cache do its job — a GET record id with a valid cHash
-already gives each record its own page cache entry. Reach for the techniques below
-only when a genuinely per-visitor fragment is mixed into otherwise stable output.
+The detail action can stay cacheable. A record UID in a GET parameter with a
+valid cHash already gives each record its own page cache entry. Only the box has
+to be dynamic, so it becomes a plugin of its own with a non-cacheable action:
 
-It is tempting to keep the detail action cacheable and render just the strip as a
-:ref:`USER_INT <t3tsref:cobj-user-int>` island. **This does not work from inside
-the plugin's template.** A ViewHelper such as
-:ref:`f:cObject <t3viewhelper:typo3-fluid-cobject>` renders its target
-inline, at the moment the detail plugin is rendered — which is cache-generation
-time. Its output is baked into the plugin's cached HTML, exactly as if it had
-never been dynamic. TYPO3 only promotes a *top-level* content object to USER_INT;
-it cannot turn a fragment nested inside an already-cached plugin into a live
-island, and core ships no ViewHelper that suppresses caching for a wrapped block.
-Rendering the strip through a *separate* plugin would work — a separate content
-object can be USER_INT — but for the sake of this example the strip sits in the thick of the detail
-content, not at its edge, so a second content element the editor places elsewhere
-is not a realistic layout. The detail action therefore has to be non-cacheable,
-and, as in the list example, caching becomes your job.
+..  literalinclude:: /_Examples/my_extension_caching/ext_localconf.php
+    :caption: EXT:my_extension_caching/ext_localconf.php
+    :start-after: // Shows different conferences on every request:
+    :end-before: // Both caches of the conference search
 
-The trick is to rebuild, by hand, what the page cache does with its own USER_INT
-markers: cache the stable HTML **with a placeholder** where the dynamic strip
-belongs, and substitute the freshly rendered strip into that placeholder on every
-request. This uses both cache lifetimes at once:
+A TypoScript object makes this plugin available to templates. Editors do not
+place it on a page, so it needs no :php:`registerPlugin()`. It has no content
+element with a storage folder either, so the folder comes from a site setting:
 
-*   **The outer layer** is the whole detail view, including a fixed placeholder
-    marker (an HTML comment such as :html:`<!--###RECOMMENDATIONS###-->`) rendered by
-    the template where the strip should appear. This HTML is identical for every
-    visitor and changes only when the record changes, so it goes in a
-    **persistent** cache, tagged with the record's :sql:`<table>_<uid>` so a
-    change flushes exactly this entry. It is rendered once and reused across
-    visitors.
+..  literalinclude:: /_Examples/my_extension_caching/Configuration/Sets/Main/setup.typoscript
+    :caption: EXT:my_extension_caching/Configuration/Sets/Main/setup.typoscript
 
-*   **The inner layer** is the recommendations strip. It must differ per visitor
-    and per revisit, so it goes in the **runtime** cache: computed at most once
-    per request, consistent wherever the render refers to it, and gone when the
-    request ends.
+The template of the detail view renders the object with the
+:ref:`f:cObject <t3viewhelper:typo3-fluid-cobject>` ViewHelper, wherever the box
+belongs:
 
-The final step is a plain :php:`str_replace()` of the placeholder with the strip.
-The substituted result is passed straight to the response and is **never written
-back to the cache** — only the placeholder version is stored — so the marker
-survives in the cached copy and every request can splice again. String
-substitution is all core itself does here.
+..  literalinclude:: /_Examples/my_extension_caching/Resources/Private/Templates/Conference/Show.fluid.html
+    :caption: EXT:my_extension_caching/Resources/Private/Templates/Conference/Show.fluid.html
+    :emphasize-lines: 4,8
 
-..  literalinclude:: _snippets/_RecommendationsCache.php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceController.php
+Because the action of the box is non-cacheable, Extbase turns the box, and only
+the box, into a :ref:`USER_INT <t3tsref:cobj-user-int>` object. TYPO3 stores the
+page with a marker in its place and replaces the marker on every request. The
+detail action and its queries do not run again.
 
-The runtime cache is registered by TYPO3 out of the box; you inject it by its
-service name and use it immediately. The persistent detail cache is one you
-register yourself, exactly as in the list example.
+Each box is rendered on its own and would pick its own conferences. This is what
+the **runtime** cache is for: it lives for one request only. The first box stores
+its HTML there, and the second box reuses it. The next request starts with an
+empty runtime cache and picks again:
+
+..  literalinclude:: /_Examples/my_extension_caching/Classes/Controller/RecommendationController.php
+    :caption: EXT:my_extension_caching/Classes/Controller/RecommendationController.php
+    :emphasize-lines: 20-21,27,34
+
+TYPO3 registers the runtime cache and defines its service, so you inject it
+without any configuration. The runtime cache does not make the next request
+faster. If picking the conferences is expensive, also keep the data it needs in a
+persistent cache of your own, as in the list example.
 
 ..  seealso::
 
