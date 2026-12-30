@@ -2,7 +2,11 @@
 
 <ul>
   <f:for each="{paginator.paginatedItems}" as="conference">
-    <li>{conference.title}</li>
+    <li>
+      <f:link.action action="show" arguments="{conference: conference}">
+        {conference.title}
+      </f:link.action>
+    </li>
   </f:for>
 </ul>
 
@@ -13,3 +17,8 @@
     </f:link.action>
   </f:for>
 </nav>
+
+<f:link.action action="new">Add a conference</f:link.action>
+<f:link.action action="edit">
+  Add a conference and return to the list
+</f:link.action>
