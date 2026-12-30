@@ -17,6 +17,12 @@ once per flush, before anything is flushed. Its
 cache commands, cache tags, and cache groups. A listener can add or remove
 cache tags and cache groups.
 
+The plan stores the cache tags for each cache group. The methods
+:php:`addTag()`, :php:`removeTag()`, :php:`hasTag()`, and :php:`getTags()`
+take the group as an optional last argument. The default is `pages`. To flush
+a tag in all caches, use the group `all`:
+:php:`$event->plan->addTag('tx_myextension_feed', 'all')`.
+
 The event is also dispatched by :php:`CacheFlusher->resolve()`, which flushes
 nothing. A listener must only change the plan. Follow-up work belongs into a
 listener of

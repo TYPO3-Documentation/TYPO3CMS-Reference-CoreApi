@@ -139,6 +139,18 @@ are considered.
     vendor/bin/typo3 cache:flushtags pages_100,pages_200
     vendor/bin/typo3 cache:flushtags tx_news -g pages
 
+..  versionchanged:: 15.0
+    :changelog: feature-111263-1793181135
+
+    A cache group that does not exist no longer throws an exception. The
+    command reports it as an error and flushes the tags in the other groups.
+
+The command flushes the tags with the
+`CacheFlusher <https://docs.typo3.org/permalink/t3coreapi:caching-flush-caches>`_
+and dispatches its
+`events <https://docs.typo3.org/permalink/t3coreapi:caching-flush-caches-events>`_.
+If a cache group does not exist, the command exits with an error code.
+
 ..  seealso::
     :ref:`Frontend cache collector <typo3-request-attribute-frontend-cache-collector>`
 
