@@ -1,0 +1,17 @@
+"pages"
+,"uid","pid","title","is_siteroot","doktype","slug"
+,1,0,"Home",1,1,"/"
+,2,1,"Conferences",0,254,"/storage"
+,3,1,"Teaser",0,1,"/teaser"
+"tt_content"
+,"uid","pid","colPos","CType","pages"
+,1,1,0,"myextensionview_conferencelist","2"
+,2,3,0,"myextensionview_conferenceteaser","2"
+"tx_myextensionview_domain_model_conference"
+,"uid","pid","title","published","conference_date","speakers"
+,1,2,"TYPO3 Developer Days",1,1810382400,2
+,2,2,"TYPO3 Camp",0,1822305600,0
+"tx_myextensionview_domain_model_speaker"
+,"uid","pid","name","conference"
+,1,2,"Ada",1
+,2,2,"Grace",1

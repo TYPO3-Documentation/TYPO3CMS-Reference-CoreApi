@@ -35,8 +35,9 @@ Assigning variables to the Extbase view
 Use :php:`$this->view->assign()` to make a value available under the variable name in the
 template. :php:`assignMultiple()` assigns several values at once:
 
-..  literalinclude:: _snippets/_ConferenceControllerAssign.php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceController.php
+..  literalinclude:: /_Examples/my_extension_view/Classes/Controller/ConferenceController.php
+    :caption: EXT:my_extension_view/Classes/Controller/ConferenceController.php
+    :visible-lines: 28-42
 
 The name passed to :php:`assign()` becomes the variable name in the template, for example
 :html:`{conferences}`, :html:`{title}`, and :html:`{conference}` above.
@@ -62,8 +63,13 @@ the current site object or a global configuration value — implement a function
 :php:`initializeView()` and assign it once there instead of repeating the
 call in each action method:
 
-..  literalinclude:: _snippets/_ConferenceControllerInitializeView.php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceController.php
+..  literalinclude:: /_Examples/my_extension_view/Classes/Controller/ConferenceController.php
+    :caption: EXT:my_extension_view/Classes/Controller/ConferenceController.php
+    :visible-lines: 20-26
+
+The method :php:`getAll()` returns the site settings as a nested array. A
+template therefore reads the setting `myExtensionView.organizer` as
+:html:`{siteSettings.myExtensionView.organizer}`.
 
 If a variable is only needed in one or two actions, assign it directly inside
 those action methods — :php:`initializeView()` is not required.
@@ -106,19 +112,8 @@ result.
 :ref:`f:for <t3viewhelper:typo3fluid-fluid-for>` to
 iterate, or with an explicit numeric index:
 
-..  code-block:: html
-    :caption: EXT:my_extension/Resources/Private/Templates/Conference/List.fluid.html
-
-    <!-- Iterate over a QueryResult, ObjectStorage, or plain PHP array -->
-    <f:for each="{conferences}" as="conference">
-        <h2>{conference.title}</h2>
-    </f:for>
-
-    <!-- Access a specific index (zero-based) -->
-    <p>{conferences.0.title}</p>
-
-    <!-- Access a named key of an associative array -->
-    <p>{data.headline}</p>
+..  literalinclude:: /_Examples/my_extension_view/Resources/Private/Templates/Conference/Show.fluid.html
+    :caption: EXT:my_extension_view/Resources/Private/Templates/Conference/Show.fluid.html
 
 :php:`\TYPO3\CMS\Extbase\Persistence\ObjectStorage` implements the PHP
 `Traversable <https://www.php.net/manual/en/class.traversable.php>`_ interface,
@@ -135,7 +130,8 @@ Extbase finds a template file by searching through three configurable path lists
 Each list is a numerically keyed array; Fluid searches from the highest key
 downward and uses the first match it finds.
 
-**Default paths** are always appended at key `0` if not already present:
+The **default paths** of the extension are added to these lists unless they are
+configured explicitly. Fluid searches them last:
 
 *   :file:`EXT:my_extension/Resources/Private/Templates/`
 *   :file:`EXT:my_extension/Resources/Private/Layouts/`
@@ -158,16 +154,9 @@ uppercased — :php:`listAction()` → :file:`List.fluid.html`.
 explicit template path to :php:`$this->view->render()` overrides automatic
 resolution:
 
-..  code-block:: php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceController.php
-
-    public function listAction(): ResponseInterface
-    {
-        $this->view->assign('conferences', $this->conferenceRepository->findAll());
-        return $this->htmlResponse(
-            $this->view->render('Conference/CustomList')
-        );
-    }
+..  literalinclude:: /_Examples/my_extension_view/Classes/Controller/ConferenceController.php
+    :caption: EXT:my_extension_view/Classes/Controller/ConferenceController.php
+    :visible-lines: 44-50
 
 This bypasses the controller/action convention. Reserve it for rare
 situations where one action needs to render a different template, for example
@@ -186,15 +175,17 @@ plugin-specific path :typoscript:`plugin.tx_myextension_myplugin` to target one
 plugin, or :typoscript:`plugin.tx_myextension` (no plugin suffix) to set
 defaults for every plugin of the extension:
 
-..  literalinclude:: _viewRootPaths.typoscript
-    :caption: EXT:my_extension/Configuration/Sets/Main/setup.typoscript
+..  literalinclude:: /_Examples/my_extension_view/Configuration/Sets/Main/setup.typoscript
+    :caption: EXT:my_extension_view/Configuration/Sets/Main/setup.typoscript
 
-Fluid searches from the highest key downward, so the path at key
-`10` above takes precedence over a default at key `0`.
+This example gives the plugin `ConferenceTeaser` its own templates. The plugin
+`ConferenceList` of the same controller is not affected. Fluid searches from
+the highest key downward and searches the default paths last, so a template
+that is missing in the path at key `10` still comes from the default path.
 
 **Finding the TypoScript object path for a plugin:** open the TYPO3 backend,
 navigate to the site or page containing the plugin, and open
-:guilabel:`Site Management > TypoScript`. The Active TypoScript module shows the
+:guilabel:`Sites > TypoScript`. The Active TypoScript module shows the
 computed TypoScript tree including all registered plugin objects. See
 :ref:`How the plugin configuration is assembled
 <extbase-registration-frontend-plugin-configuration-assembly>`
@@ -227,11 +218,13 @@ third-party extension deliver JSON to a headless frontend, see
 :ref:`Letting an Extbase plugin answer with JSON templates
 <extbase-beyond-html-headless-extbase-plugins-format>`.
 
-**Key value is the only thing that matters:** TypoScript path arrays are
+**The key decides which path wins:** TypoScript path arrays are
 assembled from all active extensions and resolved by numeric key — the higher
-key wins. Load order between extensions does not affect this. Declare the
-third-party extension as a dependency in :file:`composer.json` to ensure it is
-installed, but not because load order influences template resolution:
+key wins, also when the lower key is set for a single plugin and the higher key
+for the whole extension. Load order only matters if two paths use the same key:
+the path that is loaded last then replaces the other one. Use a key of your own
+to avoid this. Declare the third-party extension as a dependency in
+:file:`composer.json` to ensure it is installed.
 
 ..  seealso::
 
@@ -252,27 +245,8 @@ declaration.
 
 Two equivalent syntaxes exist — tag style and inline style:
 
-..  code-block:: html
-    :caption: EXT:my_extension/Resources/Private/Templates/Conference/List.fluid.html
-
-    <!-- Tag style -->
-    <f:for each="{conferences}" as="conference">
-        <f:if condition="{conference.published}">
-            <h2>{conference.title}</h2>
-            <p><f:format.date format="d.m.Y">{conference.conferenceDate}</f:format.date></p>
-            <f:link.action action="show" arguments="{conference: conference}">
-                Details
-            </f:link.action>
-        </f:if>
-    </f:for>
-
-    <!-- Inline style (useful inside HTML attributes) -->
-    <a href="{f:uri.action(action: 'show', arguments: '{conference: conference}')}">
-        Details
-    </a>
-    <time datetime="{conference.conferenceDate -> f:format.date(format: 'Y-m-d')}">
-        {conference.conferenceDate -> f:format.date(format: 'd.m.Y')}
-    </time>
+..  literalinclude:: /_Examples/my_extension_view/Resources/Private/Templates/Conference/List.fluid.html
+    :caption: EXT:my_extension_view/Resources/Private/Templates/Conference/List.fluid.html
 
 Commonly used ViewHelpers (with links to their full reference) are:
 
@@ -292,7 +266,8 @@ Commonly used ViewHelpers (with links to their full reference) are:
 *   :ref:`f:form <t3viewhelper:typo3-fluid-form>`
     — build forms with automatic `__trustedProperties` token generation.
 *   :ref:`f:translate <t3viewhelper:typo3-fluid-translate>`
-    — render localized labels from :file:`locallang.xlf`.
+    — render localized labels, by default from
+    :file:`Resources/Private/Language/messages.xlf` of the extension.
 *   :ref:`f:debug <t3viewhelper:typo3-fluid-debug>`
     — dump a variable's type and value during development; remove before
     deploying to production. By default output is prepended to the page top;
