@@ -22,8 +22,8 @@ Where a new record is stored
 Extbase resolves the page for a new record in three steps, and stops at the
 first that supplies a value:
 
-#.  **The `pid` property of the object.** If the domain object exposes a
-    readable `pid` and it is set, that page is used. This overrides everything
+#.  **The `pid` property of the object.** If it is set, for example with
+    :php:`setPid()`, that page is used. This overrides everything
     else, so an object that carries a `pid` decides its own storage page.
 #.  **`newRecordStoragePid` for the object's class.** The TypoScript setting
     :ref:`persistence.classes.<FQCN>.newRecordStoragePid
@@ -51,15 +51,16 @@ Pinning the write target
 Wherever a repository reads from more than one page, set the write target
 explicitly rather than relying on list order:
 
-..  literalinclude:: _snippets/_newRecordStoragePid.typoscript
-    :caption: EXT:my_extension/Configuration/Sets/Main/setup.typoscript
+..  literalinclude:: /_Examples/my_extension_cross_site/Configuration/Sets/Main/setup.typoscript
+    :caption: EXT:my_extension_cross_site/Configuration/Sets/Main/setup.typoscript
 
-This keeps reading and writing independent: the plugin lists conferences from
-the shared folder and the local one, while new conferences are always created
-locally.
+This keeps reading and writing independent: repository methods such as
+:php:`findAll()` read from the shared folder and the local one, while new
+conferences are always created locally. The page UIDs come from
+:ref:`site settings <sitehandling-settings>` of the site that shows the plugin.
 
-Deciding the page in PHP instead means giving the model a `pid` property and
-setting it before persisting. That suits a target which varies per record —
+To decide the page in PHP instead, call :php:`setPid()` on the new object before
+you add it to the repository. That suits a target which varies per record —
 different for each site, or chosen by the visitor — where a single TypoScript
 value cannot express it.
 

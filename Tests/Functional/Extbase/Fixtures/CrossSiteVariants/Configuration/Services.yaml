@@ -1,0 +1,8 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  T3docs\ReferenceCoreApi\Tests\Functional\Extbase\Fixtures\CrossSiteVariants\Classes\:
+    resource: '../Classes/*'
