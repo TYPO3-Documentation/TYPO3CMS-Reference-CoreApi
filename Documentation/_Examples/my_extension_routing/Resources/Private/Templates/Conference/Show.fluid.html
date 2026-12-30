@@ -1,0 +1,11 @@
+<h1>{conference.title}</h1>
+
+<p>Share this conference: <a href="{shareUri}">{shareUri}</a></p>
+
+<f:link.action
+  action="list"
+  controller="Talk"
+  arguments="{conference: conference}"
+>
+  Talks
+</f:link.action>

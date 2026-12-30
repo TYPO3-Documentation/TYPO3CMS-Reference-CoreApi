@@ -32,8 +32,9 @@ The most common aspect for Extbase plugins, implemented by
 database record by its slug field to resolve a URL segment to a UID, and vice
 versa when generating a URL.
 
-..  literalinclude:: _snippets/_aspects-persisted-alias.yaml
-    :caption: EXT:my_extension/Configuration/Sets/Main/route-enhancers.yaml
+..  literalinclude:: /_Examples/my_extension_routing/Configuration/Sets/Main/route-enhancers.yaml
+    :caption: EXT:my_extension_routing/Configuration/Sets/Main/route-enhancers.yaml
+    :emphasize-lines: 24-27
 
 :yaml:`tableName`
     The database table that holds the records — typically the Extbase domain
@@ -41,18 +42,22 @@ versa when generating a URL.
 
 :yaml:`routeFieldName`
     The field whose value is used as the URL segment. This should be a TCA
-    :ref:`type slug <t3tca:columns-slug>` field so that values are guaranteed
-    to be unique and URL-safe. Using a plain title field is possible but risky:
-    special characters are not sanitized automatically, and duplicates cause
-    resolution failures.
+    :ref:`type slug <t3tca:columns-slug>` field with `eval` set to
+    `uniqueInSite`, so that the values are unique and URL-safe. Using a plain
+    title field is possible but risky: special characters are not sanitized
+    automatically, and if two records have the same title, TYPO3 only ever
+    finds one of them.
 
-:yaml:`routeValuePrefix`
-    Slug fields in TCA store values with a leading :samp:`/` (for example
-    :samp:`/typo3camp-2025`). Set :yaml:`routeValuePrefix: '/'` to strip that prefix
-    from the URL segment. Omit it for non-slug fields.
+:yaml:`routeValuePrefix` (optional)
+    Set :yaml:`routeValuePrefix: '/'` only if the values in the field start
+    with a :samp:`/`. This is the case for a slug field with the option
+    `prependSlash`. The mapper then removes the slash from the URL segment. By
+    default, the values of a slug field have no leading slash. If you set the
+    prefix for such a field, the mapper does not find any record, and every
+    detail URL leads to a 404 error.
 
 When TYPO3 receives :samp:`/conferences/typo3camp-2025`, the mapper looks up the
-record with :samp:`slug = '/typo3camp-2025'` in the table and passes its UID to
+record with :samp:`slug = 'typo3camp-2025'` in the table and passes its UID to
 the action as the :yaml:`conference` argument. When generating a URL for a
 conference with UID 42, it reads the slug field and inserts the value into the
 URL — no UID ever appears in the address bar.
@@ -69,23 +74,28 @@ field exists and adding one is not an option — for example when extending a
 third-party table.
 
 ..  code-block:: yaml
-    :caption: EXT:my_extension/Configuration/Sets/Main/route-enhancers.yaml
+    :caption: EXT:my_extension_routing/Configuration/Sets/Main/route-enhancers.yaml
 
     aspects:
       conference_slug:
         type: PersistedPatternMapper
-        tableName: tx_myextension_domain_model_conference
+        tableName: tx_myextensionrouting_domain_model_conference
         routeFieldPattern: '^(?P<title>.+)-(?P<uid>\d+)$'
         routeFieldResult: '{title}-{uid}'
 
 :yaml:`routeFieldPattern`
-    A regular expression with named capture groups that matches the stored
-    field value.
+    A regular expression that matches the URL segment. Each named capture group
+    has the name of a database field and matches the value of this field.
 
 :yaml:`routeFieldResult`
     The template for the URL segment, using the named groups from
     :yaml:`routeFieldPattern`. Appending the UID (:samp:`{title}-{uid}`) guarantees
     uniqueness even when titles are not unique.
+
+The mapper does not change the field values. The conference *TYPO3 Camp* with
+the UID 1 gets the URL segment :samp:`TYPO3%20Camp-1`. All fields have to match
+when TYPO3 resolves the URL, so the URL leads to a 404 error after an editor
+changes the title.
 
 The :php-short:`\TYPO3\CMS\Core\Routing\Aspect\PersistedAliasMapper` is preferred
 whenever a slug field is available — it is simpler and its output is cleaner.
@@ -108,8 +118,8 @@ a fixed set of values between their internal representation and a human-readable
 URL segment. Suitable for arguments that can only take a known list of values —
 status flags, type identifiers, named steps in a wizard.
 
-..  literalinclude:: _snippets/_aspects-static-value.yaml
-    :caption: EXT:my_extension/Configuration/Sets/Main/route-enhancers.yaml
+..  literalinclude:: /_Examples/my_extension_routing/Configuration/Sets/Status/route-enhancers.yaml
+    :caption: EXT:my_extension_routing/Configuration/Sets/Status/route-enhancers.yaml
 
 The :yaml:`map` keys are the URL segments; the values are what Extbase receives
 as the argument. A request to :samp:`/conferences/status/upcoming` passes `1`
@@ -119,25 +129,10 @@ to the action. A URL generated for status `3` produces
 Because the full set of valid values is known, TYPO3 treats the parameter as
 static and omits `cHash` from the generated URL.
 
-For multi-language sites, add a :yaml:`localeMap` to vary the URL segments per
-language without changing the internal values:
-
-..  code-block:: yaml
-    :caption: EXT:my_extension/Configuration/Sets/Main/route-enhancers.yaml
-
-    aspects:
-      status:
-        type: StaticValueMapper
-        map:
-          upcoming: 1
-          running: 2
-          past: 3
-        localeMap:
-          - locale: 'de_DE.*'
-            map:
-              bevorstehend: 1
-              laufend: 2
-              vergangen: 3
+For multi-language sites, the :yaml:`localeMap` varies the URL segments per
+language without changing the internal values. On a page in German, the example
+generates :samp:`/status/vergangen` for status `3`. The segment
+:samp:`/status/past` then leads to a 404 error.
 
 ..  seealso::
 
@@ -150,13 +145,14 @@ language without changing the internal values:
 ===================
 
 Implemented by :php:`\TYPO3\CMS\Core\Routing\Aspect\StaticRangeMapper`, this
-declares that a placeholder accepts an integer within a fixed range. The
-primary use case is pagination. Unlike a bare `\d+` requirement, a
+declares that a placeholder accepts a value within a fixed range, such as the
+numbers from 1 to 100 or the letters from a to z. The primary use case is
+pagination. Unlike a bare `\d+` requirement, a
 :php-short:`\TYPO3\CMS\Core\Routing\Aspect\StaticRangeMapper` marks the parameter
 as static, which eliminates `cHash` from paginated URLs.
 
 ..  code-block:: yaml
-    :caption: EXT:my_extension/Configuration/Sets/Main/route-enhancers.yaml
+    :caption: EXT:my_extension_routing/Configuration/Sets/Main/route-enhancers.yaml
 
     aspects:
       page:
@@ -188,22 +184,41 @@ Handling deleted or hidden records
 
 When a :php-short:`\TYPO3\CMS\Core\Routing\Aspect\PersistedAliasMapper` cannot
 resolve a slug — because the record has been deleted, hidden, or its slug
-changed — TYPO3 returns a 404 by default. The :yaml:`fallbackValue` property
-changes this behavior.
+changed — TYPO3 returns a 404 by default. For most sites, this is the right
+answer, because it tells search engines that the page no longer exists. The
+:yaml:`fallbackValue` property changes this behavior.
 
-..  literalinclude:: _snippets/_aspects-fallback.yaml
-    :caption: EXT:my_extension/Configuration/Sets/Main/route-enhancers.yaml
+..  literalinclude:: /_Examples/my_extension_routing/Configuration/Sets/Fallback/route-enhancers.yaml
+    :caption: EXT:my_extension_routing/Configuration/Sets/Fallback/route-enhancers.yaml
+    :emphasize-lines: 20-21
 
-:yaml:`fallbackValue: null` removes the argument from the route result entirely.
-The action receives :php:`null` for that argument instead of a 404. Declare the
-action parameter as nullable and handle it explicitly — for example by
-redirecting to the list with a flash message:
+With :yaml:`fallbackValue: null`, the action receives :php:`null` for that
+argument instead of a 404. Declare the action parameter as nullable and handle
+it explicitly — for example by redirecting to the list:
 
-..  literalinclude:: _snippets/_ConferenceController-fallback.php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceController.php
+..  literalinclude:: /_Examples/my_extension_routing/Classes/Controller/ConferenceController.php
+    :caption: EXT:my_extension_routing/Classes/Controller/ConferenceController.php
+    :visible-lines: 36-52
+    :emphasize-lines: 38-40
 
 A string :yaml:`fallbackValue` passes that string as the argument value instead,
-which lets you show a default record rather than an error page.
+such as the UID of a default record.
+
+..  warning::
+
+    With a :yaml:`fallbackValue`, the route accepts every path below the page:
+    :samp:`/conferences/any/other/path` leads to the action as well. If your
+    slugs contain no slashes, add the requirement
+    :yaml:`conference_slug: '[^/]+'` to the enhancer. Deeper paths then lead to
+    a 404 error again.
+
+    The route still accepts every single segment, so list it last. Even then,
+    a URL with a page number outside the configured range leads to the action
+    instead of a 404 error.
+
+    Always set :yaml:`limitToPages` for such an enhancer. Without it, the route
+    also applies to the home page, and unknown URLs of the whole site no longer
+    lead to a 404 error.
 
 ..  seealso::
 

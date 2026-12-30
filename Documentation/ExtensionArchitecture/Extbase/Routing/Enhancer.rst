@@ -35,16 +35,16 @@ keys in the enhancer configuration:
 
     tx_<lowercased_extension>_<lowercased_plugin>
 
-For :yaml:`extension: MyExtension` and :yaml:`plugin: Conferences` the namespace is
-:yaml:`tx_myextension_conferences`. You never write this by hand — the enhancer
-derives it from those two keys.
+For :yaml:`extension: MyExtensionRouting` and :yaml:`plugin: Conferences` the
+namespace is :yaml:`tx_myextensionrouting_conferences`. You never write this by
+hand — the enhancer derives it from those two keys.
 
-Alternatively, set :yaml:`namespace` directly if you need an exact string (for
-example, when the auto-derived name would be wrong for a multi-word extension
-key):
+Alternatively, set :yaml:`namespace` instead of these two keys. This is
+necessary if the TypoScript option :typoscript:`view.pluginNamespace` changes
+the namespace of the plugin, because the enhancer does not read this option:
 
 ..  literalinclude:: _extbaseEnhancerNamespace.yaml
-    :caption: EXT:my_extension/Configuration/Sets/Main/route-enhancers.yaml (excerpt)
+    :caption: EXT:my_extension_routing/Configuration/Sets/Main/route-enhancers.yaml (excerpt)
 
 The key directly under :yaml:`routeEnhancers` — :yaml:`ConferencesPlugin` here — is
 an arbitrary identifier you choose. It only has to be unique across all enhancers on
@@ -62,13 +62,13 @@ Enhancer configuration
 ======================
 
 A complete enhancer for a plugin with a list and a detail action, showing the
-recommended baseline. Only :yaml:`type`, :yaml:`extension`, :yaml:`plugin` and
+recommended baseline. Only :yaml:`type`, :yaml:`extension`, :yaml:`plugin`, and
 :yaml:`routes` are strictly required; :yaml:`limitToPages` is included here
 because you should always scope an enhancer to its pages (see below), and
 :yaml:`defaultController` is omitted as it is optional:
 
-..  literalinclude:: _snippets/_enhancer-minimal.yaml
-    :caption: EXT:my_extension/Configuration/Sets/Main/route-enhancers.yaml
+..  literalinclude:: /_Examples/my_extension_routing/Configuration/Sets/Main/route-enhancers.yaml
+    :caption: EXT:my_extension_routing/Configuration/Sets/Main/route-enhancers.yaml
 
 The key properties:
 
@@ -99,10 +99,11 @@ The key properties:
 
     A robust, UID-free approach is to register a custom value for the
     **Contains Plugin** page property (the :sql:`module` field) in
-    :file:`EXT:my_extension/Configuration/TCA/Overrides/pages.php`:
+    :file:`EXT:my_extension_routing/Configuration/TCA/Overrides/pages.php`:
 
-    ..  literalinclude:: _snippets/_pages.php
-        :caption: EXT:my_extension/Configuration/TCA/Overrides/pages.php
+    ..  literalinclude:: /_Examples/my_extension_routing/Configuration/TCA/Overrides/pages.php
+        :caption: EXT:my_extension_routing/Configuration/TCA/Overrides/pages.php
+        :visible-lines: 9-16
 
     Editors set this field on the plugin page in the backend, then the enhancer
     targets those pages without any hardcoded UIDs:
@@ -124,8 +125,9 @@ The key properties:
     `&&` inside a single string for AND logic.
 
 :yaml:`extension`
-    The extension name in UpperCamelCase, without vendor prefix and without
-    underscores (for example :yaml:`MyExtension`, not :yaml:`my_extension`).
+    The extension name in UpperCamelCase, without vendor prefix, such as
+    :yaml:`MyExtensionRouting`. The extension key :yaml:`my_extension_routing`
+    works as well.
 
 :yaml:`plugin`
     The plugin name as registered in :php:`\TYPO3\CMS\Extbase\Utility\ExtensionUtility::configurePlugin()`
@@ -157,12 +159,12 @@ The key properties:
     :yaml:`conference_slug` placeholder above to a database slug field:
 
     ..  code-block:: yaml
-        :caption: EXT:my_extension/Configuration/Sets/Main/route-enhancers.yaml
+        :caption: EXT:my_extension_routing/Configuration/Sets/Main/route-enhancers.yaml
 
         aspects:
           conference_slug:
             type: PersistedAliasMapper
-            tableName: tx_myextension_domain_model_conference
+            tableName: tx_myextensionrouting_domain_model_conference
             routeFieldName: slug
 
     See :ref:`Routing aspects <extbase-routing-aspects>`.
