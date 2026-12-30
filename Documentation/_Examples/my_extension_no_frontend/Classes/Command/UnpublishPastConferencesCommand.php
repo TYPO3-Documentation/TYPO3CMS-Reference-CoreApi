@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace MyVendor\MyExtension\Command;
+namespace MyVendor\MyExtensionNoFrontend\Command;
 
-use MyVendor\MyExtension\Domain\Repository\ConferenceRepository;
+use MyVendor\MyExtensionNoFrontend\Domain\Repository\ConferenceRepository;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
@@ -15,7 +15,7 @@ use TYPO3\CMS\Core\Domain\Repository\PageRepository;
 use TYPO3\CMS\Extbase\Persistence\PersistenceManagerInterface;
 
 #[AsCommand(
-  name: 'myextension:unpublishpast',
+  name: 'myextensionnofrontend:unpublishpast',
   description: 'Unpublish conferences that have taken place',
 )]
 class UnpublishPastConferencesCommand extends Command
@@ -64,7 +64,7 @@ class UnpublishPastConferencesCommand extends Command
       $this->conferenceRepository->update($conference);
       $count++;
     }
-    // No Extbase request ends here, so nothing else writes the changes
+    // No Extbase action runs here, so nothing else writes the changes
     $this->persistenceManager->persistAll();
 
     $output->writeln(sprintf('%d conferences unpublished.', $count));
