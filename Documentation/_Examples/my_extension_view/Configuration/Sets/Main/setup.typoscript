@@ -1,0 +1,5 @@
+plugin.tx_myextensionview_conferenceteaser.view {
+  templateRootPaths.10 = EXT:my_extension_view/Resources/Private/Teaser/Templates/
+  layoutRootPaths.10 = EXT:my_extension_view/Resources/Private/Teaser/Layouts/
+  partialRootPaths.10 = EXT:my_extension_view/Resources/Private/Teaser/Partials/
+}
