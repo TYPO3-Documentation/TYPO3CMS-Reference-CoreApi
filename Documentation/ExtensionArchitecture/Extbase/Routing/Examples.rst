@@ -9,7 +9,8 @@ Routing examples and common mistakes
 ====================================
 
 The following examples build on the concepts explained in the preceding pages.
-Each is a complete, working configuration you can adapt directly.
+Each is a complete, working configuration you can adapt directly. The extension
+`myvendor/my-extension-routing` contains each of them as a site set.
 
 ..  contents:: On this page
     :local:
@@ -32,8 +33,8 @@ see
 *   :samp:`/conferences/page-2` — list, page 2
 *   :samp:`/conferences/typo3camp-2025` — detail view
 
-..  literalinclude:: _snippets/_example-list-detail.yaml
-    :caption: EXT:my_extension/Configuration/Sets/Main/route-enhancers.yaml
+..  literalinclude:: /_Examples/my_extension_routing/Configuration/Sets/Main/route-enhancers.yaml
+    :caption: EXT:my_extension_routing/Configuration/Sets/Main/route-enhancers.yaml
 
 Key points:
 
@@ -46,11 +47,8 @@ Key points:
     for :yaml:`page`. A link without :yaml:`currentPage` generates
     :samp:`/conferences/` — see
     :ref:`Separate routes instead of defaults <extbase-routing-routes-defaults>`.
-*   :yaml:`fallbackValue: null` on the :yaml:`PersistedAliasMapper` means a
-    deleted or hidden conference returns :php:`null` to the action rather than a
-    404. The action must declare the argument nullable and handle it explicitly
-    — see
-    :ref:`Handling deleted or hidden records
+*   The URL of a deleted or hidden conference leads to a 404 error. To handle
+    it in the action instead, see :ref:`Handling deleted or hidden records
     <extbase-routing-aspects-fallback>`.
 *   Route order matters: pagination before detail, most specific before most
     general — see
@@ -67,21 +65,32 @@ needs its own enhancer entry — :yaml:`limitToPages` must point to the correct
 page for each, and links between them need :php:`setTargetPageUid()` or
 :html:`pageUid` in Fluid.
 
-..  literalinclude:: _snippets/_example-separate-pages.yaml
-    :caption: EXT:my_extension/Configuration/Sets/Main/route-enhancers.yaml
+**URLs produced:**
+
+*   :samp:`/conferences/` — list, first page
+*   :samp:`/conferences/page-2` — list, page 2
+*   :samp:`/conference/typo3camp-2025` — detail view on its own page
+
+..  literalinclude:: /_Examples/my_extension_routing/Configuration/Sets/SeparatePages/route-enhancers.yaml
+    :caption: EXT:my_extension_routing/Configuration/Sets/SeparatePages/route-enhancers.yaml
 
 In the list template, link to the detail page explicitly:
 
-..  literalinclude:: _snippets/_example-list-link.fluid.html
-    :caption: EXT:my_extension/Resources/Private/Templates/Conference/List.fluid.html
+..  literalinclude:: /_Examples/my_extension_routing/Resources/Private/Templates/Conference/List.fluid.html
+    :caption: EXT:my_extension_routing/Resources/Private/Templates/Conference/List.fluid.html
+    :visible-lines: 1-16
+    :emphasize-lines: 10
 
-Store the detail page UID in TypoScript settings so it is configurable
-without touching PHP:
+Define the UID of the detail page as a setting of the site set, so that each
+site can choose its own page:
 
-..  code-block:: typoscript
-    :caption: EXT:my_extension/Configuration/Sets/Main/setup.typoscript
+..  literalinclude:: /_Examples/my_extension_routing/Configuration/Sets/SeparatePages/settings.definitions.yaml
+    :caption: EXT:my_extension_routing/Configuration/Sets/SeparatePages/settings.definitions.yaml
 
-    plugin.tx_myextension_conferences.settings.detailPageUid = 42
+TypoScript passes the setting to the plugin:
+
+..  literalinclude:: /_Examples/my_extension_routing/Configuration/Sets/SeparatePages/setup.typoscript
+    :caption: EXT:my_extension_routing/Configuration/Sets/SeparatePages/setup.typoscript
 
 
 ..  _extbase-routing-examples-multi-controller:
@@ -100,13 +109,19 @@ combination that needs a clean URL gets its own route entry.
 *   :samp:`/conferences/typo3camp-2025/talks` — talk list for that conference
 *   :samp:`/conferences/typo3camp-2025/talks/extbase-routing-demystified` — talk detail
 
-..  literalinclude:: _snippets/_example-multi-controller.yaml
-    :caption: EXT:my_extension/Configuration/Sets/Main/route-enhancers.yaml
+..  literalinclude:: /_Examples/my_extension_routing/Configuration/Sets/Talks/route-enhancers.yaml
+    :caption: EXT:my_extension_routing/Configuration/Sets/Talks/route-enhancers.yaml
 
 The :yaml:`{conference_slug}` placeholder appears in both the
 :yaml:`Conference::show` route and the :yaml:`Talk` routes. Each is a separate
 route entry with its own :yaml:`_controller` — the enhancer matches on the full
 path and controller/action combination, not on the placeholder name alone.
+
+List the longer routes first. A placeholder with an aspect also accepts
+slashes, so TYPO3 tests the route :yaml:`/{conference_slug}` for
+:samp:`typo3camp-2025/talks` as well. If :yaml:`conference_slug` had a
+:yaml:`fallbackValue` and this route came first, all URLs of the talks would
+lead to :yaml:`Conference::show`.
 
 
 ..  _extbase-routing-examples-date-filter:
@@ -119,18 +134,25 @@ Each combination of arguments has its own route entry, so the configuration
 needs no :yaml:`defaults`: a link with a year only fits :yaml:`/{year}`, a link
 with a year and a month fits :yaml:`/{year}/{month}`.
 
-The link has to pass the month in the format of the :yaml:`map`, such as `03`.
-For the value `3` the :yaml:`StaticValueMapper` finds no entry, and TYPO3
-appends the month as a query parameter instead.
+The link has to pass the month in the format of the :yaml:`map`, such as `3`.
+For the value `03` the :yaml:`StaticValueMapper` finds no entry, and TYPO3
+generates a URL with query parameters instead.
 
 **URLs produced:**
 
-*   :samp:`/conferences/2025/march` — conferences in March 2025
-*   :samp:`/conferences/2025/march/page-2` — paginated
-*   :samp:`/conferences/2025` — all conferences in 2025
+*   :samp:`/archive/2025` — all conferences in 2025
+*   :samp:`/archive/2025/page-2` — paginated
+*   :samp:`/archive/2025/march` — conferences in March 2025
+*   :samp:`/archive/2025/march/page-2` — paginated
 
-..  literalinclude:: _snippets/_example-date-archive.yaml
-    :caption: EXT:my_extension/Configuration/Sets/Main/route-enhancers.yaml
+..  literalinclude:: /_Examples/my_extension_routing/Configuration/Sets/Archive/route-enhancers.yaml
+    :caption: EXT:my_extension_routing/Configuration/Sets/Archive/route-enhancers.yaml
+
+The action declares the month as optional:
+
+..  literalinclude:: /_Examples/my_extension_routing/Classes/Controller/ArchiveController.php
+    :caption: EXT:my_extension_routing/Classes/Controller/ArchiveController.php
+    :visible-lines: 19-41
 
 ..  warning::
 
@@ -185,9 +207,16 @@ Common mistakes
 ===============
 
 **Plugin not placed on the target page**
-    The enhancer is configured, the URL looks right, but TYPO3 returns a 404.
-    Check that the plugin content element is actually present on the page
-    referenced in :yaml:`limitToPages`.
+    The enhancer is configured, the URL looks right, and the page opens, but
+    the record is missing on it. Check that the plugin content element is
+    actually present on the page referenced in :yaml:`limitToPages`.
+
+**Every detail URL returns a 404**
+    The links look right, but TYPO3 does not find the records. The
+    :yaml:`PersistedAliasMapper` has the option :yaml:`routeValuePrefix: '/'`,
+    but the values in the slug field do not start with a slash. Remove the
+    option — see
+    :ref:`PersistedAliasMapper <extbase-routing-aspects-persisted-alias>`.
 
 **setTargetPageUid() missing**
     Links from a list plugin point back to the list page instead of the detail
@@ -195,11 +224,12 @@ Common mistakes
     Fluid when list and detail are on separate pages.
 
 **Wrong route order**
-    A placeholder route without an aspect (:yaml:`/{slug}`) is listed before
-    a more specific route (:yaml:`/page-{page}`). The placeholder accepts every
-    value, so the specific route is never reached. Add an aspect, and list the
-    routes with a static segment first — see
-    :ref:`Route order and specificity <extbase-routing-routes-order>`.
+    A placeholder route (:yaml:`/{slug}`) without an aspect, or with a
+    :yaml:`fallbackValue`, is listed before a more specific route
+    (:yaml:`/page-{page}`). The placeholder accepts every value, so the
+    specific route is never reached. Add an aspect, and list the routes with a
+    static segment first — see :ref:`Route order and specificity
+    <extbase-routing-routes-order>`.
 
 **limitToPages missing**
     Without :yaml:`limitToPages`, TYPO3 evaluates the enhancer for every page
@@ -222,9 +252,9 @@ Common mistakes
 
 **Stale cache after config changes**
     Site configuration is cached. After any change to
-    :file:`EXT:my_extension/Configuration/Sets/Main/route-enhancers.yaml`
-    or :file:`config/sites/<site-identifier>/config.yaml`, clear all caches
-    via :guilabel:`Admin Tools > Maintenance`.
+    :file:`EXT:my_extension_routing/Configuration/Sets/Main/route-enhancers.yaml`
+    or :file:`config/sites/<site-identifier>/config.yaml`, clear all caches via
+    :guilabel:`Admin Tools > Maintenance`.
 
 
 ..  _extbase-routing-examples-troubleshooting:

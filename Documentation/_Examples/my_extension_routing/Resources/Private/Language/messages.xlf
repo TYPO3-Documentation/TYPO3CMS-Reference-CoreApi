@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+  <file source-language="en" datatype="plaintext" original="messages" product-name="my_extension_routing">
+    <header/>
+    <body>
+      <trans-unit id="plugin.conferences.title" resname="plugin.conferences.title">
+        <source>Conferences</source>
+      </trans-unit>
+      <trans-unit id="plugin.archive.title" resname="plugin.archive.title">
+        <source>Conference archive</source>
+      </trans-unit>
+      <trans-unit id="pages.module.conferences" resname="pages.module.conferences">
+        <source>Conferences</source>
+      </trans-unit>
+      <trans-unit id="pages.module.conference_detail" resname="pages.module.conference_detail">
+        <source>Conference detail page</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>
