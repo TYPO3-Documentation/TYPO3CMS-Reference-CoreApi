@@ -499,7 +499,7 @@ was created. The `ctrl` section of the TCA names these fields. A model
 property with the name of such a field receives its value, also without a
 definition of the field in `columns`:
 
-..  literalinclude:: _snippets/_ConferenceWithSystemFields.php
+..  literalinclude:: /_Examples/my_extension/Classes/Domain/Model/Conference.php
     :caption: EXT:my_extension/Classes/Domain/Model/Conference.php
 
 Extbase only reads the fields that the `ctrl` properties
@@ -517,7 +517,8 @@ write a changed property of such a field to the database:
     again to get the new values.
 
 If the TCA defines one of these fields in `columns`, Extbase reads and writes
-it like any other field.
+it like any other field. Only the `tstamp` field always gets the current time
+when Extbase saves the record.
 
 A model property with the name of one of these fields needs a single type.
 An untyped property, or one with a union or intersection type, throws an

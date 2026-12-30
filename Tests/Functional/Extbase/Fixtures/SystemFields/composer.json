@@ -1,0 +1,18 @@
+{
+  "name": "t3docs/system-fields",
+  "description": "Tables with and without definitions of the system fields",
+  "license": "GPL-2.0-or-later",
+  "type": "typo3-cms-extension",
+  "require": {
+    "typo3/cms-core": "*"
+  },
+  "extra": {
+    "typo3/cms": {
+      "extension-key": "system_fields",
+      "version": "1.0.0",
+      "Package": {
+        "providesPackages": {}
+      }
+    }
+  }
+}
