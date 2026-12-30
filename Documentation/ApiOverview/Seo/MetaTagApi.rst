@@ -53,6 +53,9 @@ Or remove all previously set meta tags of a specific manager:
 ..  literalinclude:: _MetaTagApi/_OgTitleRemoveAll.php
     :caption: EXT:my_extension/Classes/Controller/MyController.php
 
+With :composer:`typo3/cms-seo`, uncached plugins can also change the canonical
+URL with this API, see
+`Setting the canonical URL in an uncached plugin <https://docs.typo3.org/permalink/t3coreapi:canonicalapi-uncached-plugin>`_.
 
 ..  index:: MetaTag; Custom MetaTagManager
 ..  _metatagapi-create-your-own:
