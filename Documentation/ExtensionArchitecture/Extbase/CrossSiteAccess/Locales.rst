@@ -73,9 +73,12 @@ UID for the query:
 #.  Find the language of the *storage* site with the same locale.
 #.  Query with that language.
 
-..  literalinclude:: _snippets/_SharedStorageResolver.php
-    :caption: EXT:my_extension/Classes/Service/SharedStorageResolver.php
-    :emphasize-lines: 37, 40-42
+..  literalinclude:: /_Examples/my_extension_cross_site/Classes/Service/SharedStorageResolver.php
+    :caption: EXT:my_extension_cross_site/Classes/Service/SharedStorageResolver.php
+    :emphasize-lines: 41, 43-47
+
+TYPO3 normalizes the locale, so `it_IT.UTF-8` in one site configuration matches
+`it-IT` in the other.
 
 :php:`getLanguages()` returns the languages of the storage site that are
 enabled for frontend output, which is the right set to match against for a
@@ -100,8 +103,10 @@ The matched language is turned into a language aspect with
 the same call the frontend uses. The aspect then carries the storage site's
 language UID *and* the storage site's translation behavior:
 
-..  literalinclude:: _snippets/_ConferenceListController.php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceListController.php
+..  literalinclude:: /_Examples/my_extension_cross_site/Classes/Controller/ConferenceController.php
+    :caption: EXT:my_extension_cross_site/Classes/Controller/ConferenceController.php
+    :visible-lines: 14-46
+    :emphasize-lines: 30-33,39-42
 
 ..  _extbase-cross-site-locales-no-match:
 
@@ -170,16 +175,18 @@ your needs. See :ref:`Setting a language aspect on a query
 What this means for relations
 -----------------------------
 
-Relations do not follow the aspect you set. Extbase configures relation queries
-itself and passes down **the language of the parent record**, not the language
-of the request.
+Relations follow the aspect you set. Extbase configures relation queries itself
+and passes down **the language aspect of the query that loaded the parent
+record**, not the language of the request.
 
 For cross-site reading this is the behavior you want, and it falls out for
-free: a conference resolved to the storage site's Italian record fetches its
-categories in that same language, without the extension arranging anything.
+free: a conference queried in the storage site's Italian fetches its location in
+that same language, without the extension arranging anything. This is also true
+for a conference that has no translation and falls back to the default language:
+if its location is translated, the location is shown in Italian.
 
-The consequence to be aware of is that a mismatch propagates. Resolve the
-parent record to the wrong language and its relations follow it there, which is
+The consequence to be aware of is that a mismatch propagates. Query the parent
+record in the wrong language and its relations follow it there, which is
 why the locale match belongs at the point where the parent query is built
 rather than being corrected afterwards.
 

@@ -1,20 +1,25 @@
 <?php
 
-namespace MyVendor\MyExtension\Domain\Repository;
+declare(strict_types=1);
 
-use MyVendor\MyExtension\Domain\Model\Conference;
+namespace MyVendor\MyExtensionCrossSite\Domain\Repository;
+
+use MyVendor\MyExtensionCrossSite\Domain\Model\Conference;
 use TYPO3\CMS\Core\Context\LanguageAspect;
 use TYPO3\CMS\Extbase\Persistence\QueryResultInterface;
 use TYPO3\CMS\Extbase\Persistence\Repository;
 
+/**
+ * @extends Repository<Conference>
+ */
 class ConferenceRepository extends Repository
 {
   /**
    * Reads conferences from storage pages that need not belong to the current
    * site, in the language the caller resolved for those pages.
    *
-   * @param int[] $storagePageIds
-   * @return QueryResultInterface<Conference>
+   * @param array<int> $storagePageIds
+   * @return QueryResultInterface<int, Conference>
    */
   public function findAllInStorage(
     array $storagePageIds,

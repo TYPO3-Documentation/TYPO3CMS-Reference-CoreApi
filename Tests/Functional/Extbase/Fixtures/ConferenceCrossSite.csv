@@ -1,0 +1,29 @@
+"pages"
+,"uid","pid","title","slug","doktype","is_siteroot","sys_language_uid","l10n_parent"
+,1,0,"Main","/",1,1,0,0
+,2,1,"Shared conferences","/shared",254,0,0,0
+,3,1,"Locations","/locations",254,0,0,0
+,10,0,"Kraj","/",1,1,0,0
+,12,10,"Lokalne","/lokalne",254,0,0,0
+,13,10,"Variants","/variants",1,0,0,0
+,21,0,"Country","/",1,1,1,10
+,22,0,"Paese","/",1,1,2,10
+,23,0,"Land","/",1,1,3,10
+,31,10,"Variants","/variants",1,0,1,13
+,32,10,"Variants","/variants",1,0,2,13
+"tt_content"
+,"uid","pid","colPos","CType","sys_language_uid"
+,1,10,0,"myextensioncrosssite_conferencelist",-1
+,2,13,0,"crosssitevariants_variants",-1
+"tx_myextensioncrosssite_domain_model_location"
+,"uid","pid","name","sys_language_uid","l10n_parent"
+,1,3,"Hall",0,0
+,2,3,"Hala",1,1
+,3,3,"Sala",2,1
+"tx_myextensioncrosssite_domain_model_conference"
+,"uid","pid","title","location","sys_language_uid","l10n_parent"
+,1,2,"English camp",1,0,0
+,2,2,"Polski oboz",1,1,1
+,3,2,"Campo italiano",1,2,1
+,4,2,"Not translated",1,0,0
+,5,12,"Lokalna",0,0,0
