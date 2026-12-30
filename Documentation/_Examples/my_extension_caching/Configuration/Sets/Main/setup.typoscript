@@ -1,0 +1,6 @@
+lib.conferenceRecommendations = EXTBASEPLUGIN
+lib.conferenceRecommendations {
+  extensionName = MyExtensionCaching
+  pluginName = Recommendations
+  persistence.storagePid = {$myExtensionCaching.storagePid}
+}
