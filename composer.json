@@ -15,6 +15,7 @@
         "myvendor/my-extension-backend-module": "@dev",
         "myvendor/my-extension-beyond-html": "@dev",
         "myvendor/my-extension-dto": "@dev",
+        "myvendor/my-extension-no-frontend": "@dev",
         "myvendor/my-extension-queries": "@dev",
         "myvendor/my-extension-quickstart": "@dev",
         "myvendor/my-extension-routing": "@dev",

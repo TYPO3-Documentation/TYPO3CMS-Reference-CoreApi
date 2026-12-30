@@ -80,28 +80,30 @@ After the site is resolved, the request carries what Extbase is missing, and
 a middleware can pass it to the query itself. A middleware that answers a JSON
 endpoint with conferences could look like this:
 
-..  literalinclude:: _snippets/_ConferenceApiMiddleware.php
-    :caption: EXT:my_extension/Classes/Middleware/ConferenceApiMiddleware.php
-    :visible-lines: 17-57
+..  literalinclude:: /_Examples/my_extension_no_frontend/Classes/Middleware/ConferenceApiMiddleware.php
+    :caption: EXT:my_extension_no_frontend/Classes/Middleware/ConferenceApiMiddleware.php
+    :visible-lines: 17-61
 
-The middleware tests for the attributes rather than assuming them. A URL that
-belongs to no site has neither, and the middleware hands the request on.
+The middleware checks the type of the attributes rather than assuming them. For a
+URL that belongs to no site, the `site` attribute is a
+:php-short:`\TYPO3\CMS\Core\Site\Entity\NullSite` and the `language` attribute is
+not set, so the middleware hands the request on.
 
 The storage folder comes from a :ref:`site setting <sitehandling-settings>`.
 Each site can then name its own folder, and the middleware needs no
 TypoScript. The extension can define the setting in its site set:
 
-..  literalinclude:: _snippets/_settings.definitions.yaml
-    :caption: EXT:my_extension/Configuration/Sets/MyExtension/settings.definitions.yaml
+..  literalinclude:: /_Examples/my_extension_no_frontend/Configuration/Sets/Main/settings.definitions.yaml
+    :caption: EXT:my_extension_no_frontend/Configuration/Sets/Main/settings.definitions.yaml
 
 The language aspect is built from the `language` attribute, the same way the
 frontend builds it for the page, see :ref:`Setting the language explicitly
 <extbase-localisation-no-frontend-explicit>`. A repository method can take
 both as arguments:
 
-..  literalinclude:: _snippets/_ConferenceApiRepository.php
-    :caption: EXT:my_extension/Classes/Domain/Repository/ConferenceRepository.php
-    :visible-lines: 14-31
+..  literalinclude:: /_Examples/my_extension_no_frontend/Classes/Domain/Repository/ConferenceRepository.php
+    :caption: EXT:my_extension_no_frontend/Classes/Domain/Repository/ConferenceRepository.php
+    :visible-lines: 37-54
 
 It is recommended to pass the language aspect to the query settings like this
 rather than to change the language aspect of the global context. The context
@@ -143,8 +145,8 @@ constraints may run anywhere in the chain. An API endpoint can also run
 before `typo3/cms-frontend/page-resolver`, so that its route does not have to
 match a page:
 
-..  literalinclude:: _snippets/_RequestMiddlewares.php
-    :caption: EXT:my_extension/Configuration/RequestMiddlewares.php
+..  literalinclude:: /_Examples/my_extension_no_frontend/Configuration/RequestMiddlewares.php
+    :caption: EXT:my_extension_no_frontend/Configuration/RequestMiddlewares.php
 
 ..  warning::
 

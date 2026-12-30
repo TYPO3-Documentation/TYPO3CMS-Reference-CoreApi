@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-use MyVendor\MyExtension\Middleware\ConferenceApiMiddleware;
+use MyVendor\MyExtensionNoFrontend\Middleware\ConferenceApiMiddleware;
 
 return [
   'frontend' => [
-    'myvendor/my-extension/conference-api' => [
+    'myvendor/my-extension-no-frontend/conference-api' => [
       'target' => ConferenceApiMiddleware::class,
       'after' => [
         'typo3/cms-frontend/site',

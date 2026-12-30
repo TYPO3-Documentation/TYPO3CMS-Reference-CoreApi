@@ -1,0 +1,9 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  T3docs\ReferenceCoreApi\Tests\Functional\Extbase\Fixtures\MiddlewareProbe\Classes\:
+    resource: '../Classes/*'
+    exclude: '../Classes/RootRecord.php'

@@ -1,0 +1,18 @@
+{
+  "name": "t3docs/middleware-probe",
+  "description": "Reports what Extbase can use at several points of the frontend",
+  "license": "GPL-2.0-or-later",
+  "type": "typo3-cms-extension",
+  "require": {
+    "typo3/cms-core": "*"
+  },
+  "extra": {
+    "typo3/cms": {
+      "extension-key": "middleware_probe",
+      "version": "1.0.0",
+      "Package": {
+        "providesPackages": {}
+      }
+    }
+  }
+}
