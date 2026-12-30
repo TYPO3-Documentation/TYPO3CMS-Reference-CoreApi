@@ -1,0 +1,17 @@
+<h1>{conference.title}</h1>
+
+<!-- Follow a relation -->
+<p>Main speaker: {conference.mainSpeaker.name}</p>
+
+<!-- Iterate over a QueryResult, ObjectStorage, or plain PHP array -->
+<ul>
+  <f:for each="{speakers}" as="speaker">
+    <li>{speaker.name}</li>
+  </f:for>
+</ul>
+
+<!-- Access a specific index (zero-based) -->
+<p>First speaker: {speakers.0.name}</p>
+
+<!-- Access a named key of an associative array -->
+<footer>{siteSettings.myExtensionView.organizer}</footer>

@@ -14,4 +14,5 @@ parameters:
     - ../../Documentation/_Examples/my_extension_routing/Classes
     - ../../Documentation/_Examples/my_extension_upload/Classes
     - ../../Documentation/_Examples/my_extension_validation/Classes
+    - ../../Documentation/_Examples/my_extension_view/Classes
     - ../../Tests/Functional
