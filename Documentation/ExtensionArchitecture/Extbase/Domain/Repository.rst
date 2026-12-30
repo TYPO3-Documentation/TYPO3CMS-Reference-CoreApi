@@ -221,11 +221,14 @@ a signature.
 Ordering in Extbase relations
 -----------------------------
 
-The TCA :php:`ctrl` settings :php:`default_sortby` and :php:`sortby` are
-**not** applied to repository queries — Extbase does not read them for
-top-level queries. They do influence the order of child records within
-relations (via :php:`foreign_sortby` / :php:`foreign_default_sortby`), but
-for any direct repository query the sorting order is entirely your responsibility.
+Extbase does **not** apply the settings
+`sortby <https://docs.typo3.org/permalink/t3tca:confval-ctrl-sortby>`_ and
+`default_sortby <https://docs.typo3.org/permalink/t3tca:confval-ctrl-default-sortby>`_
+from the `ctrl` section of TCA to repository queries. Set the order of a
+repository query yourself.
+
+The two settings can only affect the order of child records in a relation. See
+`How Extbase sorts related objects <https://docs.typo3.org/permalink/t3coreapi:extbase-persistence-relations-loading-order>`_.
 
 
 ..  _extbase-domain-repository-custom-queries:
