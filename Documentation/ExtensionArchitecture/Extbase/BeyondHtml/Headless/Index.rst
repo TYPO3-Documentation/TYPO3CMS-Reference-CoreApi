@@ -82,7 +82,10 @@ chapter is about the first model, delivering every page as JSON.
 Building a headless TYPO3 site with Core features
 =================================================
 
-The pages of this chapter build the first model step by step:
+The pages of this chapter build the first model step by step. Their examples
+are part of one extension, `my_extension_headless`. It contains the page type
+and the JSON templates, which belong to a site package in a real project, and
+two Extbase plugins.
 
 :ref:`Delivering a TYPO3 page as JSON <extbase-beyond-html-headless-page-json>`
     A page type renders the page with a JSON template instead of the HTML

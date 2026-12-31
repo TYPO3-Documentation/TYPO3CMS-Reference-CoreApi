@@ -39,14 +39,14 @@ One Fluid partial for every TYPO3 content element
 The content area partial no longer writes the fields itself. It renders a
 partial for each content element:
 
-..  literalinclude:: _snippets/_ContentAreaElements.fluid.html
-    :caption: EXT:my_sitepackage/Resources/Private/Json/Partials/ContentArea.fluid.html
+..  literalinclude:: /_Examples/my_extension_headless/Resources/Private/Json/Partials/ContentArea.fluid.html
+    :caption: EXT:my_extension_headless/Resources/Private/Json/Partials/ContentArea.fluid.html
 
 The partial writes the fields every content element has, and the fields of
 its content type under `data`:
 
-..  literalinclude:: _snippets/_ContentElement.fluid.html
-    :caption: EXT:my_sitepackage/Resources/Private/Json/Partials/ContentElement.fluid.html
+..  literalinclude:: /_Examples/my_extension_headless/Resources/Private/Json/Partials/ContentElement.fluid.html
+    :caption: EXT:my_extension_headless/Resources/Private/Json/Partials/ContentElement.fluid.html
     :visible-lines: 1-8
 
 The fields of each content type come from a section of the same partial,
@@ -75,8 +75,8 @@ frontend can use. Its links are stored as references, such as
 the HTML page does, with the TypoScript :ref:`parseFunc <t3tsref:parsefunc>`
 `lib.parseFunc_RTE`:
 
-..  literalinclude:: _snippets/_ContentElement.fluid.html
-    :caption: EXT:my_sitepackage/Resources/Private/Json/Partials/ContentElement.fluid.html
+..  literalinclude:: /_Examples/my_extension_headless/Resources/Private/Json/Partials/ContentElement.fluid.html
+    :caption: EXT:my_extension_headless/Resources/Private/Json/Partials/ContentElement.fluid.html
     :visible-lines: 10-14
 
 The link references become URLs, absolute because the page type sets
@@ -107,8 +107,8 @@ A field of TCA type `file`, such as `assets` of the content type `textmedia`,
 returns a collection of file references. The section writes one entry per
 file:
 
-..  literalinclude:: _snippets/_ContentElement.fluid.html
-    :caption: EXT:my_sitepackage/Resources/Private/Json/Partials/ContentElement.fluid.html
+..  literalinclude:: /_Examples/my_extension_headless/Resources/Private/Json/Partials/ContentElement.fluid.html
+    :caption: EXT:my_extension_headless/Resources/Private/Json/Partials/ContentElement.fluid.html
     :visible-lines: 16-29
 
 The :ref:`f:uri.image <t3viewhelper:typo3-fluid-uri-image>` ViewHelper
@@ -132,8 +132,8 @@ content type `shortcut` shows other content elements, selected in its field
 `records`. Its section renders the content element partial again for each of
 them:
 
-..  literalinclude:: _snippets/_ContentElement.fluid.html
-    :caption: EXT:my_sitepackage/Resources/Private/Json/Partials/ContentElement.fluid.html
+..  literalinclude:: /_Examples/my_extension_headless/Resources/Private/Json/Partials/ContentElement.fluid.html
+    :caption: EXT:my_extension_headless/Resources/Private/Json/Partials/ContentElement.fluid.html
     :visible-lines: 31-39
 
 The referenced content elements appear in the JSON with all their fields,

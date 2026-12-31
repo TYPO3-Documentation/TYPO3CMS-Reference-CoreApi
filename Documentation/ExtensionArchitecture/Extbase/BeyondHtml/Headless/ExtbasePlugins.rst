@@ -42,14 +42,15 @@ The content element partial from :ref:`Delivering content elements as JSON
 plugin's content type. The section renders the plugin with the
 :ref:`f:cObject <t3viewhelper:typo3-fluid-cobject>` ViewHelper:
 
-..  literalinclude:: _snippets/_ContentElementPlugin.fluid.html
-    :caption: EXT:my_sitepackage/Resources/Private/Json/Partials/ContentElement.fluid.html (excerpt)
+..  literalinclude:: /_Examples/my_extension_headless/Resources/Private/Json/Partials/ContentElement.fluid.html
+    :caption: EXT:my_extension_headless/Resources/Private/Json/Partials/ContentElement.fluid.html
+    :visible-lines: 41-47
 
 :php:`ExtensionUtility::configurePlugin()` registers the TypoScript
-:typoscript:`tt_content.myextension_conferencelist` for the plugin's content
-type. It renders the content element with its frame HTML, and the plugin
-itself in :typoscript:`20`. The section renders only :typoscript:`20`, so
-the output is the plugin's and nothing else.
+:typoscript:`tt_content.myextensionheadless_conferencelist` for the content
+type of the plugin. It renders the content element with its frame HTML, and
+the plugin itself in :typoscript:`20`. The section renders only
+:typoscript:`20`, so the output is the plugin's and nothing else.
 
 :html:`data="{record}"` and :html:`table="tt_content"` render the plugin for
 the content element at hand. The plugin reads its configuration from that
@@ -73,16 +74,18 @@ an editor places it the same way on every page. The plugin needs the same
 actions for both: :php:`listAction()` and :php:`showAction()`, configured as
 usual:
 
-..  literalinclude:: _snippets/_ext_localconf.php
-    :caption: EXT:my_extension/ext_localconf.php
+..  literalinclude:: /_Examples/my_extension_headless/ext_localconf.php
+    :caption: EXT:my_extension_headless/ext_localconf.php
+    :visible-lines: 11-15
 
 What differs is the representation. In the JSON page type, the plugin renders
 its actions with JSON templates instead of HTML templates. A TypoScript
 condition sets the :confval:`format <extbase-configuration-typoscript-format>`
 of the plugin to `json` for that page type only:
 
-..  literalinclude:: _snippets/_setup_format.typoscript
-    :caption: EXT:my_sitepackage/Configuration/Sets/MySitepackage/setup.typoscript
+..  literalinclude:: /_Examples/my_extension_headless/Configuration/Sets/Main/setup.typoscript
+    :caption: EXT:my_extension_headless/Configuration/Sets/Main/setup.typoscript
+    :visible-lines: 31-33
 
 With the format `json`, Fluid looks for the template
 :file:`Conference/List.fluid.json` instead of :file:`Conference/List.fluid.html`.
@@ -90,11 +93,11 @@ The controller stays as it is. The JSON templates follow the same rules as
 the templates of the page, see :ref:`Writing JSON in a Fluid template
 <extbase-beyond-html-headless-page-json-fluid>`:
 
-..  literalinclude:: _snippets/_List.fluid.json
-    :caption: EXT:my_extension/Resources/Private/Templates/Conference/List.fluid.json
+..  literalinclude:: /_Examples/my_extension_headless/Resources/Private/Templates/Conference/List.fluid.json
+    :caption: EXT:my_extension_headless/Resources/Private/Templates/Conference/List.fluid.json
 
-..  literalinclude:: _snippets/_Show.fluid.json
-    :caption: EXT:my_extension/Resources/Private/Templates/Conference/Show.fluid.json
+..  literalinclude:: /_Examples/my_extension_headless/Resources/Private/Templates/Conference/Show.fluid.json
+    :caption: EXT:my_extension_headless/Resources/Private/Templates/Conference/Show.fluid.json
 
 The format applies to the plugin only within the condition, so the HTML pages
 keep rendering the HTML templates.
@@ -118,9 +121,14 @@ Letting an Extbase plugin answer with JsonView
 
 A plugin that exists only for the headless frontend can render its data with
 :ref:`JsonView <extbase-beyond-html-jsonview>` instead of templates. The action
-shapes the data as an array and returns :php:`jsonResponse()`, as the
-`seats example <https://docs.typo3.org/permalink/t3coreapi:extbase-beyond-html-ajax-action>`_
-does. The output is inserted into the page JSON in the same way.
+shapes the data as an array and returns :php:`jsonResponse()`:
+
+..  literalinclude:: /_Examples/my_extension_headless/Classes/Controller/ConferenceSeatsController.php
+    :caption: EXT:my_extension_headless/Classes/Controller/ConferenceSeatsController.php
+    :visible-lines: 18-37
+
+The content element partial gets a section for this plugin as well, and the
+output is inserted into the page JSON in the same way.
 
 Such a plugin sets the content type `application/json` itself. On an HTML
 page, that content type applies to the whole page, see
@@ -173,6 +181,10 @@ decorator and the
 `route enhancer of the plugin <https://docs.typo3.org/permalink/t3coreapi:extbase-routing>`_
 work together, so TYPO3 resolves the page, the plugin runs
 :php:`showAction()` for conference 12, and the page JSON contains its output.
+The site set configures both:
+
+..  literalinclude:: /_Examples/my_extension_headless/Configuration/Sets/Main/route-enhancers.yaml
+    :caption: EXT:my_extension_headless/Configuration/Sets/Main/route-enhancers.yaml
 
 
 ..  _extbase-beyond-html-headless-extbase-plugins-next:
