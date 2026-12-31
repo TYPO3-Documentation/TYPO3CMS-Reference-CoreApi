@@ -382,6 +382,20 @@ This variable can be set in one of the following files:
         *   :php:`$GLOBALS['TYPO3_CONF_VARS']['MAIL']['dsn'] = "smtp://user:pass@smtp.example.org:25"`
         *   :php:`$GLOBALS['TYPO3_CONF_VARS']['MAIL']['dsn'] = "sendmail://default"`
 
+    ..  _typo3ConfVars_mail_profiles:
+
+    ..  confval:: profiles
+        :name: globals-typo3-conf-vars-mail-profiles
+        :Path: $GLOBALS['TYPO3_CONF_VARS']['MAIL']['profiles']
+        :type: array
+        :default: []
+        :added: 15.0 feature-110337-1785920446
+
+        With mail profiles, TYPO3 can send emails through different mail
+        servers. The key is the name of the profile. The value is an array. It
+        has the same options as the global mail settings. See
+        `Mail profiles: send emails through different servers <https://docs.typo3.org/permalink/t3coreapi:mail-profiles>`_.
+
     ..  _typo3ConfVars_mail_defaultMailFromAddress:
 
     ..  confval:: defaultMailFromAddress
