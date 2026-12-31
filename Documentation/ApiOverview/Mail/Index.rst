@@ -426,7 +426,8 @@ If a profile spools to files, set a separate folder in
 `transport_spool_filepath`. If two profiles use the same folder, TYPO3 throws
 an exception. This also applies to the folder in the global mail settings.
 
-Run the command for each profile that spools to files:
+Without the option `--profile`, the command only sends the emails of the global
+spool. Run the command again for each profile that spools to files:
 
 ..  tabs::
 

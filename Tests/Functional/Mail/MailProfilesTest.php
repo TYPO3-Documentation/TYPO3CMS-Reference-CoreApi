@@ -203,7 +203,7 @@ final class MailProfilesTest extends FunctionalTestCase
   }
 
   #[Test]
-  public function commandSendsOnlyTheSpoolOfTheProfile(): void
+  public function commandSendsOnlyTheSelectedSpool(): void
   {
     [$global, $newsletter] = $this->useSpoolFolders('global', 'newsletter');
     $factory = $this->get(MailerFactory::class);
@@ -221,6 +221,12 @@ final class MailProfilesTest extends FunctionalTestCase
       $commandTester->execute(['--profile' => 'newsletter']),
     );
     self::assertSame([1, 0], $this->countEmails($global, $newsletter));
+
+    $factory->getMailer('newsletter')->send(clone $email);
+    self::assertSame([1, 1], $this->countEmails($global, $newsletter));
+
+    self::assertSame(Command::SUCCESS, $commandTester->execute([]));
+    self::assertSame([0, 1], $this->countEmails($global, $newsletter));
   }
 
   /**
