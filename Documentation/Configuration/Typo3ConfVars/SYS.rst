@@ -578,20 +578,22 @@ displayErrors
     :default: -1
     :Allowed values:
         `-1`
-            TYPO3 does not touch the PHP setting. If
-            :ref:`[SYS][devIPmask] <typo3confvars-sys-devipmask>` matches the users
-            IP address, the configured
-            :ref:`[SYS][debugExceptionHandler] <typo3confvars-sys-debugexceptionhandler>`
-            is used instead of the
-            :ref:`[SYS][productionExceptionHandler] <typo3confvars-sys-productionexceptionhandler>`
-            to handle exceptions.
+            The behavior depends on the IP address of the user.
+
+            If :ref:`[SYS][devIPmask] <typo3confvars-sys-devipmask>` matches
+            the IP address, TYPO3 sets :php:`display_errors=1` and uses the
+            configured
+            :ref:`[SYS][debugExceptionHandler] <typo3confvars-sys-debugexceptionhandler>`.
+
+            If it does not match, TYPO3 sets :php:`display_errors=0` and uses the configured
+            :ref:`[SYS][productionExceptionHandler] <typo3confvars-sys-productionexceptionhandler>`.
+            TYPO3 also sets
+            :ref:`[SYS][exceptionalErrors]<typo3confvars-sys-exceptionalerrors>`
+            to 0 (= no errors are turned into exceptions).
 
         `0`
             Live: Do not display a PHP error message. Sets :php:`display_errors=0`.
-            Overrides the value of
-            :ref:`[SYS][exceptionalErrors]<typo3confvars-sys-exceptionalerrors>`
-            and sets it to 0
-            (= no errors are turned into exceptions). The configured
+            The configured
             :ref:`[SYS][productionExceptionHandler]<typo3confvars-sys-productionexceptionhandler>`
             is used as the exception handler.
 
