@@ -11,7 +11,7 @@ pageJson {
 
   10 = PAGEVIEW
   10 {
-    paths.10 = EXT:my_sitepackage/Resources/Private/Json/
+    paths.10 = EXT:my_extension_headless/Resources/Private/Json/
 
     dataProcessing {
       10 = menu
@@ -27,3 +27,7 @@ pageJson {
     }
   }
 }
+
+[request.getPageArguments().getPageType() == 1762214410]
+  plugin.tx_myextensionheadless_conferencelist.format = json
+[end]

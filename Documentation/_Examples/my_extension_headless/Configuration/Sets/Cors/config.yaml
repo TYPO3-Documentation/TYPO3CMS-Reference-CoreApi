@@ -1,0 +1,4 @@
+name: myvendor/my-extension-headless-cors
+label: Pages as JSON for a frontend at another host
+dependencies:
+  - myvendor/my-extension-headless

@@ -3,7 +3,7 @@
     "main": [
       {
         "uid": 41,
-        "type": "myextension_conferencelist",
+        "type": "myextensionheadless_conferencelist",
         "header": "Upcoming conferences",
         "headerLink": "",
         "data": [

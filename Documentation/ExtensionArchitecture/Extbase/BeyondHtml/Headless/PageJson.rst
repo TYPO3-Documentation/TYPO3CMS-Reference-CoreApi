@@ -36,10 +36,11 @@ Adding a JSON page type for every TYPO3 page
 
 A second :typoscript:`PAGE` object with its own :typoscript:`typeNum` renders
 the JSON. It sits next to the :typoscript:`PAGE` object of the regular HTML
-page, in the site package's site set:
+page, in the site set of the example extension:
 
-..  literalinclude:: _snippets/_setup.typoscript
-    :caption: EXT:my_sitepackage/Configuration/Sets/MySitepackage/setup.typoscript
+..  literalinclude:: /_Examples/my_extension_headless/Configuration/Sets/Main/setup.typoscript
+    :caption: EXT:my_extension_headless/Configuration/Sets/Main/setup.typoscript
+    :visible-lines: 1-29
 
 :typoscript:`config` turns the page into a plain JSON response:
 
@@ -75,8 +76,9 @@ Giving the TYPO3 page JSON its own URL suffix
 A `PageType decorator <https://docs.typo3.org/permalink/t3coreapi:routing-pagetype-decorator>`_
 maps the page type to a suffix:
 
-..  literalinclude:: _snippets/_route-enhancers.yaml
-    :caption: EXT:my_sitepackage/Configuration/Sets/MySitepackage/route-enhancers.yaml
+..  literalinclude:: /_Examples/my_extension_headless/Configuration/Sets/Main/route-enhancers.yaml
+    :caption: EXT:my_extension_headless/Configuration/Sets/Main/route-enhancers.yaml
+    :visible-lines: 1, 14-18
 
 Every page is now available as JSON under its own URL with :file:`page.json`
 appended:
@@ -159,8 +161,8 @@ The JSON template of a TYPO3 page
 and its content areas. The template writes the values the frontend needs and
 leaves the lists to partials:
 
-..  literalinclude:: _snippets/_Default.fluid.html
-    :caption: EXT:my_sitepackage/Resources/Private/Json/Pages/Default.fluid.html
+..  literalinclude:: /_Examples/my_extension_headless/Resources/Private/Json/Pages/Default.fluid.html
+    :caption: EXT:my_extension_headless/Resources/Private/Json/Pages/Default.fluid.html
 
 :typoscript:`PAGEVIEW` chooses the template by the
 `page layout <https://docs.typo3.org/permalink/t3coreapi:be-layout>`_ of the
@@ -187,8 +189,8 @@ The menu partial writes one entry per page and renders itself again for the
 subpages. :typoscript:`levels = 2` in the TypoScript configuration limits the
 menu to two levels:
 
-..  literalinclude:: _snippets/_Menu.fluid.html
-    :caption: EXT:my_sitepackage/Resources/Private/Json/Partials/Menu.fluid.html
+..  literalinclude:: /_Examples/my_extension_headless/Resources/Private/Json/Partials/Menu.fluid.html
+    :caption: EXT:my_extension_headless/Resources/Private/Json/Partials/Menu.fluid.html
 
 `active` marks the pages on the path to the current page, `current` the
 current page itself. The frontend uses them to highlight the menu entries.
@@ -196,8 +198,8 @@ current page itself. The frontend uses them to highlight the menu entries.
 The language menu lists every language of the site, with the URL of the
 current page in that language:
 
-..  literalinclude:: _snippets/_LanguageMenu.fluid.html
-    :caption: EXT:my_sitepackage/Resources/Private/Json/Partials/LanguageMenu.fluid.html
+..  literalinclude:: /_Examples/my_extension_headless/Resources/Private/Json/Partials/LanguageMenu.fluid.html
+    :caption: EXT:my_extension_headless/Resources/Private/Json/Partials/LanguageMenu.fluid.html
 
 A language in which the page is not translated is marked as not `available`,
 and its `link` is empty. The frontend can then hide it or link the start page
@@ -220,7 +222,7 @@ as record objects. The template writes each content area of the layout under
 its identifier, so the frontend knows where to place its elements:
 
 ..  literalinclude:: _snippets/_ContentArea.fluid.html
-    :caption: EXT:my_sitepackage/Resources/Private/Json/Partials/ContentArea.fluid.html
+    :caption: EXT:my_extension_headless/Resources/Private/Json/Partials/ContentArea.fluid.html
 
 This partial writes only the uid, the content type, and the header of each
 content element. :ref:`Delivering content elements as JSON
