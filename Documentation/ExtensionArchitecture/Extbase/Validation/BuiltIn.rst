@@ -599,9 +599,12 @@ given validator, check its :php:`$supportedOptions` array in the source at
     :caption: Custom message via translation key
 
     #[Validate('NotEmpty', options: [
-        'nullMessage' => 'my_extension.messages:error.title.required',
+        'emptyMessage' => 'my_extension.messages:error.title.required',
     ])]
     protected string $title = '';
+
+If the value is an empty string, `emptyMessage` is used. `nullMessage` is only
+used if the value is :php:`null`.
 
 ..  code-block:: php
     :caption: Custom inline message (useful during development)
