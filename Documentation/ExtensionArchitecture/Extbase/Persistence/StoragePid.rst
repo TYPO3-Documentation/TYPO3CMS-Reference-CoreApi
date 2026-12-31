@@ -89,7 +89,8 @@ have no effect on the storage page. To let editors choose the storage page, use 
 :guilabel:`Startingpoint` field in the content element. If you do need to use the
 FlexForm value, use a
 `BeforeFlexFormConfigurationOverrideEvent <https://docs.typo3.org/permalink/t3coreapi:beforeflexformconfigurationoverrideevent>`_
-listener instead to get it from the FlexForm data.
+listener instead to get it from the FlexForm data. Accept only known values for
+security reasons.
 
 
 ..  _extbase-persistence-storagepid-backend:

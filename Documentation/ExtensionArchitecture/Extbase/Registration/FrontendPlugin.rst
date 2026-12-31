@@ -114,10 +114,16 @@ previous one:
     Extbase merges only :typoscript:`settings` and :typoscript:`view` from the
     FlexForm. It ignores :typoscript:`persistence` and the template paths
     :typoscript:`view.templateRootPaths`, :typoscript:`view.partialRootPaths`
-    and :typoscript:`view.layoutRootPaths`. Configure them in TypoScript. If you
-    still want to use the values from the FlexForm, use a
+    and :typoscript:`view.layoutRootPaths`. Configure them in TypoScript. If
+    editors still need to control these settings, use a
     `BeforeFlexFormConfigurationOverrideEvent <https://docs.typo3.org/permalink/t3coreapi:beforeflexformconfigurationoverrideevent>`_
-    listener to read the values from the FlexForm data and add them back.
+    listener. It can read the values from the FlexForm data and change the
+    configuration.
+
+    Editors can change the values in a FlexForm. For security reasons, the
+    listener must only accept known values, and it must never use a FlexForm
+    value as a template path. Instead, it can use the value to choose between
+    template paths that are defined in the listener.
 
 The resulting array has three top-level keys that Extbase uses:
 
