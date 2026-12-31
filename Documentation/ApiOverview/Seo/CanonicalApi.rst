@@ -18,37 +18,26 @@ cHash.
 
 ..  _canonicalapi-additionalparameters:
 
-Including specific arguments for the URL generation
-===================================================
+Parameters in the canonical URL
+===============================
 
-TYPO3 will building a URI of the current page and append query strings
-which are needed for the cHash calculation (vital arguments to uniquely identify
-the given content URI). This is especially important with for example detail pages of records. The query parameters are crucial to show the right content.
+The canonical URL only contains parameters that are part of the route. TYPO3
+leaves out all other query parameters, such as `?utm_source=newsletter`.
 
-It is possible to additionally include specific arguments.
-This is achieved by adding those arguments to the configuration:
+If a parameter changes the content of the page, configure a
+`route enhancer <https://docs.typo3.org/permalink/t3coreapi:routing-advanced-routing-configuration-enhancers>`_
+for it. For example, a detail page needs the parameter that selects the record.
 
-..  code-block:: php
-    :caption: EXT:my_sitepackage/ext_localconf.php
-
-    $GLOBALS['TYPO3_CONF_VARS']['FE']['additionalCanonicalizedUrlParameters'][] = 'example_argument_name';
-
-It is possible to include nested arguments:
+TYPO3 also leaves out a route parameter if it is listed in
+`excludedParameters <https://docs.typo3.org/permalink/t3coreapi:confval-typo3-conf-vars-fe-cachehash-excludedparameters>`_.
+To keep such a parameter in the canonical URL, add it to
+`additionalCanonicalizedUrlParameters <https://docs.typo3.org/permalink/t3coreapi:confval-typo3-conf-vars-fe-additionalcanonicalizedurlparameters>`_:
 
 ..  code-block:: php
     :caption: EXT:my_sitepackage/ext_localconf.php
 
-    $GLOBALS['TYPO3_CONF_VARS']['FE']['additionalCanonicalizedUrlParameters'][] = 'example_argument_name[second_level]';
-
-Non-vital arguments in general should be excluded from cHash and not be listed
-as `additionalCanonicalizedUrlParameters`. See the possible options in
-:ref:`Caching <caching>` regarding excluding arguments from cHash.
-
-The idea behind that is:
-
-   If a URL is worth caching (because it has different content) it is worth having a canonical as well.
-
-   — https://github.com/TYPO3-Documentation/TYPO3CMS-Reference-CoreApi/pull/1326#issuecomment-788741312
+    $GLOBALS['TYPO3_CONF_VARS']['FE']['additionalCanonicalizedUrlParameters'][]
+      = 'tx_myextension_list[filter]';
 
 ..  _canonicalapi-event-define-url:
 
