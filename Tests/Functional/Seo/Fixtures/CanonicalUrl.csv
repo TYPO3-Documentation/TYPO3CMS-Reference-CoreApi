@@ -1,0 +1,4 @@
+pages
+,uid,pid,title,doktype,slug,is_siteroot
+,1,0,Main site,1,/,1
+,2,1,Products,1,/products,0

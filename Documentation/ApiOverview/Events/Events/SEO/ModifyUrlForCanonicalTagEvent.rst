@@ -27,6 +27,15 @@ string.
     :php:`getCanonicalGenerationDisabledException()` method, which either
     returns the exception with the corresponding reason or :php:`null`.
 
+..  versionchanged:: 15.0
+    :changelog: feature-101388-1795073742
+
+    An uncached plugin can replace the URL that a listener has set, see
+    `Setting the canonical URL in an uncached plugin <https://docs.typo3.org/permalink/t3coreapi:canonicalapi-uncached-plugin>`_.
+
+TYPO3 dispatches the event while it generates the cached part of the page. If the
+page comes from the page cache, the event is not dispatched.
+
 ..  _modify-url-for-canonical-tag-event-example:
 
 Example: Change the host of the canonical URL

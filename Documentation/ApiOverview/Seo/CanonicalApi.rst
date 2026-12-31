@@ -50,6 +50,49 @@ The idea behind that is:
 
    — https://github.com/TYPO3-Documentation/TYPO3CMS-Reference-CoreApi/pull/1326#issuecomment-788741312
 
+..  _canonicalapi-uncached-plugin:
+
+Setting the canonical URL in an uncached plugin
+===============================================
+
+..  versionadded:: 15.0
+    :changelog: feature-101388-1795073742
+
+An uncached plugin can replace the canonical URL with the
+`MetaTag API <https://docs.typo3.org/permalink/t3coreapi:metatagapi>`_ and the
+property `canonical`. In this example, the page shows a list of products. If the
+URL contains a category, the plugin adds this category to the canonical URL:
+
+..  literalinclude:: /_Examples/my_extension/Classes/UserFunctions/ProductList.php
+    :caption: EXT:my_extension/Classes/UserFunctions/ProductList.php
+    :emphasize-lines: 31-33
+
+The plugin must be uncached, for example a `USER_INT` object or an Extbase
+action that is not cached:
+
+..  code-block:: typoscript
+    :caption: EXT:my_extension/Configuration/Sets/Main/setup.typoscript
+
+    page.10 = USER_INT
+    page.10.userFunc = MyVendor\MyExtension\UserFunctions\ProductList->render
+
+A page has only one canonical URL. The method :php:`addProperty()` therefore
+always replaces the previous one. To output no canonical tag, remove the
+property:
+
+..  code-block:: php
+
+    $this->metaTagManagerRegistry
+      ->getManagerForProperty('canonical')
+      ->removeProperty('canonical');
+
+..  note::
+    This does not work in a cached plugin. :composer:`typo3/cms-seo` generates
+    the canonical URL after the cached plugins and overwrites their value. Use
+    the
+    `event <https://docs.typo3.org/permalink/t3coreapi:canonicalapi-event-define-url>`_
+    instead.
+
 ..  _canonicalapi-event-define-url:
 
 Using an event to define the URL
