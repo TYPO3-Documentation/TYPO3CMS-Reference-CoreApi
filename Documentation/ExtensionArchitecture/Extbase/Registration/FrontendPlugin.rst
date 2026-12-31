@@ -102,26 +102,39 @@ How the plugin configuration is assembled
 =========================================
 
 When an Extbase frontend plugin handles a request, the framework assembles a
-single configuration array from three layers, each able to override the
-previous:
+configuration array from three layers of configuration, each overriding the
+previous one:
 
-1.  :typoscript:`plugin.tx_myextension` — extension-wide defaults, applied to
-    every plugin of this extension.
-2.  :typoscript:`plugin.tx_myextension_myplugin` — plugin-specific values,
-    override the extension-wide layer.
+1.  :typoscript:`plugin.tx_myextension` — values which are
+    applied to every plugin in the extension.
+2.  :typoscript:`plugin.tx_myextension_myplugin` — plugin-specific values which
+    override the extension-wide values.
 3.  FlexForm data — values the editor entered in the content element's plugin
     tab. These have the highest priority and override both TypoScript layers.
-    Only :typoscript:`settings`, :typoscript:`persistence`, and
-    :typoscript:`view` keys are merged from the FlexForm.
+    Extbase merges only :typoscript:`settings` and :typoscript:`view` from the
+    FlexForm. It ignores :typoscript:`persistence` and the template paths
+    :typoscript:`view.templateRootPaths`, :typoscript:`view.partialRootPaths`
+    and :typoscript:`view.layoutRootPaths`. Configure them in TypoScript. If
+    editors still need to control these settings, use a
+    `BeforeFlexFormConfigurationOverrideEvent <https://docs.typo3.org/permalink/t3coreapi:beforeflexformconfigurationoverrideevent>`_
+    listener. It can read the values from the FlexForm data and change the
+    configuration.
 
-The resulting array has three top-level keys that Extbase uses directly:
+    Editors can change the values in a FlexForm. For security reasons, the
+    listener must only accept known values, and it must never use a FlexForm
+    value as a template path. Instead, it can use the value to choose between
+    template paths that are defined in the listener.
 
-*   :typoscript:`settings` — arbitrary key/value pairs available as
-    :php:`$this->settings` in the controller and as :html:`{settings}` in
-    Fluid templates (auto-assigned by the framework for frontend plugins).
-*   :typoscript:`persistence` — controls record loading; the most relevant
-    sub-key is :typoscript:`storagePid`, which limits which page(s) the
-    repository queries.
+The resulting array has three top-level keys that Extbase uses:
+
+*   :typoscript:`settings` — key/value pairs available as
+    :php:`$this->settings` in the controller. Extbase also passes them to the
+    Fluid template as :html:`{settings}`, so you do not have to assign them.
+*   :typoscript:`persistence` — configures how Extbase loads and saves
+    records; the most relevant sub-key is :typoscript:`storagePid`, which
+    limits which page(s) the repository queries. Editors can set the storage
+    folder with the :guilabel:`Startingpoint` field of the content element,
+    if the plugin's form shows it.
 *   :typoscript:`view` — overrides template file resolution via
     :typoscript:`templateRootPaths`, :typoscript:`layoutRootPaths`, and
     :typoscript:`partialRootPaths`.
