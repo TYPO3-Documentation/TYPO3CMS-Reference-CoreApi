@@ -355,17 +355,6 @@ to exist. If they are missing, the system may not function correctly.
 
 To safely restore these folders, use one of the following methods:
 
-..  _typo3temp-regeneration-guide-command:
-
-Command line: install:fixfolderstructure
-----------------------------------------
-
-Run the following command to recreate missing directories:
-
-..  code-block:: bash
-
-    vendor/bin/typo3 install:fixfolderstructure
-
 ..  _typo3temp-regeneration-guide-gui:
 
 Module "Directory Status" in the "Environment" module
@@ -377,8 +366,30 @@ Module "Directory Status" in the "Environment" module
     This module has been moved from :guilabel:`Admin tools` to
     :guilabel:`Settings`.
 
-Alternatively, a system maintainer can go to :guilabel:`System > Environment > Directory Status`
-and recreate the missing folders with the necessary permissions.
+The :guilabel:`System > Environment > Directory Status` backend module lists
+missing folders and has a button that creates them with the necessary
+permissions. The module is part of the TYPO3 Core. Only system maintainers have
+access to it.
+
+..  _typo3temp-regeneration-guide-command:
+
+Command line: install:fixfolderstructure (TYPO3 Console)
+--------------------------------------------------------
+
+The TYPO3 Core does not have a command that only recreates these folders. If you
+need a command, for example in a deployment script, install the
+:composer:`helhum/typo3-console` package:
+
+..  code-block:: bash
+
+    composer require helhum/typo3-console
+
+The `install:fixfolderstructure` command in this package creates the same
+folders as the backend module:
+
+..  code-block:: bash
+
+    vendor/bin/typo3 install:fixfolderstructure
 
 ..  toctree::
     :titlesonly:

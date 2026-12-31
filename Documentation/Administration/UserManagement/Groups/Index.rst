@@ -55,9 +55,9 @@ possible to specify the groups:
 
         ..  code-block:: bash
 
-            vendor/typo3 setup:begroups:default --groups Both
-            vendor/typo3 setup:begroups:default --groups Editor
-            vendor/typo3 setup:begroups:default --groups "Advanced Editor"
+            vendor/bin/typo3 setup:begroups:default --groups Both
+            vendor/bin/typo3 setup:begroups:default --groups Editor
+            vendor/bin/typo3 setup:begroups:default --groups "Advanced Editor"
 
     ..  group-tab:: Classic mode installation (No Composer)
 
