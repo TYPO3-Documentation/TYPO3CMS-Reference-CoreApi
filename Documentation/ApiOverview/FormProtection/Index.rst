@@ -71,9 +71,21 @@ the form token is valid like this:
 
 To get the form protection, use
 :php-short:`\TYPO3\CMS\Core\FormProtection\FormProtectionFactory::createFromRequest()`.
-See :ref:`FormProtectionExample class<_csrf-examples>`  at the top of this page.
-It checks who is logged in and picks the right type: frontend, backend or
-Install Tool. If you know which type you need, you can name it yourself by using
+See :ref:`FormProtectionExample class <csrf-examples>` at the top of this page.
+The :php:`createFromRequest()` method checks the request and the logged-in users,
+and picks the first type that matches:
+
+#.  Install Tool, if the request is an Install Tool request.
+#.  Frontend, if it is a frontend request and a frontend user is logged in.
+#.  Backend, if a backend user is logged in.
+
+A frontend user and a backend user can be logged in at the same time. In this
+case, frontend requests use the frontend type and backend requests use the
+backend type. If only a backend user is logged in, frontend requests use the
+backend type too. If none of the types match, form protection is disabled and
+the token is just a :php:`dummyToken`.
+
+If you know which type you need, you can name it yourself by using
 :php-short:`\TYPO3\CMS\Core\FormProtection\FormProtectionFactory::createForType()`
 instead:
 
