@@ -173,6 +173,31 @@ Within a controller (we use here a non-Extbase controller as example):
 ..  literalinclude:: _BackendRouting/_MyRouteController.php
     :caption: EXT:my_extension/Classes/Controller/MyRouteController.php
 
+..  _backend-routing-page-context:
+
+Page context in a backend route
+===============================
+
+..  versionadded:: 15.0
+    :changelog: feature-93789-1794239825
+
+A route that works with a page can request the
+`page context <https://docs.typo3.org/permalink/t3coreapi:typo3-request-attribute-page-context>`_.
+Set the option `requestPageContext` to `true`, on the same level as `path` and
+`target`:
+
+..  literalinclude:: _BackendRouting/_RoutesPageContext.php
+    :caption: EXT:my_extension/Configuration/Backend/Routes.php
+    :emphasize-lines: 9
+
+The controller then reads the page from the request attribute `pageContext`.
+TYPO3 does not reject the request if the user may not see the page. Check
+this in the controller with the method :php:`isAccessible()` of the page
+context.
+
+A backend module that shows the page tree has the attribute without this
+option.
+
 ..  index:: Backend routing; Generating backend URLs
 
 ..  _generating-backend-urls:
