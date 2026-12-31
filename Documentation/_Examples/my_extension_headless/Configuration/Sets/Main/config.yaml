@@ -1,0 +1,4 @@
+name: myvendor/my-extension-headless
+label: Pages as JSON
+dependencies:
+  - typo3/fluid-styled-content
