@@ -496,11 +496,10 @@ additionalCanonicalizedUrlParameters
     :type: array
     :default: []
 
-    The given parameters will be included when calculating canonicalized URL.
-    See
-    :ref:`Including specific arguments for the URL generation
-    <canonicalapi-additionalparameters>`
-    for details.
+    Route parameters that stay in the canonical URL although they are listed in
+    `excludedParameters <https://docs.typo3.org/permalink/t3coreapi:confval-typo3-conf-vars-fe-cachehash-excludedparameters>`_.
+    The option has no effect on other query parameters. See
+    `Parameters in the canonical URL <https://docs.typo3.org/permalink/t3coreapi:canonicalapi-additionalparameters>`_.
 
 ..  _typo3confvars-fe-cachehash:
 
