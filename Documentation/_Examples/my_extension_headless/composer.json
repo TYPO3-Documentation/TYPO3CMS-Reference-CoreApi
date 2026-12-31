@@ -1,0 +1,27 @@
+{
+  "name": "myvendor/my-extension-headless",
+  "description": "Example extension of TYPO3 Explained: a headless site",
+  "license": "GPL-2.0-or-later",
+  "type": "typo3-cms-extension",
+  "require": {
+    "typo3/cms-core": "^14.3 || ^15.0",
+    "typo3/cms-extbase": "^14.3 || ^15.0",
+    "typo3/cms-fluid": "^14.3 || ^15.0",
+    "typo3/cms-fluid-styled-content": "^14.3 || ^15.0",
+    "typo3/cms-frontend": "^14.3 || ^15.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "MyVendor\\MyExtensionHeadless\\": "Classes/"
+    }
+  },
+  "extra": {
+    "typo3/cms": {
+      "extension-key": "my_extension_headless",
+      "version": "1.0.0",
+      "Package": {
+        "providesPackages": {}
+      }
+    }
+  }
+}

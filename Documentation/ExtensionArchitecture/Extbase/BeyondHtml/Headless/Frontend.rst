@@ -72,10 +72,11 @@ requests the JSON from another origin. Browsers block the response unless it
 allows that origin with the header `Access-Control-Allow-Origin`, a mechanism
 called :abbr:`CORS (Cross-Origin Resource Sharing)`, see
 `Cross-Origin Resource Sharing on MDN <https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS>`_.
-TYPO3 Core sends no such header. The JSON page type can send it:
+TYPO3 Core sends no such header. The JSON page type can send it. The example
+adds it in a site set of its own, which depends on the main set:
 
-..  literalinclude:: _snippets/_setup_cors.typoscript
-    :caption: EXT:my_sitepackage/Configuration/Sets/MySitepackage/setup.typoscript
+..  literalinclude:: /_Examples/my_extension_headless/Configuration/Sets/Cors/setup.typoscript
+    :caption: EXT:my_extension_headless/Configuration/Sets/Cors/setup.typoscript
 
 This header is enough for a plain `GET` request. A request with headers of
 its own makes the browser ask for permission first, with an `OPTIONS`

@@ -1,0 +1,24 @@
+"pages"
+,"uid","pid","title","description","is_siteroot","doktype","slug","sorting","sys_language_uid","l10n_parent","fe_group"
+,1,0,"Home","",1,1,"/",1,0,0,"0"
+,2,1,"Records","",0,254,"/records",1,0,0,"0"
+,3,1,"Conferences ""2027""","Upcoming conferences",0,1,"/conferences",2,0,0,"0"
+,4,3,"Europe","",0,1,"/conferences/europe",1,0,0,"0"
+,5,1,"Members","",0,1,"/members",3,0,0,"-2"
+,6,4,"Third level","",0,1,"/conferences/europe/third",1,0,0,"0"
+,7,1,"Seats","",0,1,"/seats",4,0,0,"0"
+,8,1,"Konferenzen","",0,1,"/konferenzen",2,1,3,"0"
+"tt_content"
+,"uid","pid","colPos","sorting","CType","header","header_link","bodytext","records","pages","sys_language_uid","l18n_parent"
+,1,3,0,1,"textmedia","Meet & greet","t3://page?uid=4","<p onclick=""alert(1)"">Read <a href=""t3://page?uid=3"">more</a></p><script>alert(1)</script>","","",0,0
+,2,3,0,2,"html","","","<b>Raw</b>","","",0,0
+,3,3,0,3,"shortcut","Teaser","","","tt_content_4","",0,0
+,4,2,0,1,"text","Referenced","","<p>Text</p>","","",0,0
+,5,3,0,4,"myextensionheadless_conferencelist","All","","","","2",0,0
+,6,7,0,1,"myextensionheadless_conferenceseats","Seats","","","","2",0,0
+,7,4,0,1,"myextensionheadless_conferencelist","None here","","","","1",0,0
+,8,3,0,1,"textmedia","Treffen","","<p>Mehr</p>","","",1,1
+"tx_myextensionheadless_domain_model_conference"
+,"uid","pid","title","description","seats_left"
+,12,2,"Conference ""Europe""","<b>Bold</b> & more",3
+,15,2,"Developer Days","",0

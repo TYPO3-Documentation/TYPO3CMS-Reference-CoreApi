@@ -1,0 +1,18 @@
+routeEnhancers:
+  ConferenceList:
+    type: Extbase
+    extension: MyExtensionHeadless
+    plugin: ConferenceList
+    routes:
+      - routePath: '/conference/{conference}'
+        _controller: 'Conference::show'
+    aspects:
+      conference:
+        type: PersistedAliasMapper
+        tableName: tx_myextensionheadless_domain_model_conference
+        routeFieldName: uid
+  PageTypeSuffix:
+    type: PageType
+    default: ''
+    map:
+      'page.json': 1762214410
