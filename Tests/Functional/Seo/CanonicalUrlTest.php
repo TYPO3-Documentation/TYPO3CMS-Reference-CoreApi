@@ -73,6 +73,12 @@ final class CanonicalUrlTest extends FunctionalTestCase
       [[$url], [$url]],
       [$this->canonicalUrls($url), $this->canonicalUrls($url)],
     );
+
+    // Without a category, the plugin does not change the canonical URL
+    self::assertSame(
+      [self::COMPLETE_LIST],
+      $this->canonicalUrls(self::COMPLETE_LIST),
+    );
   }
 
   #[Test]
