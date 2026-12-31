@@ -1,0 +1,19 @@
+<f:layout name="Module" />
+
+<f:section name="Content">
+  <h1>Conferences: {selectedLanguage.title}</h1>
+
+  <nav>
+    <f:for each="{languages}" as="language">
+      <f:link.action action="list" arguments="{languageId: language.languageId}">
+        {language.title}
+      </f:link.action>
+    </f:for>
+  </nav>
+
+  <ul class="conferences">
+    <f:for each="{conferences}" as="conference">
+      <li>{conference.title}: {conference.location.name}</li>
+    </f:for>
+  </ul>
+</f:section>

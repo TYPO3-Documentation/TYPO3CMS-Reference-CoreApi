@@ -34,7 +34,8 @@ and falls back to a default fallback state:
 
 **The Impact:** Your backend modules or CLI commands will behave as if they are
 executing against a site configured with `fallbackType: strict` in the default
-language. **Only default language records will be returned.**
+language. **Only records in the default language and records for all languages
+are returned.**
 
 While acceptable for simple tasks, this default behavior breaks features like
 CLI commands that send localized email alerts, generate localized reports, or
@@ -54,9 +55,9 @@ query the repository using that specific context. The command sends a reminder
 about upcoming conferences to all frontend users, in the language stored on
 their user record.
 
-..  literalinclude:: _snippets/_ConferenceReminderCommand.php
-    :caption: EXT:my_extension/Classes/Command/ConferenceReminderCommand.php
-    :emphasize-lines: 40-48, 53, 57-59, 61-62
+..  literalinclude:: /_Examples/my_extension_localization/Classes/Command/ConferenceReminderCommand.php
+    :caption: EXT:my_extension_localization/Classes/Command/ConferenceReminderCommand.php
+    :emphasize-lines: 49-58, 62, 66-68, 70-71
 
 A command has no configuration to take storage pages from, so every query
 would search page `0` alone. The command therefore names the storage folders
@@ -110,13 +111,17 @@ types.
 
 To match the exact translation behavior your visitors see on the live frontend,
 resolve the site language from the active page and generate the aspect using
-the factory. Then hand the aspect to :php:`findAllForLanguageAspect()` (see
+the factory. The page tree passes the selected page in the parameter `id`, and
+the backend stores the site of this page in the request attribute `site`. If no
+page is selected or the page is not part of a site, the attribute contains a
+:php-short:`\TYPO3\CMS\Core\Site\Entity\NullSite`, which only has a default
+language. Then hand the aspect to :php:`findAllForLanguageAspect()` (see
 :ref:`Setting a language aspect <extbase-localisation-query-settings-aspect>`)
 to add it to the query settings and execute the query.
 
-..  literalinclude:: _snippets/_ConferenceModuleController.php
-    :caption: EXT:my_extension/Classes/Controller/ConferenceModuleController.php
-    :emphasize-lines: 26-27, 30-32, 39
+..  literalinclude:: /_Examples/my_extension_localization/Classes/Controller/ConferenceModuleController.php
+    :caption: EXT:my_extension_localization/Classes/Controller/ConferenceModuleController.php
+    :emphasize-lines: 26-28, 31-33, 40
 
 Using :php:`LanguageAspectFactory::createFromSiteLanguage()` ensures your
 backend module's data listings stay perfectly synchronized with the frontend

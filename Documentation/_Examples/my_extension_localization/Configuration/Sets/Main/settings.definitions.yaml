@@ -1,0 +1,9 @@
+settings:
+  myExtensionLocalization.conferenceStoragePid:
+    label: 'Folder of the conferences'
+    type: page
+    default: 0
+  myExtensionLocalization.frontendUserStoragePid:
+    label: 'Folder of the frontend users'
+    type: page
+    default: 0
