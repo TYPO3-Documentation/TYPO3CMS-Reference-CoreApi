@@ -62,8 +62,10 @@ Show the configuration on the command line
 ..  versionadded:: 15.0
     :changelog: feature-111374-1793279548
 
-The command `lowlevel:inspect` shows the same data as the module. It needs no
-backend login. For example, show the TCA of the field `header`:
+The command
+`typo3 lowlevel:inspect <https://docs.typo3.org/permalink/t3coreapi:console-command-lowlevel-inspect>`_
+shows the same data as the module. It needs no backend login. For example, show
+the TCA of the field `header`:
 
 ..  tabs::
 

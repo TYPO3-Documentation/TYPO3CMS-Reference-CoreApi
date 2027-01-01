@@ -23,12 +23,12 @@ in the :ref:`configuration module <config-module>`.
 ..  versionchanged:: 15.0
     :changelog: feature-111374-1793279548
 
-    TYPO3 now also dispatches this event for the command `typo3 lowlevel:inspect`.
+    TYPO3 now also dispatches this event for the command
+    `typo3 lowlevel:inspect <https://docs.typo3.org/permalink/t3coreapi:console-command-lowlevel-inspect>`_.
 
 On the command line, there is no request and no backend user. Your listener
-must not depend on them. Otherwise, the
-`command <https://docs.typo3.org/permalink/t3coreapi:config-module-command-line>`_
-can show passwords that the module hides.
+must not depend on them. Otherwise, the command can show passwords that the
+module hides.
 
 ..  _modify-blinded-configuration-options-event-example:
 
