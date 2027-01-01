@@ -72,6 +72,31 @@ exception.
 ..  literalinclude:: _CodeSnippets/_TokenEncryptionService.php
     :caption: packages/my_extension/Classes/Service/TokenEncryptionService.php
 
+..  _encryption-shortcut-methods:
+
+Encrypt and decrypt a value with the shortcut methods
+=====================================================
+
+..  versionadded:: 14.3.13
+    :changelog: feature-108002-1762466108
+
+If you derive the key from the TYPO3 encryption key, you can use two shorter
+methods. They derive the key from the seed and work with the stored string:
+
+..  literalinclude:: /_Examples/my_extension/Classes/Service/ApiTokenService.php
+    :caption: EXT:my_extension/Classes/Service/ApiTokenService.php
+    :emphasize-lines: 19, 24
+
+Both methods have two optional arguments:
+
+*   :php:`$additionalData`: see
+    `Bind encrypted data to a context <https://docs.typo3.org/permalink/t3coreapi:encryption-additional-data>`_
+*   :php:`$subKeyId`: a number, to derive more than one key from the same seed
+
+Use the same seed and the same optional arguments to encrypt and to decrypt a
+value. Otherwise, :php:`decryptFromSerialized()` throws a
+:php-short:`\TYPO3\CMS\Core\Crypto\Cipher\CipherDecryptionFailedException`.
+
 ..  _encryption-additional-data:
 
 Bind encrypted data to a context with additional authenticated data
