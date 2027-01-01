@@ -23,7 +23,7 @@ in the :ref:`configuration module <config-module>`.
 ..  versionchanged:: 15.0
     :changelog: feature-111374-1793279548
 
-    TYPO3 now also dispatches this event for the command `lowlevel:inspect`.
+    TYPO3 now also dispatches this event for the command `typo3 lowlevel:inspect`.
 
 On the command line, there is no request and no backend user. Your listener
 must not depend on them. Otherwise, the
