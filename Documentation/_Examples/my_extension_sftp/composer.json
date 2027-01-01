@@ -1,0 +1,25 @@
+{
+  "name": "myvendor/my-extension-sftp",
+  "description": "Example extension of TYPO3 Explained: file storage driver for SFTP",
+  "license": "GPL-2.0-or-later",
+  "type": "typo3-cms-extension",
+  "require": {
+    "league/flysystem": "^3.36",
+    "league/flysystem-sftp-v3": "^3.36",
+    "typo3/cms-core": "^15.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "MyVendor\\MyExtensionSftp\\": "Classes/"
+    }
+  },
+  "extra": {
+    "typo3/cms": {
+      "extension-key": "my_extension_sftp",
+      "version": "1.0.0",
+      "Package": {
+        "providesPackages": {}
+      }
+    }
+  }
+}

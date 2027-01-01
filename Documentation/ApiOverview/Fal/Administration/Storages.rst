@@ -120,8 +120,9 @@ All options are optional.
         The short name of the
         `driver <https://docs.typo3.org/permalink/t3coreapi:fal-architecture-components-drivers>`_.
         The TYPO3 Core provides the driver `Local` for the local file system.
-        Extensions can register further drivers, for example for a cloud
-        service.
+        Extensions can
+        `register further drivers <https://docs.typo3.org/permalink/t3coreapi:fal-architecture-components-drivers-custom>`_,
+        for example for a cloud service.
 
     ..  confval:: default
         :name: fal-storage-default
