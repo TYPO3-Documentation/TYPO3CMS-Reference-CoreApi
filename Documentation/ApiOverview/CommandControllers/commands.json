@@ -1200,6 +1200,100 @@
             "hidden": false
         },
         {
+            "name": "backend:user:mfa:unlock",
+            "description": "Unlocks the locked MFA providers of a backend user.",
+            "usage": [
+                "backend:user:mfa:unlock <user>"
+            ],
+            "help": "Unlocks the locked MFA providers of a backend user.",
+            "definition": {
+                "arguments": {
+                    "user": {
+                        "name": "user",
+                        "is_required": true,
+                        "is_array": false,
+                        "description": "The uid, username or email address of the backend user",
+                        "default": null
+                    }
+                },
+                "options": {
+                    "help": {
+                        "name": "--help",
+                        "shortcut": "-h",
+                        "accept_value": false,
+                        "is_value_required": false,
+                        "is_multiple": false,
+                        "description": "Display help for the given command. When no command is given display help for the <info>list<\/info> command",
+                        "default": false
+                    },
+                    "silent": {
+                        "name": "--silent",
+                        "shortcut": "",
+                        "accept_value": false,
+                        "is_value_required": false,
+                        "is_multiple": false,
+                        "description": "Do not output any message",
+                        "default": false
+                    },
+                    "quiet": {
+                        "name": "--quiet",
+                        "shortcut": "-q",
+                        "accept_value": false,
+                        "is_value_required": false,
+                        "is_multiple": false,
+                        "description": "Only errors are displayed. All other output is suppressed",
+                        "default": false
+                    },
+                    "verbose": {
+                        "name": "--verbose",
+                        "shortcut": "-v|-vv|-vvv",
+                        "accept_value": false,
+                        "is_value_required": false,
+                        "is_multiple": false,
+                        "description": "Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug",
+                        "default": false
+                    },
+                    "version": {
+                        "name": "--version",
+                        "shortcut": "-V",
+                        "accept_value": false,
+                        "is_value_required": false,
+                        "is_multiple": false,
+                        "description": "Display this application version",
+                        "default": false
+                    },
+                    "ansi": {
+                        "name": "--ansi",
+                        "shortcut": "",
+                        "accept_value": false,
+                        "is_value_required": false,
+                        "is_multiple": false,
+                        "description": "Force (or disable --no-ansi) ANSI output",
+                        "default": null
+                    },
+                    "no-ansi": {
+                        "name": "--no-ansi",
+                        "shortcut": "",
+                        "accept_value": false,
+                        "is_value_required": false,
+                        "is_multiple": false,
+                        "description": "Negate the \"--ansi\" option",
+                        "default": null
+                    },
+                    "no-interaction": {
+                        "name": "--no-interaction",
+                        "shortcut": "-n",
+                        "accept_value": false,
+                        "is_value_required": false,
+                        "is_multiple": false,
+                        "description": "Do not ask any interactive question",
+                        "default": false
+                    }
+                }
+            },
+            "hidden": false
+        },
+        {
             "name": "cache:flush",
             "description": "Flush TYPO3 caches.",
             "usage": [
@@ -8242,7 +8336,8 @@
                 "backend:lock",
                 "backend:resetpassword",
                 "backend:unlock",
-                "backend:user:create"
+                "backend:user:create",
+                "backend:user:mfa:unlock"
             ]
         },
         {
@@ -8483,6 +8578,10 @@
         "backend:user:create": {
             "fqcn": "TYPO3\\CMS\\Backend\\Command\\CreateBackendUserCommand",
             "filename": "\/var\/www\/html\/.Build\/vendor\/typo3\/cms-backend\/Classes\/Command\/CreateBackendUserCommand.php"
+        },
+        "backend:user:mfa:unlock": {
+            "fqcn": "TYPO3\\CMS\\Backend\\Command\\UnlockBackendUserMfaCommand",
+            "filename": "\/var\/www\/html\/.Build\/vendor\/typo3\/cms-backend\/Classes\/Command\/UnlockBackendUserMfaCommand.php"
         },
         "cache:flush": {
             "fqcn": "TYPO3\\CMS\\Core\\Command\\CacheFlushCommand",
