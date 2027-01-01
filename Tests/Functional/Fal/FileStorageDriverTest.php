@@ -21,7 +21,7 @@ use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 final class FileStorageDriverTest extends FunctionalTestCase
 {
   private const STORAGES = __DIR__ . '/../../../Documentation/ApiOverview/Fal'
-    . '/Architecture/_file-storages-sftp.yaml';
+    . '/Architecture/_snippets/_file-storages-sftp.yaml';
 
   private const CONFIGURATION = [
     'host' => 'sftp.example.org',

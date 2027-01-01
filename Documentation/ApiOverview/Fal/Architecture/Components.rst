@@ -173,7 +173,7 @@ The following example connects an SFTP server:
     `file-storages.yaml <https://docs.typo3.org/permalink/t3coreapi:fal-administration-storages>`_.
     TYPO3 passes the values below `configuration` to your class:
 
-    ..  literalinclude:: _file-storages-sftp.yaml
+    ..  literalinclude:: _snippets/_file-storages-sftp.yaml
         :caption: config/system/file-storages.yaml
         :emphasize-lines: 9-14
 
