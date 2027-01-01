@@ -212,6 +212,49 @@ so that it is not locked anymore:
 4. Click "Manage multi-factor authentication"
 5. Click "Unlock"
 
+If you cannot use the backend, you can
+`unlock the providers on the command line <https://docs.typo3.org/permalink/t3coreapi:multi-factor-authentication-reset-command>`_.
+
+
+..  _multi-factor-authentication-reset-command:
+
+Unlocking a user's MFA providers on the command line
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+..  versionadded:: 15.0
+    :changelog: feature-109131-1792739915
+
+    The command `backend:user:mfa:unlock` was added.
+
+The command
+`typo3 backend:user:mfa:unlock <https://docs.typo3.org/permalink/t3coreapi:console-command-backend-user-mfa-unlock>`_
+unlocks all locked MFA providers of a backend user. Pass the UID, the username,
+or the email address of the user:
+
+..  tabs::
+
+    ..  group-tab:: Composer
+
+        ..  code-block:: bash
+
+            vendor/bin/typo3 backend:user:mfa:unlock 16
+            vendor/bin/typo3 backend:user:mfa:unlock editor
+            vendor/bin/typo3 backend:user:mfa:unlock jo@example.org
+
+    ..  group-tab:: Classic
+
+        ..  code-block:: bash
+
+            typo3/sysext/core/bin/typo3 backend:user:mfa:unlock 16
+            typo3/sysext/core/bin/typo3 backend:user:mfa:unlock editor
+            typo3/sysext/core/bin/typo3 backend:user:mfa:unlock jo@example.org
+
+If more than one user has the same email address, the command fails. Use the
+UID instead.
+
+Unlike deactivating MFA, the command keeps the configured providers. The user
+can log in with the same authenticator app as before.
+
 
 ..  _multi-factor-authentication-introduction-configuration:
 
