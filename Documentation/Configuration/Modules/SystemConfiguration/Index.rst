@@ -54,6 +54,39 @@ can be inspected using the module :guilabel:`System > Configuration`.
 
     This module is purely a browser. It does not let you change any settings.
 
+..  _config-module-command-line:
+
+Show the configuration on the command line
+==========================================
+
+..  versionadded:: 15.0
+    :changelog: feature-111374-1793279548
+
+The command `lowlevel:inspect` shows the same data as the module. It needs no
+backend login. For example, show the TCA of the field `header`:
+
+..  tabs::
+
+    ..  group-tab:: Composer-based installation
+
+        ..  code-block:: bash
+
+            vendor/bin/typo3 lowlevel:inspect tca tt_content columns header
+
+    ..  group-tab:: Classic mode installation (no Composer)
+
+        ..  code-block:: bash
+
+            typo3/sysext/core/bin/typo3 lowlevel:inspect \
+              tca tt_content columns header
+
+Without arguments, the command lists all available types of configuration.
+Options that are hidden in the module are also hidden on the command line.
+
+All arguments and options are described in the manual of
+:composer:`typo3/cms-lowlevel`, chapter
+`Inspecting the configuration <https://docs.typo3.org/permalink/typo3/cms-lowlevel:command-line-inspect>`_.
+
 ..  _config-module-extending:
 
 Extending the configuration module
