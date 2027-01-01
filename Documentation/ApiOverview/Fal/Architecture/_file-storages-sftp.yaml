@@ -1,0 +1,14 @@
+storages:
+  1:
+    name: fileadmin
+    default: true
+    configuration:
+      basePath: public/fileadmin/
+  2:
+    name: 'Files of the print shop'
+    driver: Sftp
+    configuration:
+      host: sftp.example.org
+      username: typo3
+      password: '%env(SFTP_PASSWORD)%'
+      root: /var/files/

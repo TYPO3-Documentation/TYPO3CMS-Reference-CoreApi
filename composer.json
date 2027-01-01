@@ -23,6 +23,7 @@
         "myvendor/my-extension-queries": "@dev",
         "myvendor/my-extension-quickstart": "@dev",
         "myvendor/my-extension-routing": "@dev",
+        "myvendor/my-extension-sftp": "@dev",
         "myvendor/my-extension-upload": "@dev",
         "myvendor/my-extension-validation": "@dev",
         "myvendor/my-extension-view": "@dev",

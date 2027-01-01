@@ -140,6 +140,63 @@ method of the driver API has the following method signature:
     public function copyFileWithinStorage(string $fileIdentifier, string $targetFolderIdentifier, string $fileName): string;
 
 
+..  _fal-architecture-components-drivers-custom:
+
+Connect another file system with a driver
+-----------------------------------------
+
+..  versionadded:: 15.0
+    :changelog: feature-106287-1792093589
+
+The TYPO3 Core accesses files through the PHP library
+`Flysystem <https://flysystem.thephpleague.com/>`__. Flysystem has adapters for
+many systems, for example Amazon S3, SFTP, and WebDAV. With such an adapter,
+you can store the files of a TYPO3 storage in another system.
+
+The following example connects an SFTP server:
+
+#.  Install the adapter with Composer:
+
+    ..  code-block:: bash
+
+        composer require league/flysystem-sftp-v3
+
+#.  Create a class that implements the
+    :php:`\TYPO3\CMS\Core\Resource\Driver\FilesystemAdapterFactoryInterface`.
+    Add the attribute :php:`#[AsFileStorageDriver]` with a name for your
+    driver:
+
+    ..  literalinclude:: /_Examples/my_extension_sftp/Classes/Resource/SftpFactory.php
+        :caption: EXT:my_extension_sftp/Classes/Resource/SftpFactory.php
+
+#.  Use the name of the driver in
+    `file-storages.yaml <https://docs.typo3.org/permalink/t3coreapi:fal-administration-storages>`_.
+    TYPO3 passes the values below `configuration` to your class:
+
+    ..  literalinclude:: _file-storages-sftp.yaml
+        :caption: config/system/file-storages.yaml
+        :emphasize-lines: 9-14
+
+The class is a service. If it needs other services, inject them into the
+constructor.
+
+..  _fal-architecture-components-drivers-custom-other:
+
+Other ways to register a driver
+-------------------------------
+
+If no Flysystem adapter fits, write your own driver. Extend the class
+:php:`\TYPO3\CMS\Core\Resource\Driver\AbstractFlysystemDriver` if possible.
+
+Add the attribute :php:`#[AsFileStorageDriver]` to one of these classes:
+
+*   The driver itself. TYPO3 creates it with the configuration of the storage
+    as the only argument.
+*   A factory that creates the driver. It implements the
+    :php:`\TYPO3\CMS\Core\Resource\Driver\FileStorageDriverFactoryInterface`.
+    Use a factory if your driver needs other services.
+
+
 ..  index:: File abstraction layer; File index
 ..  _fal-architecture-components-file-index:
 
