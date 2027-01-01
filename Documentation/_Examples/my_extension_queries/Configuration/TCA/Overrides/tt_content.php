@@ -12,3 +12,10 @@ ExtensionUtility::registerPlugin(
   'my_extension_queries.messages:plugin.conferencelist.title',
   'content-plugin',
 );
+
+ExtensionUtility::registerPlugin(
+  'MyExtensionQueries',
+  'Registration',
+  'my_extension_queries.messages:plugin.registration.title',
+  'content-plugin',
+);
