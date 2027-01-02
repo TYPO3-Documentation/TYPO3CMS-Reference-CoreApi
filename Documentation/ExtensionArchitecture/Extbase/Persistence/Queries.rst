@@ -422,13 +422,17 @@ When changes reach the database
 A query runs when you first use its result. Changes are written later: Extbase
 writes the pending changes automatically after the action of a plugin or a
 backend module has returned its response. It starts with the objects that you
-passed to :php:`add()`, :php:`update()`, or :php:`remove()`, and also writes
-the changes of their related objects. A loaded object that you change must go
-to :php:`update()`, or be related to an object that does. Otherwise, the change
-is lost. For an object passed to :php:`update()`, Extbase writes only the
-properties that changed.
+passed to one of these methods:
 
-This deferred flush is convenient, but has two consequences that are worth knowing.
+*   :php-short:`\TYPO3\CMS\Extbase\Persistence\Repository::add()`
+*   :php-short:`\TYPO3\CMS\Extbase\Persistence\Repository::update()`
+*   :php-short:`\TYPO3\CMS\Extbase\Persistence\Repository::remove()`
+
+Extbase also writes the changes of their related objects. A loaded object that
+you change must go to
+:php-short:`\TYPO3\CMS\Extbase\Persistence\Repository::update()`,
+or be related to an object that does. Otherwise, the change is lost. Extbase
+writes only the properties that changed.
 
 
 ..  _extbase-persistence-queries-persistall:
@@ -436,18 +440,57 @@ This deferred flush is convenient, but has two consequences that are worth knowi
 Forcing a write with `persistAll()`
 -----------------------------------
 
-One situation needs the flush to happen earlier than the end of the request.
-Call :php:`$this->persistenceManager->persistAll()` in it:
+Sometimes Extbase must write the changes while the action is still running. In
+this case, call
+:php-short:`\TYPO3\CMS\Extbase\Persistence\PersistenceManagerInterface::persistAll()`.
+For example, you need it in these situations:
 
 *   **When you need the new UID.** A freshly created object has no UID until it
     is persisted. Persist first, then read the UID.
+*   **When a query must include the changes.** A query reads from the database
+    and does not see pending changes. This applies to repository queries and to
+    DBAL queries, such as a sum or an average. Persist first, then run the
+    query.
 
-A redirect alone is no reason for :php:`persistAll()`: Extbase writes the
-changes also when the action returns a redirect.
+A redirect alone is no reason to call
+:php-short:`\TYPO3\CMS\Extbase\Persistence\PersistenceManagerInterface::persistAll()`.
+Extbase writes the changes also when the action returns a redirect.
 
 ..  literalinclude:: /_Examples/my_extension_queries/Classes/Controller/ConferenceController.php
     :caption: EXT:my_extension_queries/Classes/Controller/ConferenceController.php
     :visible-lines: 46-56
+
+
+..  _extbase-persistence-queries-exception:
+
+When an exception prevents the write
+------------------------------------
+
+If an exception leaves the action, Extbase skips the automatic write after this
+action. An exception that you catch inside the action has no such effect.
+
+For example, a participant registers for a conference, and the action sends a
+confirmation email. If the mail server does not answer,
+:php-short:`\TYPO3\CMS\Core\Mail\Mailer::send()`
+throws an exception. Without an earlier write, the registration is lost. Call
+:php-short:`\TYPO3\CMS\Extbase\Persistence\PersistenceManagerInterface::persistAll()`
+before you send the email:
+
+..  literalinclude:: /_Examples/my_extension_queries/Classes/Controller/RegistrationController.php
+    :caption: EXT:my_extension_queries/Classes/Controller/RegistrationController.php
+    :visible-lines: 28-42
+
+Extbase does not undo the earlier write. In this example, the participant is
+registered, but sees an error message. To prevent the error message, catch the
+exception in the action.
+
+:php-short:`\TYPO3\CMS\Extbase\Mvc\Controller\ActionController::throwStatus()`
+also throws an exception. If the changes must be saved, call
+:php-short:`\TYPO3\CMS\Extbase\Persistence\PersistenceManagerInterface::persistAll()`
+before you call this method.
+
+Do not use an exception to discard changes. If TYPO3 continues to render the
+page, another Extbase plugin on it can still write them.
 
 
 ..  _extbase-persistence-queries-isnew:
@@ -455,9 +498,11 @@ changes also when the action returns a redirect.
 Detecting an unpersisted object
 -------------------------------
 
-Before persistence, an object has no UID — :php:`getUid()` returns :php:`null`.
+Before persistence, an object has no UID:
+:php-short:`\TYPO3\CMS\Extbase\DomainObject\DomainObjectInterface::getUid()`
+returns :php:`null`.
 To check whether Extbase still considers an object to be new (not yet written), use
-:php:`\TYPO3\CMS\Extbase\Persistence\PersistenceManagerInterface::isNewObject()`:
+:php-short:`\TYPO3\CMS\Extbase\Persistence\PersistenceManagerInterface::isNewObject()`:
 
 ..  literalinclude:: /_Examples/my_extension_queries/Classes/Controller/ConferenceController.php
     :caption: EXT:my_extension_queries/Classes/Controller/ConferenceController.php

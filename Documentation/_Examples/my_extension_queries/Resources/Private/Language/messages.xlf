@@ -6,6 +6,9 @@
       <trans-unit id="plugin.conferencelist.title" resname="plugin.conferencelist.title">
         <source>Conference list</source>
       </trans-unit>
+      <trans-unit id="plugin.registration.title" resname="plugin.registration.title">
+        <source>Conference registration</source>
+      </trans-unit>
     </body>
   </file>
 </xliff>
