@@ -13,10 +13,10 @@ translate between the relational world of database tables and the
 object-oriented world of PHP classes — so you work with :php:`Conference` objects
 rather than raw database rows. `SQL <https://en.wikipedia.org/wiki/SQL>`_
 (:abbr:`SQL (Structured Query Language)`) is the language used to read from and
-write to relational databases; Extbase's persistence layer generates and executes
-it for you, covering the full lifecycle of your domain objects: loading records
-from the database, tracking changes you make to objects during a request, and
-writing inserts, updates, and deletes back when the request ends.
+write to relational databases. Extbase's persistence layer generates and
+executes it for you. It loads records from the database and tracks the changes
+that you make to objects. After the action, it writes inserts, updates, and
+deletes back to the database.
 
 ..  contents:: On this page
     :local:
@@ -169,21 +169,46 @@ in :ref:`Querying the database with Extbase <extbase-persistence-queries>`.
 Extbase object lifecycle
 ========================
 
-At the end of a request, the persistence manager writes the pending changes to
-the database. It writes only the objects that you passed to a repository
-method: :php:`add()` for a new object, :php:`update()` for a changed object
-and :php:`remove()` for an object to delete. A loaded object that you change
-without :php:`update()` is not saved. For an object passed to :php:`update()`,
-Extbase writes only the properties that changed.
+Extbase writes the pending changes to the database after the action of a plugin
+or a backend module has returned its response. It starts with the objects that
+you passed to a repository method:
 
-In most actions the automatic flush at the end of the request is sufficient.
-A redirect does not prevent it: :php:`$this->redirect()` returns a response
-with status 303, and Extbase writes the changes before this response goes to
-the browser. One case requires an earlier flush:
+*   :php-short:`\TYPO3\CMS\Extbase\Persistence\Repository::add()`
+    for a new object
+*   :php-short:`\TYPO3\CMS\Extbase\Persistence\Repository::update()`
+    for a changed object
+*   :php-short:`\TYPO3\CMS\Extbase\Persistence\Repository::remove()`
+    for an object to delete
+
+Extbase also writes the changes of their related objects. If you change a loaded
+object, pass it to
+:php-short:`\TYPO3\CMS\Extbase\Persistence\Repository::update()`.
+This is not necessary if the object is related to an object that you pass to
+this method. Otherwise, the change is lost. Extbase writes only the properties
+that changed.
+
+In most actions, this automatic write is sufficient. This is also true for a
+redirect.
+:php-short:`\TYPO3\CMS\Extbase\Mvc\Controller\ActionController::redirect()`
+returns a response with status 303. Extbase writes the changes before this
+response goes to the browser.
+
+If an exception leaves the action, Extbase skips this write. See
+:ref:`When an exception prevents the write
+<extbase-persistence-queries-exception>`.
+
+Some situations require an earlier write, for example:
 
 *   **When you need the new UID** — a freshly created object has no UID until
-    it is persisted. Call :php:`persistAll()` and then read
-    :php:`$object->getUid()`.
+    it is persisted. Call
+    :php-short:`\TYPO3\CMS\Extbase\Persistence\PersistenceManagerInterface::persistAll()`
+    and then read the UID with
+    :php-short:`\TYPO3\CMS\Extbase\DomainObject\DomainObjectInterface::getUid()`.
+*   **When a query must include the changes** — a query does not see pending
+    changes. Call
+    :php-short:`\TYPO3\CMS\Extbase\Persistence\PersistenceManagerInterface::persistAll()`
+    and then run the query. This applies to repository queries and to DBAL
+    queries, such as a sum or an average.
 
 ..  literalinclude:: _snippets/_ConferenceControllerPersistAll.php
     :caption: EXT:my_extension/Classes/Controller/ConferenceController.php
