@@ -9,13 +9,14 @@
 ..  versionadded:: 15.0
     :changelog: feature-103356-1794596531
 
-TYPO3 adds a version to the URL of a public file, for example a CSS file of an
-extension. When the version changes, browsers download the file again. By
-default, the version is the modification time of the file.
-
 Use the PSR-14 event
 :php:`\TYPO3\CMS\Core\SystemResource\Event\BeforeCacheBustingVersionIsAddedEvent`
-to replace this version. To leave out the version, set an empty string.
+to change the version that TYPO3 adds to the URL of a public file, for example
+a CSS file of an extension. To leave out the version, set an empty string.
+
+When the version in the URL changes, browsers download the file again. This is
+called cache busting. By default, the version is the modification time of the
+file.
 
 The event is not dispatched in these cases:
 
