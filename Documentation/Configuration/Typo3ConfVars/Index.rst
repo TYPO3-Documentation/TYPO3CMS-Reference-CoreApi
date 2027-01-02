@@ -212,9 +212,6 @@ BE
 DB
     :ref:`Database connection configuration <typo3confvars-db>`.
 
-EXT
-    :ref:`Extension installation options <typo3confvars-ext>`.
-
 EXTCONF
     Backend-related language pack configuration resides here.
 
