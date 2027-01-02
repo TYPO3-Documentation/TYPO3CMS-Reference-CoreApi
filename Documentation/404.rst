@@ -150,6 +150,36 @@ browser, and the link browser, every user still chooses whether to show them.
     `options.file_list.enableDisplayThumbnails <https://docs.typo3.org/permalink/t3tsref:useroptions-file-list-enabledisplaythumbnails>`_
     in user TSconfig.
 
+..  _typo3confvars-ext:
+..  _typo3confvars-ext-excludeforpackaging:
+..  _confval-menu-globals-typo3-conf-vars-ext:
+
+`EXT` setting `excludeForPackaging` moved
+-----------------------------------------
+
+The setting is now part of the extension configuration of the Extension Manager
+(:composer:`typo3/cms-extensionmanager`). It is a regular expression. Files and
+folders that match it are left out when you download an extension as a ZIP
+archive. The section `$GLOBALS['TYPO3_CONF_VARS']['EXT']` no longer exists.
+
+..  confval:: excludeForPackaging
+    :name: globals-typo3-conf-vars-excludeForPackaging
+    :Path: $GLOBALS['TYPO3_CONF_VARS']['EXT']['excludeForPackaging']
+    :type: list
+    :removed: 15.0 breaking-111471-1794910459
+
+    Change the setting in
+    :guilabel:`System > Settings > Extension Configuration`, below
+    `extensionmanager`. Its new path is
+    `$GLOBALS['TYPO3_CONF_VARS']['EXTENSIONS']['extensionmanager']['excludeForPackaging']`.
+
+    The upgrade moves a value in :file:`settings.php` to the new path. If you
+    set the value in :file:`additional.php`, change the path there yourself.
+
+    If your extension reads the setting, use the
+    `ExtensionConfiguration API <https://docs.typo3.org/permalink/t3coreapi:extension-options-api>`_
+    with the key `extensionmanager` and the path `excludeForPackaging`.
+
 ..  _typo3confvars-fe-addallowedpaths:
 
 `addAllowedPaths` removed
