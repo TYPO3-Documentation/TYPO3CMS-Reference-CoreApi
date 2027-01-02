@@ -28,7 +28,14 @@ final readonly class MyEventListener
       $processingRule->getProcessingMessages()->addError(
         GeneralUtility::makeInstance(
           Error::class,
-          GeneralUtility::makeInstance(TranslationService::class)->translate('validation.error.1556283177', null, 'EXT:form/Resources/Private/Language/locallang.xlf'),
+          GeneralUtility::makeInstance(TranslationService::class)->translate(
+            'validation.error.1556283177',
+            null,
+            'EXT:form/Resources/Private/Language/locallang.xlf',
+            null,
+            '',
+            $event->request,
+          ),
           1556283177,
         ),
       );
