@@ -286,6 +286,11 @@ Pass `null` as request only where there is no request, for example in a
 console command. Absolute URLs cannot be generated then. To leave out the
 cache buster, pass :php:`new UriGenerationOptions(cacheBusting: false)`.
 
+For a public file of an extension, the cache buster is the modification time
+of the file. To use another version, for example a hash of the file content,
+listen to the event
+`BeforeCacheBustingVersionIsAddedEvent <https://docs.typo3.org/permalink/t3coreapi:beforecachebustingversionisaddedevent>`_.
+
 :php:`createPublicResource()` throws an exception if the resource is not
 public, for example a Fluid template in :folder:`Resources/Private`. Use
 :php:`createResource()` to resolve such a resource, for example to read it
