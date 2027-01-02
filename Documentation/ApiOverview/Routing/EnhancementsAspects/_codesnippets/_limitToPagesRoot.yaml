@@ -1,0 +1,13 @@
+routeEnhancers:
+  # These two enhancers come from the site set typo3/seo-sitemap
+  PageTypeSuffix:
+    limitToPages:
+      - root
+  Sitemap:
+    limitToPages:
+      - root
+  # This enhancer applies to all pages
+  PageTypeFeed:
+    type: PageType
+    map:
+      feed.xml: 9818
