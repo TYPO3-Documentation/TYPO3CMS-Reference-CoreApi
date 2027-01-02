@@ -8,10 +8,13 @@
 
 ..  versionadded:: 14.0
 
-A list of user groups can be used to filter the users list in the backend module.
-The PSR-14 event
-:php:`\TYPO3\CMS\Backend\Controller\Event\AfterBackendGroupFilterListIsAssembledEvent`
-is dispatched right after this list is assembled and makes it possible to modify it.
+Use the PSR-14 event
+:php:`\TYPO3\CMS\Beuser\Event\AfterBackendGroupFilterListIsAssembledEvent`
+to change the list of user groups that the backend module for users offers as a
+filter.
+
+The event is dispatched after TYPO3 has created this list. In the module,
+the list is used to show only the users of one group.
 
 ..  note::
     This is a sensitive area in terms of security. Please ensure that you

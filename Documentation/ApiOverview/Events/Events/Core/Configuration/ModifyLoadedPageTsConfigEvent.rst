@@ -6,8 +6,13 @@
 `ModifyLoadedPageTsConfigEvent`
 ===============================
 
-Extensions can modify :ref:`page TSconfig <t3tsref:pagetoplevelobjects>`
-entries that can be overridden or added, based on the root line.
+Use the PSR-14 event
+:php:`\TYPO3\CMS\Core\TypoScript\IncludeTree\Event\ModifyLoadedPageTsConfigEvent`
+to add or change :ref:`page TSconfig <t3tsref:pagetoplevelobjects>`
+after TYPO3 has loaded it for a page.
+
+The event also provides the root line of the page, so that the changes can
+depend on the position of the page in the page tree.
 
 ..  _modify-loaded-page-ts-config-event-example:
 

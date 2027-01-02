@@ -6,9 +6,12 @@
 `AddUserSettingsJavaScriptModulesEvent`
 =======================================
 
-JavaScript events in custom user settings configuration options should not be
-placed as inline JavaScript. Instead, use a dedicated JavaScript module to
-handle custom events.
+Use the PSR-14 event
+:php:`\TYPO3\CMS\Backend\Event\AddUserSettingsJavaScriptModulesEvent` to load
+your own JavaScript modules in the user settings of the backend.
+
+If you add a custom field to the user settings, use such a module to handle its
+JavaScript events. Do not use inline JavaScript.
 
 ..  _AddUserSettingsJavaScriptModulesEvent-example:
 

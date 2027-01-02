@@ -6,30 +6,31 @@
 `RecordCreationEvent`
 =====================
 
-The `Database Record <https://docs.typo3.org/permalink/t3coreapi:database-records>`_ object, which
-represents a raw database record based on TCA and is usually used in the
-frontend (via Fluid Templates).
+Use the PSR-14 event :php:`\TYPO3\CMS\Core\Domain\Event\RecordCreationEvent`
+to change the properties of a
+`record object <https://docs.typo3.org/permalink/t3coreapi:database-records>`_
+before TYPO3 creates it.
 
-The properties of those Record
-objects are transformed / expanded from their raw database value into
-"rich-flavored" values. Those values might be relations to Record objects implementing
-:php-short:`\TYPO3\CMS\Core\Domain\RecordInterface`,
-:php-short:`\TYPO3\CMS\Extbase\Domain\Model\FileReference`,
-:php:`\TYPO3\CMS\Core\Resource\Folder` or :php:`\DateTimeImmutable` objects.
+A record object represents a database record based on its TCA. It is usually
+used in the frontend, in Fluid templates. TYPO3 converts the raw database values
+to objects, for example:
 
-TYPO3 does not know about custom field meanings, for example latitude and
-longitude information, stored in an input field or user settings stored as
-JSON in a TCA type `json <https://docs.typo3.org/permalink/t3tca:columns-json>`_
-field.
+*   Related records, which implement
+    :php-short:`\TYPO3\CMS\Core\Domain\RecordInterface`
+*   :php-short:`\TYPO3\CMS\Core\Resource\FileReference`
+*   :php:`\TYPO3\CMS\Core\Resource\Folder`
+*   :php:`\DateTimeImmutable`
 
-This event is dispatched right before a Record object is created and
-therefore allows to fully manipulate any property, even the ones already
-transformed by TYPO3.
+TYPO3 does not know the meaning of custom fields. Examples are an input field
+with a latitude and longitude, or user settings in a field of the TCA type
+`json <https://docs.typo3.org/permalink/t3tca:columns-json>`_. In a listener,
+you can convert such values yourself. You can also change the properties that
+TYPO3 has already converted.
 
-The new event is stoppable (implementing :php-short:`\Psr\EventDispatcher\StoppableEventInterface`), which
-allows listeners to actually create a Record object, implementing
-:php:`\TYPO3\CMS\Core\Domain\RecordInterface` completely on their
-own.
+A listener can also create the complete record object and pass it to
+:php:`setRecord()`. The object must implement
+:php:`\TYPO3\CMS\Core\Domain\RecordInterface`. TYPO3 then does not call any
+further listeners, because the event is stoppable.
 
 ..  _RecordCreationEvent-example:
 
