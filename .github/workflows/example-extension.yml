@@ -8,6 +8,7 @@ on:
       - '.github/workflows/example-extension.yml'
       - 'Build/phpstan/**'
       - 'Build/phpunit/**'
+      - 'Build/Scripts/fixRunnerDns.sh'
       - 'Build/Scripts/runTests.sh'
       - 'Documentation/_Examples/**'
       - 'Tests/**'
@@ -26,6 +27,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+
+      - name: Make api.github.com reachable from containers
+        run: Build/Scripts/fixRunnerDns.sh
 
       - name: Install testing system
         run: Build/Scripts/runTests.sh -p ${{ env.php }} -s composerUpdate
