@@ -24,6 +24,9 @@ jobs:
         with:
           ref: ${{ matrix.branch }}
 
+      - name: Make api.github.com reachable from containers
+        run: Build/Scripts/fixRunnerDns.sh
+
       - name: Install testing system
         run: Build/Scripts/runTests.sh -p ${{ matrix.php }} -s composerUpdate
 
