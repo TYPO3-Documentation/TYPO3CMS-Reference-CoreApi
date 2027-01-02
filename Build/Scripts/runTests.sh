@@ -289,8 +289,17 @@ case ${TEST_SUITE} in
             cp ${ROOT_DIR}/composer.json ${ROOT_DIR}/composer.json.orig
         fi
         COMMAND=(composer require --no-ansi --no-interaction --no-progress)
-        ${CONTAINER_BIN} run ${CONTAINER_COMMON_PARAMS} --name composer-install-${SUFFIX} -e COMPOSER_CACHE_DIR=.Build/.cache/composer -e COMPOSER_ROOT_VERSION=${COMPOSER_ROOT_VERSION} ${IMAGE_PHP} "${COMMAND[@]}"
-        SUITE_EXIT_CODE=$?
+        # Composer exits with 100 if a download fails. Try again after a pause.
+        # Packages that are already downloaded come from the cache.
+        for RETRY_PAUSE in 30 60 0; do
+            ${CONTAINER_BIN} run ${CONTAINER_COMMON_PARAMS} --name composer-install-${SUFFIX} -e COMPOSER_CACHE_DIR=.Build/.cache/composer -e COMPOSER_ROOT_VERSION=${COMPOSER_ROOT_VERSION} ${IMAGE_PHP} "${COMMAND[@]}"
+            SUITE_EXIT_CODE=$?
+            if [ ${SUITE_EXIT_CODE} -ne 100 ] || [ ${RETRY_PAUSE} -eq 0 ]; then
+                break
+            fi
+            echo "Download failed, trying again in ${RETRY_PAUSE} seconds" >&2
+            sleep ${RETRY_PAUSE}
+        done
         cp ${ROOT_DIR}/composer.json ${ROOT_DIR}/composer.json.testing
         mv ${ROOT_DIR}/composer.json.orig ${ROOT_DIR}/composer.json
         ;;
