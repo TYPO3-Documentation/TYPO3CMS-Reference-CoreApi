@@ -67,6 +67,11 @@ sitemap types (`pages` and additional ones, for example, from the news extension
 ..  literalinclude:: _sitemapRouteEnhancers.yaml
     :caption: config/sites/<your_site>/config.yaml (excerpt)
 
+With this configuration, the sitemap is also available below every other page,
+for example at :samp:`https://example.org/products/sitemap.xml`. To offer it on
+the root page only, see
+`Limiting an enhancer to the root page <https://docs.typo3.org/permalink/t3coreapi:routing-limittopages-root>`_.
+
 ..  index:: XmlSitemapDataProviders
 
 ..  _xmlsitemap-xmlsitemapdataproviders:

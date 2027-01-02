@@ -106,7 +106,9 @@ Within a configuration, an enhancer always evaluates the following properties:
     This property (array) triggers an enhancer only for specific pages. In case
     of special plugin pages, it is recommended to enhance only those pages with
     the plugin to speed up performance of building page routes of all other
-    pages. An entry can also be an expression, see
+    pages. An entry can also be the keyword `root`, see
+    `Limiting an enhancer to the root page <https://docs.typo3.org/permalink/t3coreapi:routing-limittopages-root>`_,
+    or an expression, see
     :ref:`Choosing the pages of an enhancer by an expression
     <routing-limittopages-expressions>`.
 
@@ -151,6 +153,35 @@ the possible expected values for these arguments. This is done by adding
 a static list of expected values.
 
 ..  index:: Routing; limitToPages
+..  _routing-limittopages-root:
+
+Limiting an enhancer to the root page
+-------------------------------------
+
+..  versionadded:: 15.0
+    :changelog: feature-105837-1796200000
+
+    The keyword `root` was added.
+
+Use the keyword `root` in :yaml:`limitToPages` to apply an enhancer to the root
+page of the site. You do not need to know the ID of this page. You can combine
+the keyword with page IDs and expressions.
+
+A limitation applies to the whole enhancer, including all entries of its
+:yaml:`map`. If page types need different limitations, configure one
+:yaml:`PageType` enhancer for each limitation, and give each one its own name.
+
+In the following example, the
+`XML sitemap <https://docs.typo3.org/permalink/t3coreapi:xmlsitemap>`_ is only
+available on the root page. The feed is available on all pages:
+
+..  literalinclude:: _codesnippets/_limitToPagesRoot.yaml
+    :caption: config/sites/<identifier>/config.yaml (excerpt)
+
+The site in this example depends on the site set `typo3/seo-sitemap`. TYPO3
+merges enhancers that have the same name. Without the site set, write the
+complete configuration of :yaml:`PageTypeSuffix` and :yaml:`Sitemap`.
+
 ..  _routing-limittopages-expressions:
 
 Choosing the pages of an enhancer by an expression
@@ -194,9 +225,9 @@ An extension adds its own functions for the `routing` context through
 ..  warning::
 
     Write a page ID as a number, not as a string. TYPO3 compares a number
-    with the page ID, and reads a string as an expression. `'42'` in quotes is
-    therefore an expression that fails, and the enhancer does not apply to
-    page 42.
+    with the page ID, and reads every string except `root` as an expression.
+    `'42'` in quotes is therefore an expression that fails, and the enhancer
+    does not apply to page 42.
 
     TYPO3 also ignores an expression it cannot evaluate, and an expression
     stays without effect while no page record is available. Neither case

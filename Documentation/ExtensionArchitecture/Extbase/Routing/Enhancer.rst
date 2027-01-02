@@ -81,7 +81,8 @@ The key properties:
     across the whole site.
 
     Each entry is :abbr:`OR (logical or)`-combined. Integer values match against
-    the page UID. String values are
+    the page UID. The keyword `root` matches the root page of the site. Other
+    string values are
     :ref:`Symfony expression language <t3coreapi:symfony-expression-language>`
     expressions with access to :yaml:`page` (the full page record array),
     :yaml:`site`, and :yaml:`siteLanguage`.
@@ -89,6 +90,11 @@ The key properties:
     ..  versionadded:: 14.2
 
         Expression language support in :yaml:`limitToPages` was added.
+
+    ..  versionadded:: 15.0
+        :changelog: feature-105837-1796200000
+
+        The keyword `root` was added.
 
     Match by backend layout — useful when layout reliably identifies plugin pages:
 
