@@ -6,15 +6,14 @@
 `ModifyDefaultConstraintsForDatabaseQueryEvent`
 ===============================================
 
-The API class :php:`\TYPO3\CMS\Core\Domain\Repository\PageRepository` has a
-method :php:`getDefaultConstraints()` which accumulates common
-restrictions for a database query. The purpose is to limit queries for
-TCA-based tables, filtering out disabled or scheduled records.
-
-The PSR-14 event
+Use the PSR-14 event
 :php:`\TYPO3\CMS\Core\Domain\Event\ModifyDefaultConstraintsForDatabaseQueryEvent`
-allows to remove, alter or add constraints compiled by TYPO3 for a specific
-table to further limit these constraints.
+to add, change, or remove the default constraints of database queries for a
+table.
+
+These constraints filter out disabled or scheduled records, for example. They
+come from the method :php:`getDefaultConstraints()` of the class
+:php:`\TYPO3\CMS\Core\Domain\Repository\PageRepository`.
 
 The event contains a list of :php:`CompositeExpression` objects, allowing
 to modify them via the :php:`getConstraints()` and

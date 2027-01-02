@@ -6,12 +6,12 @@
 `ModifyLinkExplanationEvent`
 ============================
 
-While the removed hook effectively only allowed to modify the link explanation
-of TCA `link` fields in case the resolved link type did not already match
-one of those, implemented by TYPO3 itself, the new event allows to
-always modify the link explanation of any type. Additionally, this also allows
-to modify the `additionalAttributes`, displayed below the actual link
-explanation field. This is especially useful for extended link handler setups.
+Use the PSR-14 event
+:php:`\TYPO3\CMS\Backend\Form\Event\ModifyLinkExplanationEvent` to change the
+explanation that the backend shows for the link in a TCA field of type `link`.
+
+The event is dispatched for all link types, also for those that TYPO3 provides.
+It is useful if you have a custom link handler, for example.
 
 To modify the link explanation, the following methods are available:
 

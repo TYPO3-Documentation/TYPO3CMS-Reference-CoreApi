@@ -6,12 +6,15 @@
 `BeforeSearchInDatabaseRecordProviderEvent`
 ===========================================
 
-In some individual cases it may not be desirable to search in a specific table.
-Therefore, the PSR-14 event
+Use the PSR-14 event
 :php:`\TYPO3\CMS\Backend\Search\Event\BeforeSearchInDatabaseRecordProviderEvent`
-is available, which allows to exclude / ignore such tables by adding them
-to a deny list. Additionally, the PSR-14 event can be used to restrict the
-search result on certain page IDs or to modify the search query altogether.
+to change which database records the live search of the backend finds.
+
+A listener can do the following:
+
+*   Exclude tables from the search
+*   Limit the search to certain page IDs
+*   Change the search query
 
 
 ..  _before-search-in-database-record-provider-event-example:
